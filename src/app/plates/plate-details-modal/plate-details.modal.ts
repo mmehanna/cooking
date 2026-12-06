@@ -130,13 +130,11 @@ export class PlateDetailsModal implements OnInit {
     await this.modalController.dismiss();
   }
 
-  public get categories() {
-    return [
-      { value: 'breakfast', label: this.translate.instant('PLATE_DETAILS.BREAKFAST'), icon: 'sunny-outline', desc: this.translate.instant('PLATE_DETAILS.CATEGORY_BREAKFAST_DESC') },
-      { value: 'lunch', label: this.translate.instant('PLATE_DETAILS.LUNCH'), icon: 'restaurant-outline', desc: this.translate.instant('PLATE_DETAILS.CATEGORY_LUNCH_DESC') },
-      { value: 'dinner', label: this.translate.instant('PLATE_DETAILS.DINNER'), icon: 'moon-outline', desc: this.translate.instant('PLATE_DETAILS.CATEGORY_DINNER_DESC') }
-    ];
-  }
+  public readonly categories = [
+    { value: 'breakfast', label: 'PLATE_DETAILS.BREAKFAST', icon: 'sunny-outline', desc: 'PLATE_DETAILS.CATEGORY_BREAKFAST_DESC' },
+    { value: 'lunch', label: 'PLATE_DETAILS.LUNCH', icon: 'restaurant-outline', desc: 'PLATE_DETAILS.CATEGORY_LUNCH_DESC' },
+    { value: 'dinner', label: 'PLATE_DETAILS.DINNER', icon: 'moon-outline', desc: 'PLATE_DETAILS.CATEGORY_DINNER_DESC' }
+  ];
 
   public get modalTitle(): string {
     return this.plateService.editable
