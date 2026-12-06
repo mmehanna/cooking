@@ -65,8 +65,8 @@
             <div class="category-option__icon-wrap">
               <ion-icon [name]="cat.icon" class="category-option__icon"></ion-icon>
             </div>
-            <span class="category-option__label">{{ cat.label }}</span>
-            <span class="category-option__desc">{{ cat.desc }}</span>
+            <span class="category-option__label">{{ cat.label | translate }}</span>
+            <span class="category-option__desc">{{ cat.desc | translate }}</span>
             <div class="category-option__check" *ngIf="selectedCategory === cat.value">
               <ion-icon name="checkmark-circle"></ion-icon>
             </div>

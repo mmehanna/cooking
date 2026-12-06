@@ -7,6 +7,7 @@ import {PlateListRoutingModule} from "./plates-list-routing.module";
 import {SharePlateModalComponent} from "./share-plate-modal/share-plate-modal.component";
 import { SharedModule } from '../shared/shared.module';
 import {TranslateModule} from '@ngx-translate/core';
+import {CreatePlatePageModule} from './plate-details-modal/plate-details.module';
 
 @NgModule({
   imports: [
@@ -16,7 +17,8 @@ import {TranslateModule} from '@ngx-translate/core';
     ReactiveFormsModule,
     PlateListRoutingModule,
     SharedModule,
-    TranslateModule
+    TranslateModule,
+    CreatePlatePageModule
   ],
   declarations: [PlatesListPage, SharePlateModalComponent],
   exports: [SharePlateModalComponent]

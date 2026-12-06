@@ -34,24 +34,21 @@ export class PlatesListPage implements OnInit {
     this.getPlateSubscription();
   }
 
-  public presentDetailEditPlateModal(plate: PlateItemBo) {
+  public async presentDetailEditPlateModal(plate: PlateItemBo) {
     this.plateService.editable = true;
 
-    const modal = this.modalController.create({
+    const modal = await this.modalController.create({
       component: PlateDetailsModal,
-      componentProps: {
-        plateForEdit: plate,
-        'saveEvent': () => this.refreshPage()
-      }
-    }).then(modal => {
-      modal.present().then(r => {
-      });
-    })
+      componentProps: { plateForEdit: plate }
+    });
+
+    await modal.present();
+    await modal.onDidDismiss();
+    this.refreshPage();
   }
 
   refreshPage() {
-    // Logique pour actualiser les données de la page
-    console.log('Données actualisées');
+    this.getPlateSubscription();
   }
 
   public async presentSharePlateModal(plate: PlateItemBo) {
@@ -83,14 +80,13 @@ export class PlatesListPage implements OnInit {
   public async presentDetailAddPlateModal() {
     this.plateService.editable = false;
 
-    await this.modalController.create({
-      component: PlateDetailsModal,
-      componentProps: {
-        'saveEvent': () => this.refreshPage()
-      }
-    }).then(modal => {
-      modal.present();
-    })
+    const modal = await this.modalController.create({
+      component: PlateDetailsModal
+    });
+
+    await modal.present();
+    await modal.onDidDismiss();
+    this.refreshPage();
   }
 
   public toggleSelectionMode() {
