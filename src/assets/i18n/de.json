@@ -335,6 +335,7 @@
     "EMAIL_REQUIRED": "E-Mail ist erforderlich",
     "INVITE_SUCCESS": "Einladung erfolgreich gesendet!",
     "INVITE_FAILED": "Einladung konnte nicht gesendet werden: ",
+    "MEMBER_LIMIT_REACHED": "Diese Familie hat die Höchstzahl von {{max}} eingeladenen Mitgliedern erreicht.",
     "CONFIRM_DELETION": "Löschen bestätigen",
     "DELETE_FAMILY": "Familie löschen",
     "DELETE_FAMILY_MESSAGE": "Bist du sicher, dass du die Familie „{{name}}“ löschen möchtest? Diese Aktion kann nicht rückgängig gemacht werden und entfernt alle Mitglieder.",

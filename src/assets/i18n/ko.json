@@ -335,6 +335,7 @@
     "EMAIL_REQUIRED": "이메일은 필수입니다",
     "INVITE_SUCCESS": "초대장을 성공적으로 보냈습니다!",
     "INVITE_FAILED": "초대장 보내기에 실패했습니다: ",
+    "MEMBER_LIMIT_REACHED": "이 가족은 초대 구성원 최대 인원({{max}}명)에 도달했습니다.",
     "CONFIRM_DELETION": "삭제 확인",
     "DELETE_FAMILY": "가족 삭제",
     "DELETE_FAMILY_MESSAGE": "가족 “{{name}}”을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없으며 모든 구성원이 삭제됩니다.",

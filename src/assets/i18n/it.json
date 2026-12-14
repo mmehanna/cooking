@@ -335,6 +335,7 @@
     "EMAIL_REQUIRED": "L'email è obbligatoria",
     "INVITE_SUCCESS": "Invito inviato con successo!",
     "INVITE_FAILED": "Invio dell'invito fallito: ",
+    "MEMBER_LIMIT_REACHED": "Questa famiglia ha raggiunto il limite massimo di {{max}} membri invitati.",
     "CONFIRM_DELETION": "Conferma Eliminazione",
     "DELETE_FAMILY": "Elimina Famiglia",
     "DELETE_FAMILY_MESSAGE": "Sei sicuro di voler eliminare la famiglia \"{{name}}\"? Questa azione non può essere annullata e rimuoverà tutti i membri.",

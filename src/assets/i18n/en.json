@@ -310,6 +310,7 @@
     "EMAIL_REQUIRED": "Email is required",
     "INVITE_SUCCESS": "Invitation sent successfully!",
     "INVITE_FAILED": "Failed to send invitation",
+    "MEMBER_LIMIT_REACHED": "This family has reached the maximum of {{max}} invited members.",
     "CONFIRM_DELETION": "Confirm Deletion",
     "DELETE_FAMILY": "Delete Family",
     "DELETE_FAMILY_MESSAGE": "Are you sure you want to delete the family \"{{name}}\"? This action cannot be undone and will remove all members.",

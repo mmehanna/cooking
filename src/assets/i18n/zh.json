@@ -335,6 +335,7 @@
     "EMAIL_REQUIRED": "电子邮箱为必填项",
     "INVITE_SUCCESS": "邀请发送成功！",
     "INVITE_FAILED": "邀请发送失败：",
+    "MEMBER_LIMIT_REACHED": "此家庭已达到最多邀请 {{max}} 名成员的上限。",
     "CONFIRM_DELETION": "确认删除",
     "DELETE_FAMILY": "删除家庭",
     "DELETE_FAMILY_MESSAGE": "您确定要删除家庭“{{name}}”吗？此操作无法撤销，并将移除所有成员。",
