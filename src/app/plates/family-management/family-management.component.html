@@ -50,7 +50,7 @@
                 </span>
                 <span class="meta-tag">
                   <ion-icon name="people-outline"></ion-icon>
-                  {{ family.users?.length || 0 }}
+                  {{ family.users?.length || 0 }}/{{ maxFamilyMembers }}
                 </span>
               </div>
 
@@ -101,7 +101,17 @@
             type="email">
           </ion-input>
         </ion-item>
-        <ion-button expand="block" class="action-btn action-btn--secondary" (click)="inviteToFamily()">
+        <ion-note
+          *ngIf="isSelectedFamilyFull"
+          color="danger"
+          class="member-limit-message">
+          {{ 'FAMILY.MEMBER_LIMIT_REACHED' | translate: { max: maxFamilyMembers } }}
+        </ion-note>
+        <ion-button
+          expand="block"
+          class="action-btn action-btn--secondary"
+          [disabled]="isSelectedFamilyFull"
+          (click)="inviteToFamily()">
           <ion-icon name="send-outline" slot="start"></ion-icon>
           {{ 'FAMILY.SEND_INVITATION' | translate }}
         </ion-button>

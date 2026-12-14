@@ -82,6 +82,12 @@
   font-weight: 500;
 }
 
+.member-limit-message {
+  display: block;
+  margin: 0 4px 8px;
+  font-size: 0.85rem;
+}
+
 /* Buttons */
 .action-btn {
   --border-radius: var(--atepla-radius-md);

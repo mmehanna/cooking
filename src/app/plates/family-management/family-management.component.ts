@@ -18,6 +18,16 @@ export class FamilyManagementComponent implements OnInit {
   newFamilyName: string = '';
   inviteEmail: string = '';
   selectedFamilyId: string | null = null;
+  readonly maxFamilyMembers = 10;
+
+  get selectedFamilyMemberCount(): number {
+    const selectedFamily = this.families.find(family => family.id === this.selectedFamilyId);
+    return selectedFamily?.users?.length ?? 0;
+  }
+
+  get isSelectedFamilyFull(): boolean {
+    return this.selectedFamilyMemberCount >= this.maxFamilyMembers;
+  }
 
   constructor(
     private familyService: FamilyService,
@@ -78,6 +88,13 @@ export class FamilyManagementComponent implements OnInit {
       return;
     }
 
+    if (this.isSelectedFamilyFull) {
+      this.showErrorToast(this.translate.instant('FAMILY.MEMBER_LIMIT_REACHED', {
+        max: this.maxFamilyMembers
+      }));
+      return;
+    }
+
     if (!this.inviteEmail.trim()) {
       this.showErrorToast(this.translate.instant('FAMILY.EMAIL_REQUIRED'));
       return;
@@ -91,6 +108,7 @@ export class FamilyManagementComponent implements OnInit {
       next: (result) => {
         this.showSuccessToast(this.translate.instant('FAMILY.INVITE_SUCCESS'));
         this.inviteEmail = '';
+        this.loadFamilies();
       },
       error: (error) => {
         console.error('Erreur lors de l\'invitation:', error);

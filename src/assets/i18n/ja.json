@@ -335,6 +335,7 @@
     "EMAIL_REQUIRED": "メールアドレスは必須です",
     "INVITE_SUCCESS": "招待を送信しました！",
     "INVITE_FAILED": "招待の送信に失敗しました：",
+    "MEMBER_LIMIT_REACHED": "この家族は招待メンバーの上限（{{max}}人）に達しています。",
     "CONFIRM_DELETION": "削除の確認",
     "DELETE_FAMILY": "家族を削除",
     "DELETE_FAMILY_MESSAGE": "家族「{{name}}」を削除してもよろしいですか？この操作は元に戻せず、すべてのメンバーが削除されます。",
