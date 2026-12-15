@@ -6,6 +6,7 @@ import {UserService} from "../settings/services/user.service";
 import {FamilyClient} from "../_clients/family.client";
 import {UserProfileModel} from "../_clients/models/UserProfileModel";
 import {FamilyWeekPlatesModel} from "../_clients/models/FamilyWeekPlatesModel";
+import {FamilyModel} from "../_clients/models/FamilyModel";
 import {firstValueFrom, lastValueFrom, Subscription, take} from "rxjs";
 import {PLateForWeekModel, PlateForWeekEntry} from "../_clients/models/PLateForWeekModel";
 import {AlertController, ToastController} from "@ionic/angular";
@@ -35,6 +36,8 @@ export class LandingPage implements OnInit, OnDestroy {
   viewMode: 'my' | 'chef' = 'my';
   chefPlateForWeek: PLateForWeekModel[] = [];
   hasFamily = false;
+  chefFamilies: FamilyModel[] = [];
+  selectedChefFamilyId: string | null = null;
   chefName = '';
   isChef = false;
   weekPublished = false;
@@ -79,22 +82,54 @@ export class LandingPage implements OnInit, OnDestroy {
   async checkFamilyMembership() {
     try {
       const families = await lastValueFrom(this.familyClient.getUserFamilies());
-      this.hasFamily = families && families.length > 0;
+      this.chefFamilies = families || [];
+      this.hasFamily = this.chefFamilies.length > 0;
       console.log('[Landing] Family check:', this.hasFamily, families);
-      if (this.hasFamily) {
-        const family = families[0];
-        this.chefName = family.owner?.name || family.owner?.email || 'Chef';
-        const currentUserId = this.authService.getUserId();
-        this.isChef = !!currentUserId && family.ownerUserId === currentUserId;
-        await this.loadChefPlatesForWeek();
-        if (this.isChef) {
-          await this.loadWeekPublishStatus();
-        }
+
+      if (!this.hasFamily) {
+        this.selectedChefFamilyId = null;
+        this.chefName = '';
+        this.isChef = false;
+        this.chefPlateForWeek = [];
+        return;
+      }
+
+      const currentUserId = this.authService.getUserId();
+      this.isChef = !!currentUserId && this.chefFamilies.some(family => family.ownerUserId === currentUserId);
+      const selectedFamilyId = this.selectedChefFamilyId && this.chefFamilies.some(family => family.id === this.selectedChefFamilyId)
+        ? this.selectedChefFamilyId
+        : this.chefFamilies[0].id;
+      this.setSelectedChef(selectedFamilyId);
+      await this.loadChefPlatesForWeek();
+      if (this.isChef) {
+        await this.loadWeekPublishStatus();
       }
     } catch (error: any) {
       this.hasFamily = false;
+      this.chefFamilies = [];
+      this.selectedChefFamilyId = null;
       console.error('[Landing] Error checking family membership:', error);
     }
+  }
+
+  async selectChef(familyId: string): Promise<void> {
+    if (familyId === this.selectedChefFamilyId || !this.chefFamilies.some(family => family.id === familyId)) {
+      return;
+    }
+
+    this.setSelectedChef(familyId);
+    this.chefPlateForWeek = [];
+    await this.loadChefPlatesForWeek();
+  }
+
+  private setSelectedChef(familyId: string): void {
+    const selectedFamily = this.chefFamilies.find(family => family.id === familyId);
+    if (!selectedFamily) {
+      return;
+    }
+
+    this.selectedChefFamilyId = selectedFamily.id;
+    this.chefName = selectedFamily.owner?.name || selectedFamily.owner?.email || selectedFamily.name;
   }
 
   async loadWeekPublishStatus() {
@@ -172,11 +207,15 @@ export class LandingPage implements OnInit, OnDestroy {
   }
 
   async loadChefPlatesForWeek() {
+    if (!this.selectedChefFamilyId) {
+      this.chefPlateForWeek = [];
+      return;
+    }
+
     try {
-      const data = await lastValueFrom(this.familyClient.getMyChefWeekPlates(this.weekStartDate));
+      const data = await lastValueFrom(this.familyClient.getFamilyWeekPlates(this.selectedChefFamilyId, this.weekStartDate));
       console.log('[Landing] Chef plates loaded:', data);
       if (data.members && data.members.length > 0) {
-        this.chefName = data.members[0].name || 'Chef';
         const memberDates = data.members[0].dates;
         this.chefPlateForWeek = memberDates.map((day) => ({
           date: day.date,

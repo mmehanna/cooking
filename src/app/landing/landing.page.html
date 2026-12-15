@@ -28,10 +28,10 @@
     <!-- Toggle My Week / Chef's Week -->
     <ion-segment *ngIf="hasFamily" [value]="viewMode" (ionChange)="setViewMode($any($event.detail.value))" class="view-mode-segment">
       <ion-segment-button value="my">
-        <ion-label>My Week</ion-label>
+        <ion-label>{{ 'LANDING.MY_WEEK' | translate }}</ion-label>
       </ion-segment-button>
       <ion-segment-button value="chef">
-        <ion-label>👨‍🍳 {{ chefName || 'Chef' }}</ion-label>
+        <ion-label>👨‍🍳 {{ chefName || ('LANDING.CHEF' | translate) }}</ion-label>
       </ion-segment-button>
     </ion-segment>
 
@@ -39,8 +39,23 @@
     <div class="chef-badge" *ngIf="viewMode === 'chef'">
       <ion-chip color="warning">
         <ion-icon name="restaurant-outline"></ion-icon>
-        <ion-label>Viewing {{ chefName || 'Chef' }} week</ion-label>
+        <ion-label>{{ 'LANDING.CHEF_WEEK_VIEWING' | translate: { name: chefName || ('LANDING.CHEF' | translate) } }}</ion-label>
       </ion-chip>
+    </div>
+
+    <!-- Chef selector for invited users with multiple chefs -->
+    <div class="chef-selector" *ngIf="viewMode === 'chef' && chefFamilies.length > 1">
+      <ion-item lines="none">
+        <ion-label>{{ 'LANDING.CHEF' | translate }}</ion-label>
+        <ion-select
+          [value]="selectedChefFamilyId"
+          interface="popover"
+          (ionChange)="selectChef($event.detail.value)">
+          <ion-select-option *ngFor="let family of chefFamilies" [value]="family.id">
+            {{ family.owner?.name || family.owner?.email || family.name }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
     </div>
 
     <!-- Publish controls for Chef -->
