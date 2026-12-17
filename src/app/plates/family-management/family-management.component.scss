@@ -133,18 +133,25 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 8px;
 }
 
 .family-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--atepla-text-primary);
 }
 
 .delete-btn {
-  --padding-start: 6px;
-  --padding-end: 6px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  flex: 0 0 auto;
+  min-width: 40px;
+  min-height: 40px;
   margin: 0;
   --color: var(--ion-color-danger);
 }
@@ -204,16 +211,22 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 8px 0;
 }
 
 .member-info {
   display: flex;
+  flex: 1;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 6px 10px;
+  min-width: 0;
 }
 
 .member-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 0.92rem;
   color: var(--atepla-text-secondary);
 }
@@ -263,5 +276,14 @@
 
   .card-body {
     padding: 12px 16px 16px;
+  }
+
+  .family-item {
+    padding: 12px;
+  }
+
+  .delete-btn {
+    min-width: 44px;
+    min-height: 44px;
   }
 }
