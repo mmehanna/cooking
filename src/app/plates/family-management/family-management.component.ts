@@ -15,10 +15,15 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class FamilyManagementComponent implements OnInit {
   families: FamilyModel[] = [];
+  familiesLoaded = false;
   newFamilyName: string = '';
   inviteEmail: string = '';
   selectedFamilyId: string | null = null;
   readonly maxFamilyMembers = 10;
+
+  get invitableFamilies(): FamilyModel[] {
+    return this.families.filter(family => this.canInviteToFamily(family));
+  }
 
   get selectedFamilyMemberCount(): number {
     const selectedFamily = this.families.find(family => family.id === this.selectedFamilyId);
@@ -50,8 +55,13 @@ export class FamilyManagementComponent implements OnInit {
     this.familyService.getUserFamilies().subscribe({
       next: (families) => {
         this.families = families;
+        this.familiesLoaded = true;
+        if (!this.invitableFamilies.some(family => family.id === this.selectedFamilyId)) {
+          this.selectedFamilyId = this.invitableFamilies[0]?.id ?? null;
+        }
       },
       error: (error) => {
+        this.familiesLoaded = true;
         console.error('Erreur lors du chargement des familles:', error);
         this.showErrorToast(this.translate.instant('FAMILY.LOAD_FAILED'));
       }
@@ -141,22 +151,23 @@ export class FamilyManagementComponent implements OnInit {
     return family.ownerUserId === currentUserId || family.owner?.id === currentUserId;
   }
 
-  canRemoveMember(family: FamilyModel, memberId: string): boolean {
-    // A user can remove a member if they are the owner or an admin
+  isFamilyAdmin(family: FamilyModel): boolean {
     const currentUserId = this.authService.getUserId();
+    return !!currentUserId && !!family.users?.some(
+      userFamily => userFamily.user?.id === currentUserId && userFamily.role === 'admin'
+    );
+  }
 
-    // Owner can remove anyone except themselves
-    if (family.ownerUserId === currentUserId || family.owner?.id === currentUserId) {
-      return memberId !== currentUserId; // Owner can't remove themselves
+  canInviteToFamily(family: FamilyModel): boolean {
+    return this.isFamilyOwner(family) || this.isFamilyAdmin(family);
+  }
+
+  canRemoveMember(family: FamilyModel, memberId: string): boolean {
+    if (this.isFamilyOwner(family)) {
+      return memberId !== this.authService.getUserId();
     }
 
-    // Check if current user is an admin in this family
-    const currentUserFamily = family.users?.find(uf => uf.user?.id === currentUserId);
-    if (currentUserFamily?.role === 'admin') {
-      return true;
-    }
-
-    return false;
+    return this.isFamilyAdmin(family);
   }
 
   async confirmDeleteFamily(familyId: string, familyName: string) {
