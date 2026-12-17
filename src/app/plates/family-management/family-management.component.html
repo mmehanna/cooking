@@ -1,6 +1,6 @@
   <div class="family-container">
     <!-- Create Family Card -->
-    <div class="family-card">
+    <div class="family-card" *ngIf="familiesLoaded && families.length === 0">
       <div class="card-header">
         <ion-icon name="people-circle-outline" class="card-icon"></ion-icon>
         <h2 class="card-title">{{ 'FAMILY.CREATE_FAMILY' | translate }}</h2>
@@ -67,6 +67,7 @@
                     fill="clear"
                     size="small"
                     color="danger"
+                    class="delete-btn"
                     (click)="confirmRemoveMember(family.id, userFamily.user?.id, userFamily.user?.name || userFamily.user?.email)">
                     <ion-icon name="trash-outline"></ion-icon>
                   </ion-button>
@@ -79,7 +80,7 @@
     </div>
 
     <!-- Invite Card -->
-    <div class="family-card" *ngIf="families.length > 0">
+    <div class="family-card" *ngIf="invitableFamilies.length > 0">
       <div class="card-header">
         <ion-icon name="mail-outline" class="card-icon"></ion-icon>
         <h2 class="card-title">{{ 'FAMILY.INVITE_TO_FAMILY' | translate }}</h2>
@@ -88,7 +89,7 @@
         <ion-item lines="none" class="custom-input">
           <ion-label position="stacked">{{ 'FAMILY.SELECT_FAMILY' | translate }}</ion-label>
           <ion-select [(ngModel)]="selectedFamilyId" [placeholder]="'FAMILY.CHOOSE_FAMILY' | translate" interface="popover">
-            <ion-select-option *ngFor="let family of families" [value]="family.id">
+            <ion-select-option *ngFor="let family of invitableFamilies" [value]="family.id">
               {{ family.name }}
             </ion-select-option>
           </ion-select>
