@@ -235,7 +235,7 @@ ion-datetime {
   }
 }
 
-@media (prefers-color-scheme: dark) {
+:host-context(body.dark) {
   .choose-date-content {
     --background: #141712;
   }

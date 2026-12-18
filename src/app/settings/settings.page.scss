@@ -1,5 +1,5 @@
 .settings-content {
-  --background: #f6f7f9;
+  --background: var(--atepla-bg);
 }
 
 .settings-shell {
@@ -12,7 +12,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #fff;
+  background: var(--atepla-surface);
   border-radius: 24px;
   padding: 20px;
   margin-bottom: 16px;
@@ -52,18 +52,18 @@
   margin: 0 0 4px;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--atepla-text-primary);
   line-height: 1.2;
 }
 
 .profile-hero__email {
   margin: 0;
   font-size: 0.9rem;
-  color: #6b7280;
+  color: var(--atepla-text-secondary);
 }
 
 .settings-segment {
-  background: #fff;
+  background: var(--atepla-surface);
   border-radius: 16px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
   margin-bottom: 16px;
@@ -72,7 +72,7 @@
   ion-segment-button {
     --background: transparent;
     --background-checked: var(--ion-color-primary);
-    --color: #6b7280;
+    --color: var(--atepla-text-secondary);
     --color-checked: #fff;
     --indicator-color: transparent;
     border-radius: 12px;

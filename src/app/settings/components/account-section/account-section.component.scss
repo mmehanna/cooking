@@ -1,9 +1,9 @@
 .settings-card {
-  background: #fff;
+  background: var(--atepla-surface);
   border-radius: 24px;
   padding: 20px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--atepla-border);
   margin-bottom: 16px;
 }
 
@@ -32,7 +32,7 @@
 .settings-card__title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--atepla-text-primary);
 }
 
 .settings-form {
@@ -50,7 +50,7 @@
 .form-field__label {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #555;
+  color: var(--atepla-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -60,12 +60,12 @@
   height: 50px;
   --padding-start: 16px;
   --padding-end: 16px;
-  --background: #f9fafb;
+  --background: var(--atepla-input-bg);
   --border-radius: 14px;
-  --color: #1a1a1a;
-  --placeholder-color: #9ca3af;
+  --color: var(--atepla-text-primary);
+  --placeholder-color: var(--atepla-text-tertiary);
   --highlight-color-focused: var(--ion-color-primary);
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--atepla-border);
   border-radius: 14px;
   font-size: 0.95rem;
   font-weight: 500;
@@ -78,7 +78,7 @@
 
   &:focus-within {
     border-color: var(--ion-color-primary);
-    --background: #fff;
+    --background: var(--atepla-surface);
     box-shadow: 0 0 0 4px rgba(var(--ion-color-primary-rgb), 0.08);
   }
 }
@@ -116,7 +116,7 @@
 
 .danger-hint {
   font-size: 0.88rem;
-  color: #6b7280;
+  color: var(--atepla-text-secondary);
   line-height: 1.45;
   margin: 0 0 16px;
 }

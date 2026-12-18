@@ -49,9 +49,7 @@ export class AppComponent implements OnInit {
           if (lang !== this.translate.currentLang) {
             this.translate.use(lang);
           }
-          if (profile?.theme === 'dark') {
-            document.body.classList.add('dark');
-          }
+          document.body.classList.toggle('dark', profile?.theme === 'dark');
         },
         error: () => {
           if (!this.translate.currentLang) {

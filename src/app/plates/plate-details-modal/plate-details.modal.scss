@@ -36,8 +36,7 @@
   --padding-bottom: 24px;
 }
 
-@media (prefers-color-scheme: dark) { @include dark-modal-palette(); }
-body.dark { @include dark-modal-palette(); }
+:host-context(body.dark) { @include dark-modal-palette(); }
 
 /* Header */
 .modal-header {

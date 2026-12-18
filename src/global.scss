@@ -87,7 +87,7 @@
   padding: 0 16px;
   border-radius: var(--atepla-radius-md);
   border: 1.5px solid var(--atepla-border);
-  background: #f8fafc;
+  background: var(--atepla-input-bg);
   color: var(--atepla-text-primary);
   font-size: 0.95rem;
   font-weight: 500;
@@ -196,6 +196,6 @@
 }
 
 .atepla-chip--neutral {
-  background: #f1f5f9;
+  background: var(--atepla-input-bg);
   color: var(--atepla-text-secondary);
 }
