@@ -17,8 +17,6 @@ ion-row {
   align-items: stretch;
 }
 
-@media (prefers-color-scheme: dark) {
-  :host {
-    --atepla-bg: #0f172a;
-  }
+:host-context(body.dark) {
+  --atepla-bg: #0f172a;
 }

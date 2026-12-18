@@ -117,8 +117,7 @@
   --background: var(--plates-bg);
 }
 
-@media (prefers-color-scheme: dark) { @include dark-plates-palette(); }
-body.dark { @include dark-plates-palette(); }
+:host-context(body.dark) { @include dark-plates-palette(); }
 
 /* Header */
 .manage-header ion-toolbar {
@@ -704,12 +703,7 @@ body.dark { @include dark-plates-palette(); }
 }
 
 /* Dark mode category overrides */
-@media (prefers-color-scheme: dark) {
-  @include dark-category-avatars();
-  @include dark-category-chips();
-}
-
-body.dark {
+:host-context(body.dark) {
   @include dark-category-avatars();
   @include dark-category-chips();
 }

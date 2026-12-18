@@ -369,7 +369,7 @@ ion-checkbox span {
   }
 }
 
-@media (prefers-color-scheme: dark) {
+:host-context(body.dark) {
   .choose-plate-content {
     --background: #0f172a;
   }

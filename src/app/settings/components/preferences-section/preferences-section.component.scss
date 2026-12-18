@@ -1,9 +1,9 @@
 .settings-card {
-  background: #fff;
+  background: var(--atepla-surface);
   border-radius: 24px;
   padding: 20px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--atepla-border);
 }
 
 .settings-card__header {
@@ -31,7 +31,7 @@
 .settings-card__title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--atepla-text-primary);
 }
 
 .settings-form {
@@ -49,14 +49,14 @@
 .form-field__label {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #555;
+  color: var(--atepla-text-secondary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .form-field__hint {
   font-size: 0.82rem;
-  color: #6b7280;
+  color: var(--atepla-text-secondary);
   margin: -2px 0 4px;
   line-height: 1.35;
 }
@@ -81,8 +81,8 @@
   gap: 6px;
   padding: 12px 8px;
   border-radius: 18px;
-  border: 1.5px solid #e5e7eb;
-  background: #f9fafb;
+  border: 1.5px solid var(--atepla-border);
+  background: var(--atepla-input-bg);
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: inherit;
@@ -95,7 +95,7 @@
 }
 
 .language-chip:not(.language-chip--active):hover {
-  background: #f3f4f6;
+  background: var(--atepla-bg);
   border-color: #d1d5db;
 }
 
@@ -107,7 +107,7 @@
 .language-chip__name {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--atepla-text-primary);
   text-align: center;
   line-height: 1.2;
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -123,8 +123,8 @@
   justify-content: space-between;
   padding: 12px 14px;
   border-radius: 16px;
-  background: #f9fafb;
-  border: 1.5px solid #e5e7eb;
+  background: var(--atepla-input-bg);
+  border: 1.5px solid var(--atepla-border);
 }
 
 .toggle-row__text {
@@ -136,12 +136,12 @@
 .toggle-row__title {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--atepla-text-primary);
 }
 
 .toggle-row__hint {
   font-size: 0.78rem;
-  color: #6b7280;
+  color: var(--atepla-text-secondary);
 }
 
 .modern-toggle {
