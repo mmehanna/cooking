@@ -1,6 +1,21 @@
 {
+  "API_ERRORS": {
+    "SHORT_PASSWORD": "パスワードは6文字以上で入力してください。",
+    "NETWORK": "サーバーに接続できません。通信環境をご確認ください。",
+    "SERVER": "サーバーでエラーが発生しました。しばらくしてから再度お試しください。",
+    "INVALID": "入力内容を確認して、もう一度お試しください。",
+    "FORBIDDEN": "この操作を行う権限がありません。",
+    "NOT_FOUND": "項目が見つからないか、アクセスできなくなりました。",
+    "CONFLICT": "データはすでに存在するか、変更されました。ページを更新してください。",
+    "UNAVAILABLE": "現在このサービスを利用できません。しばらくしてから再度お試しください。",
+    "GOOGLE_LOGIN": "このアカウントには Google でログインしてください。",
+    "ALREADY_SHARED": "この料理はすでにこの人と共有しています。",
+    "NOT_MEMBER": "この人は選択した家族のメンバーではありません。",
+    "NO_SUBSCRIPTION": "有効なサブスクリプションはありません。",
+    "NO_DISHES": "週間献立を自動作成するには、料理を1品以上追加してください。"
+  },
   "APP": {
-    "MENU_TITLE": "ここから選択",
+    "MENU_TITLE": "メニュー",
     "HOME": "ホーム",
     "CREATE_DAY_LIST": "1日のリストを作成",
     "PLATE_FOR_DAY": "今日の料理",
@@ -14,7 +29,10 @@
     "WORLDWIDE_RECIPES": "世界のレシピ"
   },
   "COMMON": {
-    "BACK": "戻る"
+    "BACK": "戻る",
+    "OR": "または",
+    "AVATAR": "プロフィール写真",
+    "CLEAR": "クリア"
   },
   "LANDING": {
     "TITLE": "メニュー",
@@ -35,16 +53,71 @@
     "NO_PLATE_PLANNED": "計画された料理がありません",
     "DRAFT_CHIP": "下書き — 家族には非公開",
     "PUBLISHED": "公開済み",
-    "PUBLISH_WEEK": "今週を公開",
+    "PUBLISH_WEEK": "今週の献立を公開",
     "UNPUBLISH": "公開を解除",
-    "MY_WEEK": "マイウィーク",
+    "MY_WEEK": "今週の献立",
     "CHEF": "シェフ",
-    "CHEF_WEEK_VIEWING": "{{name}}の今週を表示中",
+    "CHEF_WEEK_VIEWING": "週間献立 · {{name}}",
     "THIS_WEEK": "今週",
     "NEXT_WEEK": "来週",
     "IN_N_WEEKS": "{{n}}週間後",
     "LAST_WEEK": "先週",
-    "N_WEEKS_AGO": "{{n}}週間前"
+    "N_WEEKS_AGO": "{{n}}週間前",
+    "PUBLISH_SUCCESS": "家族が今週の献立を見られるようになりました。",
+    "PUBLISH_FAILED": "公開できませんでした。もう一度お試しください。",
+    "UNPUBLISH_SUCCESS": "今週の献立を家族に非公開にしました。",
+    "UNPUBLISH_FAILED": "公開を取り消せませんでした。もう一度お試しください。",
+    "NIGHT": "おやすみなさい",
+    "MORNING": "おはようございます",
+    "LUNCH": "どうぞ召し上がれ",
+    "AFTERNOON": "こんにちは",
+    "EVENING": "こんばんは"
+  },
+  "GUIDE": {
+    "OPEN": "使い方を見る",
+    "CLOSE": "ガイドを閉じる",
+    "SKIP": "スキップ",
+    "BACK": "戻る",
+    "NEXT": "次へ",
+    "FINISH": "始めましょう！",
+    "PROGRESS": "{{total}}ステップ中 {{current}}ステップ目",
+    "MASCOT_ALT": "Ateplaのシェフマスコット、ピポ",
+    "STEPS": {
+      "PLATES": {
+        "TITLE": "料理を管理",
+        "TEXT": "「{{plates}}」で「{{create}}」または「＋」をタップして、お気に入りの料理を追加しましょう。"
+      },
+      "PLANNING": {
+        "TITLE": "週の計画を立てましょう",
+        "TEXT": "「{{home}}」から「{{week}}」を開き、「{{edit}}」をタップすると、各日の横に鉛筆のアイコンが表示されます。"
+      },
+      "SELECTION": {
+        "TITLE": "1日に3品まで選べます",
+        "TEXT": "「{{choose}}」で料理を選び、どの食事にするかを指定します。一覧が空の場合は、先に「{{plates}}」で料理を追加してください。"
+      },
+      "PUBLISH": {
+        "TITLE": "家族と共有しましょう",
+        "TEXT": "家族のシェフの方は「{{publish}}」をタップすると、家族全員が今週の献立を確認できます。"
+      },
+      "GROCERY": {
+        "TITLE": "買い物リスト",
+        "TEXT": "「{{grocery}}」に食材を手入力してください。献立からは自動で追加されません。シェフのリストは家族全員が確認できます。"
+      },
+      "INTRO": {
+        "TITLE": "こんにちは、ピポです！",
+        "TEXT": "一緒に1週間の献立を立てましょう。知りたい項目を選ぶか、最初からツアーを始めてください。ツアー中の変更は保存しません。"
+      },
+      "DAY": {
+        "TITLE": "日付を選びましょう",
+        "TEXT": "変更したい日の横にある鉛筆をタップします。まずは初日を開いて説明しますね。"
+      },
+      "SAVE": {
+        "TITLE": "選択を保存しましょう",
+        "TEXT": "「{{save}}」をタップすると、選んだ料理が週間献立に反映されます。今回は保存せずに戻ります。"
+      }
+    },
+    "START": "ツアーを開始",
+    "MENU_HINT": "メニューの黄色い枠で囲まれた項目か、下のボタンをタップして進んでください。"
   },
   "LOGIN": {
     "TITLE": "ログイン",
@@ -52,10 +125,16 @@
     "PASSWORD": "パスワード",
     "SUBMIT": "ログイン",
     "CONTINUE_WITH_GOOGLE": "Googleで続行",
-    "NOT_REGISTERED": "未登録ですか？こちらをクリック！",
+    "NOT_REGISTERED": "アカウントをお持ちでない方は新規登録",
     "ALREADY_REGISTERED": "登録済みですか？ログイン",
     "HERO_TITLE": "ようこそ",
-    "HERO_SUBTITLE": "ワンクリックで食事を計画"
+    "HERO_SUBTITLE": "ワンクリックで食事を計画",
+    "CONTINUE_WITH_APPLE": "Appleで続ける",
+    "GOOGLE_FAILED": "Google でログインできませんでした",
+    "SIGNING_IN": "ログイン中…",
+    "INVALID_TOKEN": "ログインリンクが無効か、有効期限が切れています。",
+    "BACK": "ログイン画面に戻る",
+    "FAILED": "ログインできませんでした。メールアドレスとパスワードをご確認ください。"
   },
   "REGISTER": {
     "TITLE": "登録",
@@ -65,7 +144,8 @@
     "PASSWORD_REQUIREMENTS": "パスワードは6〜8文字で、大文字と特殊文字をそれぞれ1文字以上含める必要があります。",
     "CONFIRM_PASSWORD": "パスワードの確認",
     "PASSWORD_MISMATCH": "パスワードが一致する必要があります。",
-    "SUBMIT": "登録"
+    "SUBMIT": "登録",
+    "FAILED": "アカウントを作成できませんでした。入力内容を確認してもう一度お試しください。"
   },
   "SETTINGS": {
     "TITLE": "設定",
@@ -90,7 +170,7 @@
     "ITEMS": {
       "LANDING": {
         "TITLE": "ホーム",
-        "DESC": "今週の食事を確認し、シェフとしてメニューを公開し、計画を管理します。"
+        "DESC": "1週間の献立を立てましょう。シェフは献立を家族全員に公開できます。"
       },
       "MANAGE_PLATES": {
         "TITLE": "料理を管理",
@@ -98,7 +178,7 @@
       },
       "FAMILY": {
         "TITLE": "家族を管理",
-        "DESC": "家族を作成し、メンバーを招待して、料理を共有しましょう。"
+        "DESC": "家族を作成し、メンバーを追加して料理を共有しましょう。"
       },
       "SHARED_PLATES": {
         "TITLE": "共有料理",
@@ -127,7 +207,7 @@
         "TITLE": "料理を作成",
         "STEP1": {
           "LABEL": "料理を管理を開く",
-          "DESC": "サイドメニューを開いて「料理を管理」を選択します。"
+          "DESC": "サイドメニューを開いて「{{plates}}」を選択します。"
         },
         "STEP2": {
           "LABEL": "料理を追加",
@@ -143,7 +223,7 @@
         }
       },
       "CHEF_WEEK": {
-        "TITLE": "今週を公開（シェフ）",
+        "TITLE": "今週の献立を公開（シェフ）",
         "STEP1": {
           "LABEL": "ホームへ移動",
           "DESC": "シェフはホーム画面を開いて今週を確認します。"
@@ -157,34 +237,34 @@
           "DESC": "公開ボタンをタップすると、メンバーにメニューが表示されます。"
         },
         "STEP4": {
-          "LABEL": "家族が閲覧",
+          "LABEL": "共有した献立",
           "DESC": "メンバーはホーム画面でシェフのメニューを自動的に確認できます。"
         }
       },
       "FAMILY": {
-        "TITLE": "家族に参加",
+        "TITLE": "メンバーを追加",
         "STEP1": {
           "LABEL": "家族メニュー",
-          "DESC": "メニューを開いて「家族を管理」を選択します。"
+          "DESC": "メニューを開いて「{{family}}」を選択します。"
         },
         "STEP2": {
-          "LABEL": "招待を受け取る",
-          "DESC": "シェフがメールまたはコードで招待を送信します。"
+          "LABEL": "家族を選択",
+          "DESC": "メンバーを追加する家族を選びます。"
         },
         "STEP3": {
-          "LABEL": "承認",
-          "DESC": "招待を承認して家族に参加します。"
+          "LABEL": "メンバーのメールアドレス",
+          "DESC": "相手のAteplaアカウントに登録されているメールアドレスを入力します。"
         },
         "STEP4": {
-          "LABEL": "共有アクセス",
-          "DESC": "共有料理とシェフの週間メニューを確認できるようになります。"
+          "LABEL": "メンバーを追加",
+          "DESC": "「{{add}}」をタップすると、家族にメンバーが追加されます。"
         }
       },
       "GROCERY": {
         "TITLE": "買い物リストを使う",
         "STEP1": {
           "LABEL": "リストを開く",
-          "DESC": "メニューから「買い物リスト」を選択します。"
+          "DESC": "メニューから「{{grocery}}」を選択します。"
         },
         "STEP2": {
           "LABEL": "商品を追加",
@@ -202,7 +282,8 @@
     "AVATAR_URL": "アバターURL",
     "NAME": "名前",
     "EMAIL": "メールアドレス",
-    "SAVE": "プロフィールを保存"
+    "SAVE": "プロフィールを保存",
+    "EMAIL_USED": "このメールアドレスはすでに使用されています。"
   },
   "PREFERENCES": {
     "TITLE": "アプリの環境設定",
@@ -212,7 +293,7 @@
     "FRENCH": "フランス語",
     "SPANISH": "スペイン語",
     "ARABIC": "アラビア語",
-    "MANDARIN": "中国語（北京語）",
+    "MANDARIN": "中国語（標準語）",
     "RUSSIAN": "ロシア語",
     "POLISH": "ポーランド語",
     "GERMAN": "ドイツ語",
@@ -240,12 +321,16 @@
     "CANCEL": "キャンセル",
     "DELETE": "削除",
     "FINAL_CONFIRMATION": "最終確認",
-    "TYPE_DELETE": "アカウント削除を確認するために「DELETE」と入力してください。",
-    "TYPE_DELETE_PLACEHOLDER": "DELETE と入力",
+    "TYPE_DELETE": "アカウント削除を確認するために「削除」と入力してください。",
+    "TYPE_DELETE_PLACEHOLDER": "削除 と入力",
     "PERMANENTLY_DELETE": "完全に削除",
-    "DELETE_FAILED": "アカウントの削除に失敗しました"
+    "DELETE_FAILED": "アカウントの削除に失敗しました",
+    "DELETE_WORD": "削除",
+    "WRONG_PASSWORD": "現在のパスワードが正しくありません。",
+    "GOOGLE_PASSWORD": "Google でログインしています。Google アカウントでパスワードを変更してください。"
   },
   "PLATES": {
+    "CREATE_PLATE": "料理を作成",
     "MANAGE": "料理を管理",
     "CANCEL": "キャンセル",
     "SELECT": "選択",
@@ -258,7 +343,27 @@
     "DELETE_SUCCESS": "削除に成功しました",
     "REMOVE_SUCCESS": "削除に成功しました",
     "DELETE_FAILED": "削除に失敗しました",
-    "REMOVE_FAILED": "削除に失敗しました"
+    "REMOVE_FAILED": "削除に失敗しました",
+    "CONFIRM_ACTION": "「{{action}}」の確認",
+    "MY_PLATES": "マイ料理",
+    "PLATE_COUNT_SINGULAR": "品",
+    "PLATE_COUNT_PLURAL": "品",
+    "SELECTED_COUNT_SINGULAR": "件選択中",
+    "SELECTED_COUNT_PLURAL": "件選択中",
+    "SHARE": "共有",
+    "SEARCH_PLACEHOLDER": "料理を検索…",
+    "RESULT_COUNT_SINGULAR": "件",
+    "RESULT_COUNT_PLURAL": "件",
+    "NO_DESCRIPTION": "説明なし",
+    "REMOVE": "一覧から外す",
+    "NO_PLATES_TITLE": "料理がまだありません",
+    "NO_PLATES_HINT": "最初の料理を登録して、献立を立てましょう。",
+    "NO_RESULTS_TITLE": "該当する料理がありません",
+    "NO_RESULTS_HINT": "別のキーワードをお試しください。",
+    "UNKNOWN_ERROR": "不明なサーバーエラー",
+    "DELETE": "削除",
+    "PLATE_FEW": "品",
+    "RESULT_FEW": "件"
   },
   "CHOOSE_DATE": {
     "NEXT": "次へ",
@@ -322,19 +427,19 @@
     "MEMBERS": "メンバー：",
     "FAMILY_MEMBERS": "家族メンバー：",
     "ROLE": "役割：",
-    "INVITE_TO_FAMILY": "家族に招待",
+    "INVITE_TO_FAMILY": "メンバーを追加",
     "SELECT_FAMILY": "家族を選択",
     "CHOOSE_FAMILY": "家族を選択",
-    "ENTER_EMAIL": "招待するメールアドレスを入力",
-    "SEND_INVITATION": "招待を送信",
+    "ENTER_EMAIL": "メンバーのメールアドレス",
+    "SEND_INVITATION": "メンバーを追加",
     "LOAD_FAILED": "家族の読み込みに失敗しました",
     "NAME_REQUIRED": "家族名は必須です",
     "CREATE_SUCCESS": "家族を作成しました！",
     "CREATE_FAILED": "家族の作成に失敗しました：",
     "SELECT_FAMILY_FIRST": "まず家族を選択してください",
     "EMAIL_REQUIRED": "メールアドレスは必須です",
-    "INVITE_SUCCESS": "招待を送信しました！",
-    "INVITE_FAILED": "招待の送信に失敗しました：",
+    "INVITE_SUCCESS": "家族にメンバーを追加しました。",
+    "INVITE_FAILED": "メンバーを追加できませんでした。",
     "MEMBER_LIMIT_REACHED": "この家族は招待メンバーの上限（{{max}}人）に達しています。",
     "CONFIRM_DELETION": "削除の確認",
     "DELETE_FAMILY": "家族を削除",
@@ -346,7 +451,21 @@
     "REMOVE_MEMBER_MESSAGE": "家族から「{{name}}」を削除してもよろしいですか？",
     "REMOVE": "削除",
     "MEMBER_REMOVED": "メンバーを削除しました！",
-    "REMOVE_FAILED": "メンバーの削除に失敗しました："
+    "REMOVE_FAILED": "メンバーの削除に失敗しました：",
+    "DEFAULT_ROLE": "メンバー",
+    "CANCEL": "キャンセル",
+    "DELETE": "削除",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "WEEK_TITLE": "家族の週間献立",
+    "EMPTY": "この家族にはまだメンバーがいません。",
+    "ADMIN": "管理者",
+    "WEEK_FAILED": "週間献立を読み込めませんでした。もう一度お試しください。",
+    "LOADING_WEEK": "週間献立を読み込み中…",
+    "ALREADY_MEMBER": "この方はすでに家族のメンバーです。",
+    "NOT_FOUND": "このメールアドレスのアカウントはありません。",
+    "ONE_FAMILY": "現在の家族を退会してから新しい家族を作成してください。",
+    "CHEF_LIMIT": "この方は登録できるシェフの上限に達しています。",
+    "NO_PERMISSION": "この操作を行う権限がありません。"
   },
   "SHARED_PLATES": {
     "TITLE": "共有料理",
@@ -360,7 +479,7 @@
     "PULL_TO_REFRESH": "引っ張って更新...",
     "REFRESHING": "更新中...",
     "SHARED_BY": "共有者：",
-    "IN": "",
+    "IN": "グループ：",
     "NO_RECEIVED": "受信した共有料理はありません",
     "NO_RECEIVED_MESSAGE": "まだ共有料理を受信していません。",
     "LOADING_RECEIVED": "受信した料理を読み込み中...",
@@ -372,16 +491,19 @@
     "CONFIRM_UNSHARE": "共有解除の確認",
     "UNSHARE_MESSAGE": "「{{label}}」の共有を解除してもよろしいですか？",
     "UNSHARE_SUCCESS": "料理の共有を解除しました",
-    "UNSHARE_FAILED": "料理の共有解除でエラーが発生しました：",
+    "UNSHARE_FAILED": "料理の共有解除でエラーが発生しました",
     "PLEASE_SELECT": "少なくとも1つの料理を選択してください",
-    "BATCH_UNSHARE_MESSAGE": "{{count}}件の料理の共有を解除してもよろしいですか？",
-    "BATCH_UNSHARE_BUTTON": "{{count}}件の共有を解除",
-    "BATCH_SUCCESS": "{{count}}件の料理の共有を解除しました",
-    "BATCH_FAILED": "{{count}}件の料理が失敗しました：{{errorMsg}}",
-    "BATCH_ERROR": "料理の共有解除でエラーが発生しました："
+    "BATCH_UNSHARE_MESSAGE": "選択した料理の共有を停止しますか？ ({{count}})",
+    "BATCH_UNSHARE_BUTTON": "共有を解除 ({{count}})",
+    "BATCH_SUCCESS": "料理の共有を解除しました ({{count}})",
+    "BATCH_FAILED": "更新できなかった料理は{{count}}品です。 — {{errorMsg}}",
+    "BATCH_ERROR": "料理の共有解除でエラーが発生しました",
+    "SELECTED_COUNT_SINGULAR": "件選択中",
+    "SELECTED_COUNT_PLURAL": "件選択中",
+    "FAILED_COUNT": "更新できなかった料理は{{count}}品です。"
   },
   "SHARE_MODAL": {
-    "SHARE_PLATES": "{{count}}件の料理を共有",
+    "SHARE_PLATES": "共有 ({{count}})",
     "SHARE_SINGLE": "「{{label}}」を共有",
     "CLOSE": "閉じる",
     "SELECTED_PLATES": "選択した料理（{{count}}件）",
@@ -389,13 +511,13 @@
     "CHOOSE_FAMILY": "家族を選択",
     "SELECT_USER": "家族内のユーザーを選択",
     "CHOOSE_USER": "ユーザーを選択",
-    "SHARE_PLATES_BUTTON": "{{count}}件の料理を共有",
+    "SHARE_PLATES_BUTTON": "共有 ({{count}})",
     "SHARE_PLATE_BUTTON": "料理を共有",
     "SELECT_USER_ERROR": "ユーザーを選択してください",
     "NO_PLATES": "料理が選択されていません",
-    "SHARE_SUCCESS": "{{count}}件の料理を共有しました！",
-    "SHARE_FAILED": "{{count}}件の料理が失敗しました：{{errorMsg}}",
-    "SHARE_ERROR": "料理の共有に失敗しました："
+    "SHARE_SUCCESS": "共有しました ({{count}})",
+    "SHARE_FAILED": "更新できなかった料理は{{count}}品です。 — {{errorMsg}}",
+    "SHARE_ERROR": "料理の共有に失敗しました"
   },
   "PLATE_DETAILS": {
     "TITLE": "料理を管理",
@@ -416,7 +538,27 @@
     "UNIT": "単位",
     "ADD_INGREDIENT": "食材を追加",
     "STEPS": "調理手順",
-    "STEPS_PLACEHOLDER": "手順を1行ずつ入力"
+    "STEPS_PLACEHOLDER": "手順を1行ずつ入力",
+    "PLATE_NAME_PLACEHOLDER": "例：鶏肉のハーブ焼き",
+    "DESCRIPTION_LABEL": "説明",
+    "DESCRIPTION_PLACEHOLDER": "料理の簡単な説明を入力",
+    "PHOTO": "写真",
+    "NO_INGREDIENTS": "材料はまだありません",
+    "EDIT_TITLE": "料理を編集",
+    "CREATE_TITLE": "新しい料理",
+    "EDIT_SUBTITLE": "料理の情報を更新します",
+    "CREATE_SUBTITLE": "献立に料理を追加しましょう",
+    "SAVE_CHANGES": "変更を保存",
+    "CATEGORY_BREAKFAST_DESC": "一日の始まりに",
+    "CATEGORY_LUNCH_DESC": "お昼のひと休み",
+    "CATEGORY_DINNER_DESC": "一日の締めくくりに",
+    "PLATE_NAME_LABEL": "料理名",
+    "CATEGORY_TITLE": "カテゴリ",
+    "INGREDIENT_NAME_PLACEHOLDER": "名前",
+    "INGREDIENT_QTY_PLACEHOLDER": "数量",
+    "INGREDIENT_UNIT_PLACEHOLDER": "単位",
+    "REMOVE": "一覧から外す",
+    "GENERAL": "料理の詳細"
   },
   "GROCERY_LIST": {
     "TITLE": "買い物リスト",
@@ -440,7 +582,12 @@
     "CONFIRM": "確認",
     "REGENERATE_SUCCESS": "買い物リストを再生成しました",
     "REGENERATE_FAILED": "買い物リストの再生成に失敗しました",
-    "TOGGLE_FAILED": "項目の更新に失敗しました"
+    "TOGGLE_FAILED": "項目の更新に失敗しました",
+    "NAME_REQUIRED": "品名を入力してください。",
+    "ADD_FAILED": "商品を追加できませんでした。",
+    "DELETE_CONFIRM": "「{{name}}」を削除しますか？",
+    "DELETE_FAILED": "商品を削除できませんでした。",
+    "UNIT_EXAMPLE": "リットル"
   },
   "SUBSCRIPTION": {
     "TITLE": "サブスクリプション",
@@ -461,12 +608,22 @@
     "CANCEL_SUBSCRIPTION": "サブスクリプションをキャンセル",
     "CANCEL_CONFIRM_TITLE": "サブスクリプションをキャンセル",
     "CANCEL_CONFIRM_MESSAGE": "サブスクリプションをキャンセルしてもよろしいですか？現在の期間終了まではアクセスできます。",
-    "MANAGE_SUBSCRIPTION": "サブスクリプションを管理"
+    "MANAGE_SUBSCRIPTION": "サブスクリプションを管理",
+    "SUCCESS_MESSAGE": "登録が完了しました。",
+    "CANCELLED": "解約を受け付けました。",
+    "BASIC_DESC": "アプリの基本機能",
+    "PRO_DESC": "主な機能をすべて利用可能",
+    "PREMIUM_DESC": "すべての機能を利用可能",
+    "MEALS": "食事の管理",
+    "PLANNING": "週間献立の作成",
+    "GROCERIES": "買い物リスト",
+    "SHARING": "家族との共有",
+    "SUPPORT": "優先サポート"
   },
   "WORLDWIDE_RECIPES": {
     "TITLE": "世界のレシピ",
-    "SUBTITLE": "世界中の100の夕食アイデアを探索しましょう。",
-    "RECIPE_COUNT": "{{count}}件のレシピ",
+    "SUBTITLE": "世界各地の新しい料理を見つけましょう。",
+    "RECIPE_COUNT": "レシピ ({{count}})",
     "RECIPE_LABEL": "レシピ",
     "REGION_LABEL": "地域",
     "POPULAR_TITLE": "人気",

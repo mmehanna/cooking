@@ -1,6 +1,21 @@
 {
+  "API_ERRORS": {
+    "SHORT_PASSWORD": "Das Passwort muss mindestens 6 Zeichen lang sein.",
+    "NETWORK": "Server nicht erreichbar. Prüfe deine Verbindung.",
+    "SERVER": "Ein Serverfehler ist aufgetreten. Versuche es später erneut.",
+    "INVALID": "Prüfe deine Angaben und versuche es erneut.",
+    "FORBIDDEN": "Du hast keine Berechtigung für diese Aktion.",
+    "NOT_FOUND": "Dieser Eintrag wurde nicht gefunden oder ist nicht mehr zugänglich.",
+    "CONFLICT": "Diese Daten sind bereits vorhanden oder wurden geändert. Lade die Seite neu.",
+    "UNAVAILABLE": "Der Dienst ist vorübergehend nicht verfügbar. Versuche es später erneut.",
+    "GOOGLE_LOGIN": "Melde dich bei diesem Konto mit Google an.",
+    "ALREADY_SHARED": "Du teilst dieses Gericht bereits mit dieser Person.",
+    "NOT_MEMBER": "Diese Person gehört nicht zur ausgewählten Familie.",
+    "NO_SUBSCRIPTION": "Kein aktives Abo.",
+    "NO_DISHES": "Füge mindestens ein Gericht hinzu, bevor du den Wochenplan erstellen lässt."
+  },
   "APP": {
-    "MENU_TITLE": "Hier auswählen",
+    "MENU_TITLE": "Menü",
     "HOME": "Startseite",
     "CREATE_DAY_LIST": "Erstelle deine Tagesliste",
     "PLATE_FOR_DAY": "Gericht des Tages",
@@ -14,7 +29,10 @@
     "WORLDWIDE_RECIPES": "Weltweite Rezepte"
   },
   "COMMON": {
-    "BACK": "Zurück"
+    "BACK": "Zurück",
+    "OR": "oder",
+    "AVATAR": "Profilbild",
+    "CLEAR": "Löschen"
   },
   "LANDING": {
     "TITLE": "Menü",
@@ -39,23 +57,84 @@
     "UNPUBLISH": "Veröffentlichung aufheben",
     "MY_WEEK": "Meine Woche",
     "CHEF": "Koch",
-    "CHEF_WEEK_VIEWING": "Woche von {{name}} ansehen",
+    "CHEF_WEEK_VIEWING": "Wochenplan · {{name}}",
     "THIS_WEEK": "Diese Woche",
     "NEXT_WEEK": "Nächste Woche",
     "IN_N_WEEKS": "In {{n}} Wochen",
     "LAST_WEEK": "Letzte Woche",
-    "N_WEEKS_AGO": "Vor {{n}} Wochen"
+    "N_WEEKS_AGO": "Vor {{n}} Wochen",
+    "PUBLISH_SUCCESS": "Deine Familie kann den Wochenplan jetzt sehen.",
+    "PUBLISH_FAILED": "Veröffentlichen fehlgeschlagen. Versuche es erneut.",
+    "UNPUBLISH_SUCCESS": "Deine Familie kann den Wochenplan nicht mehr sehen.",
+    "UNPUBLISH_FAILED": "Veröffentlichung konnte nicht zurückgenommen werden. Versuche es erneut.",
+    "NIGHT": "Gute Nacht",
+    "MORNING": "Guten Morgen",
+    "LUNCH": "Guten Appetit",
+    "AFTERNOON": "Guten Tag",
+    "EVENING": "Guten Abend"
+  },
+  "GUIDE": {
+    "OPEN": "Wie funktioniert es?",
+    "CLOSE": "Anleitung schließen",
+    "SKIP": "Überspringen",
+    "BACK": "Zurück",
+    "NEXT": "Weiter",
+    "FINISH": "Los geht’s!",
+    "PROGRESS": "Schritt {{current}} von {{total}}",
+    "MASCOT_ALT": "Pipo, das Atepla-Kochmaskottchen",
+    "STEPS": {
+      "PLATES": {
+        "TITLE": "Verwalte deine Gerichte",
+        "TEXT": "Tippe unter „{{plates}}“ auf „{{create}}“ oder auf das Pluszeichen, um ein Lieblingsgericht hinzuzufügen."
+      },
+      "PLANNING": {
+        "TITLE": "Plane deine Woche",
+        "TEXT": "Öffne auf der Seite „{{home}}“ den Bereich „{{week}}“ und tippe auf „{{edit}}“. Neben jedem Tag erscheint ein Stift."
+      },
+      "SELECTION": {
+        "TITLE": "Wähle bis zu 3 Gerichte",
+        "TEXT": "Wähle unter „{{choose}}“ ein Gericht und die passende Mahlzeit aus. Ist die Liste leer, füge zuerst unter „{{plates}}“ ein Gericht hinzu."
+      },
+      "PUBLISH": {
+        "TITLE": "Teile mit deiner Familie",
+        "TEXT": "Wenn du die Chefrolle hast, tippe auf „{{publish}}“. Dann kann deine Familie den Wochenplan sehen."
+      },
+      "GROCERY": {
+        "TITLE": "Einkaufsliste",
+        "TEXT": "Trage die Zutaten unter „{{grocery}}“ von Hand ein. Sie werden nicht automatisch aus dem Wochenplan übernommen. Die ganze Familie kann die Liste des Familienkochs sehen."
+      },
+      "INTRO": {
+        "TITLE": "Hallo, ich bin Pipo!",
+        "TEXT": "Planen wir zusammen die Mahlzeiten für die Woche? Wähle ein Thema oder starte die ganze Tour. Ich speichere dabei keine Änderungen."
+      },
+      "DAY": {
+        "TITLE": "Wähle einen Tag",
+        "TEXT": "Tippe auf den Stift neben dem gewünschten Tag. Ich öffne den ersten Tag und zeige dir, wie es geht."
+      },
+      "SAVE": {
+        "TITLE": "Speichere deine Auswahl",
+        "TEXT": "Tippe auf „{{save}}“, um deine Auswahl in den Wochenplan zu übernehmen. Diesmal gehen wir zurück, ohne zu speichern."
+      }
+    },
+    "START": "Tour starten",
+    "MENU_HINT": "Tippe im Menü auf den gelb umrandeten Eintrag oder unten auf die Schaltfläche, um mir zu folgen."
   },
   "LOGIN": {
-    "TITLE": "anmelden",
+    "TITLE": "Anmelden",
     "EMAIL": "E-Mail",
     "PASSWORD": "Passwort",
     "SUBMIT": "Anmelden",
     "CONTINUE_WITH_GOOGLE": "Mit Google fortfahren",
-    "NOT_REGISTERED": "Nicht registriert? Hier klicken!",
+    "NOT_REGISTERED": "Noch kein Konto? Jetzt registrieren",
     "ALREADY_REGISTERED": "Bereits registriert? Anmelden",
     "HERO_TITLE": "Willkommen",
-    "HERO_SUBTITLE": "Plane deine Mahlzeiten mit einem Klick"
+    "HERO_SUBTITLE": "Plane deine Mahlzeiten mit einem Klick",
+    "CONTINUE_WITH_APPLE": "Mit Apple fortfahren",
+    "GOOGLE_FAILED": "Anmeldung mit Google fehlgeschlagen",
+    "SIGNING_IN": "Anmeldung läuft…",
+    "INVALID_TOKEN": "Der Anmeldelink ist ungültig oder abgelaufen.",
+    "BACK": "Zurück zur Anmeldung",
+    "FAILED": "Anmeldung fehlgeschlagen. Prüfe deine E-Mail-Adresse und dein Passwort."
   },
   "REGISTER": {
     "TITLE": "Registrieren",
@@ -65,7 +144,8 @@
     "PASSWORD_REQUIREMENTS": "Passwort muss 6 bis 8 Zeichen lang sein und mindestens einen Großbuchstaben und ein Sonderzeichen enthalten.",
     "CONFIRM_PASSWORD": "Passwort bestätigen",
     "PASSWORD_MISMATCH": "Passwörter müssen übereinstimmen.",
-    "SUBMIT": "Registrieren"
+    "SUBMIT": "Registrieren",
+    "FAILED": "Konto konnte nicht erstellt werden. Prüfe deine Angaben und versuche es erneut."
   },
   "SETTINGS": {
     "TITLE": "Einstellungen",
@@ -90,7 +170,7 @@
     "ITEMS": {
       "LANDING": {
         "TITLE": "Startseite",
-        "DESC": "Sieh dir deine wöchentlichen Mahlzeiten an, veröffentliche dein Menü als Koch und verwalte deine Planung."
+        "DESC": "Plane deine Mahlzeiten für die Woche. Als Familienkoch kannst du den Speiseplan für alle veröffentlichen."
       },
       "MANAGE_PLATES": {
         "TITLE": "Gerichte verwalten",
@@ -98,7 +178,7 @@
       },
       "FAMILY": {
         "TITLE": "Familie verwalten",
-        "DESC": "Erstelle eine Familie, lade Mitglieder ein und teile deine Gerichte mit ihnen."
+        "DESC": "Erstelle eine Familie, füge Mitglieder hinzu und teile deine Gerichte."
       },
       "SHARED_PLATES": {
         "TITLE": "Geteilte Gerichte",
@@ -127,7 +207,7 @@
         "TITLE": "Gericht erstellen",
         "STEP1": {
           "LABEL": "Gerichte verwalten öffnen",
-          "DESC": "Öffne das Seitenmenü und wähle „Gerichte verwalten“."
+          "DESC": "Öffne das Seitenmenü und wähle „{{plates}}“."
         },
         "STEP2": {
           "LABEL": "Gericht hinzufügen",
@@ -157,34 +237,34 @@
           "DESC": "Tippe auf die Veröffentlichen-Schaltfläche, damit Mitglieder das Menü sehen."
         },
         "STEP4": {
-          "LABEL": "Familie sieht",
+          "LABEL": "Geteilter Speiseplan",
           "DESC": "Mitglieder sehen das Menü des Kochs automatisch auf ihrer Startseite."
         }
       },
       "FAMILY": {
-        "TITLE": "Familie beitreten",
+        "TITLE": "Mitglied hinzufügen",
         "STEP1": {
           "LABEL": "Familienmenü",
-          "DESC": "Öffne das Menü und wähle „Familie verwalten“."
+          "DESC": "Öffne das Menü und wähle „{{family}}“."
         },
         "STEP2": {
-          "LABEL": "Einladung erhalten",
-          "DESC": "Der Koch sendet dir eine Einladung per E-Mail oder Code."
+          "LABEL": "Familie auswählen",
+          "DESC": "Wähle die Familie aus, zu der du die Person hinzufügen möchtest."
         },
         "STEP3": {
-          "LABEL": "Annehmen",
-          "DESC": "Nimm die Einladung an, um der Familie beizutreten."
+          "LABEL": "E-Mail-Adresse des Mitglieds",
+          "DESC": "Gib die E-Mail-Adresse ein, die mit dem Atepla-Konto der Person verknüpft ist."
         },
         "STEP4": {
-          "LABEL": "Gemeinsamer Zugriff",
-          "DESC": "Du kannst jetzt geteilte Gerichte und das Wochenmenü des Kochs sehen."
+          "LABEL": "Mitglied hinzufügen",
+          "DESC": "Tippe auf „{{add}}“, um die Person zur Familie hinzuzufügen."
         }
       },
       "GROCERY": {
         "TITLE": "Einkaufsliste verwenden",
         "STEP1": {
           "LABEL": "Liste öffnen",
-          "DESC": "Wähle im Menü „Einkaufsliste“."
+          "DESC": "Wähle im Menü „{{grocery}}“."
         },
         "STEP2": {
           "LABEL": "Artikel hinzufügen",
@@ -202,7 +282,8 @@
     "AVATAR_URL": "Avatar-URL",
     "NAME": "Name",
     "EMAIL": "E-Mail",
-    "SAVE": "Profil speichern"
+    "SAVE": "Profil speichern",
+    "EMAIL_USED": "Diese E-Mail-Adresse wird bereits verwendet."
   },
   "PREFERENCES": {
     "TITLE": "App-Präferenzen",
@@ -212,7 +293,7 @@
     "FRENCH": "Französisch",
     "SPANISH": "Spanisch",
     "ARABIC": "Arabisch",
-    "MANDARIN": "Mandarin",
+    "MANDARIN": "Mandarin-Chinesisch",
     "RUSSIAN": "Russisch",
     "POLISH": "Polnisch",
     "GERMAN": "Deutsch",
@@ -240,16 +321,20 @@
     "CANCEL": "Abbrechen",
     "DELETE": "Löschen",
     "FINAL_CONFIRMATION": "Finale Bestätigung",
-    "TYPE_DELETE": "Gib „DELETE“ ein, um die Löschung des Kontos zu bestätigen.",
-    "TYPE_DELETE_PLACEHOLDER": "DELETE eingeben",
+    "TYPE_DELETE": "Gib „LÖSCHEN“ ein, um die Löschung des Kontos zu bestätigen.",
+    "TYPE_DELETE_PLACEHOLDER": "LÖSCHEN eingeben",
     "PERMANENTLY_DELETE": "Dauerhaft löschen",
-    "DELETE_FAILED": "Konto konnte nicht gelöscht werden"
+    "DELETE_FAILED": "Konto konnte nicht gelöscht werden",
+    "DELETE_WORD": "LÖSCHEN",
+    "WRONG_PASSWORD": "Das aktuelle Passwort ist falsch.",
+    "GOOGLE_PASSWORD": "Du meldest dich mit Google an. Ändere dein Passwort in deinem Google-Konto."
   },
   "PLATES": {
+    "CREATE_PLATE": "Gericht erstellen",
     "MANAGE": "Verwalte deine Gerichte",
     "CANCEL": "Abbrechen",
     "SELECT": "Auswählen",
-    "EDIT": "bearbeiten",
+    "EDIT": "Bearbeiten",
     "PLEASE_SELECT": "Wähle mindestens ein Gericht aus",
     "CONFIRM_DELETE": "Löschen bestätigen",
     "CONFIRM_REMOVE": "Entfernen bestätigen",
@@ -258,11 +343,31 @@
     "DELETE_SUCCESS": "Erfolgreich gelöscht",
     "REMOVE_SUCCESS": "Erfolgreich entfernt",
     "DELETE_FAILED": "Löschen fehlgeschlagen",
-    "REMOVE_FAILED": "Entfernen fehlgeschlagen"
+    "REMOVE_FAILED": "Entfernen fehlgeschlagen",
+    "CONFIRM_ACTION": "„{{action}}“ bestätigen",
+    "MY_PLATES": "Meine Gerichte",
+    "PLATE_COUNT_SINGULAR": "Gericht",
+    "PLATE_COUNT_PLURAL": "Gerichte",
+    "SELECTED_COUNT_SINGULAR": "ausgewählt",
+    "SELECTED_COUNT_PLURAL": "ausgewählt",
+    "SHARE": "Teilen",
+    "SEARCH_PLACEHOLDER": "Gericht suchen…",
+    "RESULT_COUNT_SINGULAR": "Treffer",
+    "RESULT_COUNT_PLURAL": "Treffer",
+    "NO_DESCRIPTION": "Keine Beschreibung",
+    "REMOVE": "Entfernen",
+    "NO_PLATES_TITLE": "Noch keine Gerichte",
+    "NO_PLATES_HINT": "Erstelle dein erstes Gericht und plane deine Mahlzeiten.",
+    "NO_RESULTS_TITLE": "Keine Treffer",
+    "NO_RESULTS_HINT": "Versuche es mit einem anderen Suchbegriff.",
+    "UNKNOWN_ERROR": "Unbekannter Serverfehler",
+    "DELETE": "Löschen",
+    "PLATE_FEW": "Gerichte",
+    "RESULT_FEW": "Treffer"
   },
   "CHOOSE_DATE": {
     "NEXT": "Weiter",
-    "TITLE": "wähle das datum",
+    "TITLE": "Wähle das datum",
     "TITLE_LARGE": "Wähle dein Datum",
     "STEP_LABEL": "Planung",
     "SUBTITLE": "Wähle den Tag, für den du Mahlzeiten vorbereiten möchtest.",
@@ -281,7 +386,7 @@
     "LUNCH": "Mittagessen",
     "DINNER": "Abendessen",
     "SELECT_MEAL_TYPE": "Mahlzeitenart auswählen",
-    "DETAILS": "details",
+    "DETAILS": "Details",
     "WEEK_LIST_SAVED": "Deine Wochenliste wurde gespeichert!",
     "SAVE_SUCCESS": "Gerichte erfolgreich gespeichert!",
     "SAVE_FAILED": "Gerichte konnten nicht gespeichert werden. Bitte versuche es erneut.",
@@ -322,19 +427,19 @@
     "MEMBERS": "Mitglieder: ",
     "FAMILY_MEMBERS": "Familienmitglieder:",
     "ROLE": "Rolle: ",
-    "INVITE_TO_FAMILY": "In Familie einladen",
+    "INVITE_TO_FAMILY": "Mitglied hinzufügen",
     "SELECT_FAMILY": "Familie auswählen",
     "CHOOSE_FAMILY": "Wähle eine Familie",
-    "ENTER_EMAIL": "E-Mail-Adresse zum Einladen eingeben",
-    "SEND_INVITATION": "Einladung senden",
+    "ENTER_EMAIL": "E-Mail-Adresse des Mitglieds",
+    "SEND_INVITATION": "Mitglied hinzufügen",
     "LOAD_FAILED": "Familien konnten nicht geladen werden",
     "NAME_REQUIRED": "Familienname ist erforderlich",
     "CREATE_SUCCESS": "Familie erfolgreich erstellt!",
     "CREATE_FAILED": "Familie konnte nicht erstellt werden: ",
     "SELECT_FAMILY_FIRST": "Bitte zuerst eine Familie auswählen",
     "EMAIL_REQUIRED": "E-Mail ist erforderlich",
-    "INVITE_SUCCESS": "Einladung erfolgreich gesendet!",
-    "INVITE_FAILED": "Einladung konnte nicht gesendet werden: ",
+    "INVITE_SUCCESS": "Mitglied zur Familie hinzugefügt.",
+    "INVITE_FAILED": "Das Mitglied konnte nicht hinzugefügt werden.",
     "MEMBER_LIMIT_REACHED": "Diese Familie hat die Höchstzahl von {{max}} eingeladenen Mitgliedern erreicht.",
     "CONFIRM_DELETION": "Löschen bestätigen",
     "DELETE_FAMILY": "Familie löschen",
@@ -346,7 +451,21 @@
     "REMOVE_MEMBER_MESSAGE": "Bist du sicher, dass du „{{name}}“ aus der Familie entfernen möchtest?",
     "REMOVE": "Entfernen",
     "MEMBER_REMOVED": "Mitglied erfolgreich entfernt!",
-    "REMOVE_FAILED": "Mitglied konnte nicht entfernt werden: "
+    "REMOVE_FAILED": "Mitglied konnte nicht entfernt werden: ",
+    "DEFAULT_ROLE": "Mitglied",
+    "CANCEL": "Abbrechen",
+    "DELETE": "Löschen",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "WEEK_TITLE": "Wochenplan der Familie",
+    "EMPTY": "Diese Familie hat keine Mitglieder.",
+    "ADMIN": "Administrator",
+    "WEEK_FAILED": "Wochenplan konnte nicht geladen werden. Versuche es erneut.",
+    "LOADING_WEEK": "Wochenplan wird geladen…",
+    "ALREADY_MEMBER": "Diese Person gehört bereits zur Familie.",
+    "NOT_FOUND": "Für diese E-Mail-Adresse gibt es kein Konto.",
+    "ONE_FAMILY": "Verlasse deine aktuelle Familie, bevor du eine neue erstellst.",
+    "CHEF_LIMIT": "Diese Person hat die maximale Anzahl an Köchen erreicht.",
+    "NO_PERMISSION": "Dafür fehlt dir die Berechtigung."
   },
   "SHARED_PLATES": {
     "TITLE": "Geteilte Gerichte",
@@ -372,40 +491,43 @@
     "CONFIRM_UNSHARE": "Teilen aufheben bestätigen",
     "UNSHARE_MESSAGE": "Bist du sicher, dass du das Teilen von „{{label}}“ aufheben möchtest?",
     "UNSHARE_SUCCESS": "Teilen des Gerichts erfolgreich aufgehoben",
-    "UNSHARE_FAILED": "Fehler beim Aufheben des Teilens: ",
+    "UNSHARE_FAILED": "Fehler beim Aufheben des Teilens",
     "PLEASE_SELECT": "Wähle mindestens ein Gericht aus",
-    "BATCH_UNSHARE_MESSAGE": "Bist du sicher, dass du das Teilen von {{count}} Gericht(en) aufheben möchtest?",
-    "BATCH_UNSHARE_BUTTON": "Teilen von {{count}} aufheben",
-    "BATCH_SUCCESS": "Teilen von {{count}} Gericht(en) erfolgreich aufgehoben",
-    "BATCH_FAILED": "{{count}} Gericht(e) fehlgeschlagen: {{errorMsg}}",
-    "BATCH_ERROR": "Fehler beim Aufheben des Teilens: "
+    "BATCH_UNSHARE_MESSAGE": "Freigabe für die Auswahl aufheben? ({{count}})",
+    "BATCH_UNSHARE_BUTTON": "Teilen aufheben ({{count}})",
+    "BATCH_SUCCESS": "Teilen des Gerichts erfolgreich aufgehoben ({{count}})",
+    "BATCH_FAILED": "Nicht aktualisierte Gerichte: {{count}} — {{errorMsg}}",
+    "BATCH_ERROR": "Fehler beim Aufheben des Teilens",
+    "SELECTED_COUNT_SINGULAR": "ausgewählt",
+    "SELECTED_COUNT_PLURAL": "ausgewählt",
+    "FAILED_COUNT": "Nicht aktualisierte Gerichte: {{count}}"
   },
   "SHARE_MODAL": {
-    "SHARE_PLATES": "{{count}} Gerichte teilen",
-    "SHARE_SINGLE": "„{{label}}\" teilen",
+    "SHARE_PLATES": "Teilen ({{count}})",
+    "SHARE_SINGLE": "„{{label}}“ teilen",
     "CLOSE": "Schließen",
     "SELECTED_PLATES": "Ausgewählte Gerichte ({{count}})",
     "SELECT_FAMILY_OPTIONAL": "Familie auswählen (optional)",
     "CHOOSE_FAMILY": "Wähle eine Familie",
     "SELECT_USER": "Benutzer in Familie auswählen",
     "CHOOSE_USER": "Wähle einen Benutzer",
-    "SHARE_PLATES_BUTTON": "{{count}} Gerichte teilen",
+    "SHARE_PLATES_BUTTON": "Teilen ({{count}})",
     "SHARE_PLATE_BUTTON": "Gericht teilen",
     "SELECT_USER_ERROR": "Bitte einen Benutzer auswählen",
     "NO_PLATES": "Keine Gerichte ausgewählt",
-    "SHARE_SUCCESS": "{{count}} Gericht(e) erfolgreich geteilt!",
-    "SHARE_FAILED": "{{count}} Gericht(e) fehlgeschlagen: {{errorMsg}}",
-    "SHARE_ERROR": "Gerichte konnten nicht geteilt werden: "
+    "SHARE_SUCCESS": "Erfolgreich geteilt ({{count}})",
+    "SHARE_FAILED": "Nicht aktualisierte Gerichte: {{count}} — {{errorMsg}}",
+    "SHARE_ERROR": "Gerichte konnten nicht geteilt werden"
   },
   "PLATE_DETAILS": {
     "TITLE": "Verwalte dein Gericht",
-    "PLATE_NAME": "Gerichtname:",
+    "PLATE_NAME": "Name des Gerichts:",
     "PLATE_DESCRIPTION": "Gerichtbeschreibung:",
     "CATEGORY": "Kategorie:",
     "BREAKFAST": "Frühstück",
     "LUNCH": "Mittagessen",
     "DINNER": "Abendessen",
-    "TAKE_PICTURE": "ein foto machen",
+    "TAKE_PICTURE": "Foto aufnehmen",
     "SAVE": "Speichern",
     "AUTH_REQUIRED": "Authentifizierung erforderlich. Bitte anmelden.",
     "UPDATED": "Dein Gericht ist aktuell!",
@@ -416,7 +538,27 @@
     "UNIT": "Einheit",
     "ADD_INGREDIENT": "Zutat hinzufügen",
     "STEPS": "Zubereitungsschritte",
-    "STEPS_PLACEHOLDER": "Gib jeden Schritt in eine neue Zeile ein"
+    "STEPS_PLACEHOLDER": "Gib jeden Schritt in eine neue Zeile ein",
+    "PLATE_NAME_PLACEHOLDER": "Z. B. Brathähnchen mit Kräutern",
+    "DESCRIPTION_LABEL": "Beschreibung",
+    "DESCRIPTION_PLACEHOLDER": "Beschreibe dein Gericht kurz",
+    "PHOTO": "Foto",
+    "NO_INGREDIENTS": "Noch keine Zutaten",
+    "EDIT_TITLE": "Gericht bearbeiten",
+    "CREATE_TITLE": "Neues Gericht",
+    "EDIT_SUBTITLE": "Ändere die Angaben zum Gericht",
+    "CREATE_SUBTITLE": "Füge ein Gericht zum Speiseplan hinzu",
+    "SAVE_CHANGES": "Änderungen speichern",
+    "CATEGORY_BREAKFAST_DESC": "Gut in den Tag starten",
+    "CATEGORY_LUNCH_DESC": "Eine leckere Pause",
+    "CATEGORY_DINNER_DESC": "Den Tag genussvoll ausklingen lassen",
+    "PLATE_NAME_LABEL": "Name des Gerichts",
+    "CATEGORY_TITLE": "Kategorie",
+    "INGREDIENT_NAME_PLACEHOLDER": "Name",
+    "INGREDIENT_QTY_PLACEHOLDER": "Menge",
+    "INGREDIENT_UNIT_PLACEHOLDER": "Einheit",
+    "REMOVE": "Entfernen",
+    "GENERAL": "Angaben zum Gericht"
   },
   "GROCERY_LIST": {
     "TITLE": "Einkaufsliste",
@@ -440,7 +582,12 @@
     "CONFIRM": "Bestätigen",
     "REGENERATE_SUCCESS": "Einkaufsliste neu erstellt",
     "REGENERATE_FAILED": "Einkaufsliste konnte nicht neu erstellt werden",
-    "TOGGLE_FAILED": "Artikel konnte nicht aktualisiert werden"
+    "TOGGLE_FAILED": "Artikel konnte nicht aktualisiert werden",
+    "NAME_REQUIRED": "Gib einen Artikelnamen ein.",
+    "ADD_FAILED": "Artikel konnte nicht hinzugefügt werden.",
+    "DELETE_CONFIRM": "„{{name}}“ löschen?",
+    "DELETE_FAILED": "Artikel konnte nicht gelöscht werden.",
+    "UNIT_EXAMPLE": "Liter"
   },
   "SUBSCRIPTION": {
     "TITLE": "Abonnement",
@@ -461,12 +608,22 @@
     "CANCEL_SUBSCRIPTION": "Mein Abonnement kündigen",
     "CANCEL_CONFIRM_TITLE": "Abonnement kündigen",
     "CANCEL_CONFIRM_MESSAGE": "Bist du sicher, dass du dein Abonnement kündigen möchtest? Du behältst den Zugriff bis zum Ende der aktuellen Periode.",
-    "MANAGE_SUBSCRIPTION": "Mein Abonnement verwalten"
+    "MANAGE_SUBSCRIPTION": "Mein Abonnement verwalten",
+    "SUCCESS_MESSAGE": "Abo aktiviert.",
+    "CANCELLED": "Kündigung bestätigt.",
+    "BASIC_DESC": "Grundfunktionen der App",
+    "PRO_DESC": "Alle wichtigen Funktionen",
+    "PREMIUM_DESC": "Alle Funktionen inklusive",
+    "MEALS": "Mahlzeiten verwalten",
+    "PLANNING": "Wochenplanung",
+    "GROCERIES": "Einkaufslisten",
+    "SHARING": "Mit der Familie teilen",
+    "SUPPORT": "Bevorzugter Support"
   },
   "WORLDWIDE_RECIPES": {
     "TITLE": "Weltweite Rezepte",
-    "SUBTITLE": "Stöbere durch 100 Abendessen-Ideen aus jeder Ecke der Welt.",
-    "RECIPE_COUNT": "{{count}} Rezepte",
+    "SUBTITLE": "Entdecke neue Gerichte aus aller Welt.",
+    "RECIPE_COUNT": "Rezepte ({{count}})",
     "RECIPE_LABEL": "Rezepte",
     "REGION_LABEL": "Regionen",
     "POPULAR_TITLE": "Beliebteste",

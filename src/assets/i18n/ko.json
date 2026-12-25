@@ -1,6 +1,21 @@
 {
+  "API_ERRORS": {
+    "SHORT_PASSWORD": "비밀번호는 6자 이상이어야 합니다.",
+    "NETWORK": "서버에 연결할 수 없습니다. 네트워크 연결을 확인하세요.",
+    "SERVER": "서버 오류가 발생했습니다. 잠시 후 다시 시도하세요.",
+    "INVALID": "입력한 정보를 확인하고 다시 시도하세요.",
+    "FORBIDDEN": "이 작업을 수행할 권한이 없습니다.",
+    "NOT_FOUND": "항목을 찾을 수 없거나 더 이상 접근할 수 없습니다.",
+    "CONFLICT": "이미 존재하거나 변경된 데이터입니다. 페이지를 새로고침하세요.",
+    "UNAVAILABLE": "일시적으로 서비스를 이용할 수 없습니다. 잠시 후 다시 시도하세요.",
+    "GOOGLE_LOGIN": "이 계정에는 Google로 로그인하세요.",
+    "ALREADY_SHARED": "이미 이 사람과 공유한 요리입니다.",
+    "NOT_MEMBER": "선택한 가족의 구성원이 아닙니다.",
+    "NO_SUBSCRIPTION": "활성 구독이 없습니다.",
+    "NO_DISHES": "주간 식단을 자동으로 만들려면 요리를 한 가지 이상 추가하세요."
+  },
   "APP": {
-    "MENU_TITLE": "여기에서 선택",
+    "MENU_TITLE": "메뉴",
     "HOME": "홈",
     "CREATE_DAY_LIST": "오늘 목록 만들기",
     "PLATE_FOR_DAY": "오늘의 요리",
@@ -14,7 +29,10 @@
     "WORLDWIDE_RECIPES": "세계 각국의 레시피"
   },
   "COMMON": {
-    "BACK": "뒤로"
+    "BACK": "뒤로",
+    "OR": "또는",
+    "AVATAR": "프로필 사진",
+    "CLEAR": "지우기"
   },
   "LANDING": {
     "TITLE": "메뉴",
@@ -35,16 +53,71 @@
     "NO_PLATE_PLANNED": "계획된 요리 없음",
     "DRAFT_CHIP": "임시 저장 — 가족에게 보이지 않음",
     "PUBLISHED": "게시됨",
-    "PUBLISH_WEEK": "이번 주 게시",
+    "PUBLISH_WEEK": "주간 식단 게시",
     "UNPUBLISH": "게시 취소",
-    "MY_WEEK": "내 주간",
+    "MY_WEEK": "내 주간 식단",
     "CHEF": "셰프",
-    "CHEF_WEEK_VIEWING": "{{name}}의 이번 주 보기",
+    "CHEF_WEEK_VIEWING": "주간 식단 · {{name}}",
     "THIS_WEEK": "이번 주",
     "NEXT_WEEK": "다음 주",
     "IN_N_WEEKS": "{{n}}주 후",
     "LAST_WEEK": "지난주",
-    "N_WEEKS_AGO": "{{n}}주 전"
+    "N_WEEKS_AGO": "{{n}}주 전",
+    "PUBLISH_SUCCESS": "이제 가족이 이번 주 식단을 볼 수 있습니다.",
+    "PUBLISH_FAILED": "식단을 게시할 수 없습니다. 다시 시도하세요.",
+    "UNPUBLISH_SUCCESS": "가족에게 이번 주 식단이 더 이상 보이지 않습니다.",
+    "UNPUBLISH_FAILED": "게시를 취소할 수 없습니다. 다시 시도하세요.",
+    "NIGHT": "안녕히 주무세요",
+    "MORNING": "좋은 아침이에요",
+    "LUNCH": "맛있게 드세요",
+    "AFTERNOON": "좋은 오후예요",
+    "EVENING": "좋은 저녁이에요"
+  },
+  "GUIDE": {
+    "OPEN": "어떻게 사용하나요?",
+    "CLOSE": "가이드 닫기",
+    "SKIP": "건너뛰기",
+    "BACK": "이전",
+    "NEXT": "다음",
+    "FINISH": "시작하기!",
+    "PROGRESS": "{{total}}단계 중 {{current}}단계",
+    "MASCOT_ALT": "Atepla 셰프 마스코트 피포",
+    "STEPS": {
+      "PLATES": {
+        "TITLE": "요리 관리",
+        "TEXT": "‘{{plates}}’에서 ‘{{create}}’ 또는 ‘+’ 버튼을 눌러 좋아하는 요리를 추가하세요."
+      },
+      "PLANNING": {
+        "TITLE": "한 주를 계획해 보세요",
+        "TEXT": "‘{{home}}’에서 ‘{{week}}’을 열고 ‘{{edit}}’ 버튼을 누르면 각 날짜 옆에 연필 아이콘이 나타나요."
+      },
+      "SELECTION": {
+        "TITLE": "하루에 최대 3가지 요리 선택",
+        "TEXT": "‘{{choose}}’ 화면에서 요리를 선택하고 어느 끼니에 먹을지 정하세요. 목록이 비어 있으면 ‘{{plates}}’에서 먼저 요리를 추가하세요."
+      },
+      "PUBLISH": {
+        "TITLE": "가족과 공유하세요",
+        "TEXT": "가족의 셰프라면 ‘{{publish}}’ 버튼을 눌러 가족 모두가 이번 주 식단을 볼 수 있게 하세요."
+      },
+      "GROCERY": {
+        "TITLE": "장보기 목록",
+        "TEXT": "‘{{grocery}}’에 재료를 직접 추가하세요. 식단의 재료는 자동으로 추가되지 않아요. 가족 모두가 셰프의 목록을 볼 수 있어요."
+      },
+      "INTRO": {
+        "TITLE": "안녕하세요, 피포예요!",
+        "TEXT": "함께 일주일 식단을 짜 볼까요? 궁금한 주제를 선택하거나 처음부터 둘러보세요. 안내 중에는 변경 사항을 저장하지 않아요."
+      },
+      "DAY": {
+        "TITLE": "날짜를 선택하세요",
+        "TEXT": "변경할 날짜 옆의 연필을 누르세요. 첫날을 열어서 보여 드릴게요."
+      },
+      "SAVE": {
+        "TITLE": "선택을 저장하세요",
+        "TEXT": "‘{{save}}’ 버튼을 누르면 선택한 요리가 주간 식단에 반영돼요. 이번에는 저장하지 않고 돌아갈게요."
+      }
+    },
+    "START": "둘러보기 시작",
+    "MENU_HINT": "메뉴에서 노란색 테두리가 있는 항목이나 아래 버튼을 눌러 계속 진행하세요."
   },
   "LOGIN": {
     "TITLE": "로그인",
@@ -52,10 +125,16 @@
     "PASSWORD": "비밀번호",
     "SUBMIT": "로그인",
     "CONTINUE_WITH_GOOGLE": "Google로 계속",
-    "NOT_REGISTERED": "회원이 아니신가요? 여기를 클릭하세요!",
+    "NOT_REGISTERED": "계정이 없으신가요? 가입하기",
     "ALREADY_REGISTERED": "이미 회원이신가요? 로그인",
     "HERO_TITLE": "환영합니다",
-    "HERO_SUBTITLE": "한 번의 클릭으로 식사를 계획하세요"
+    "HERO_SUBTITLE": "한 번의 클릭으로 식사를 계획하세요",
+    "CONTINUE_WITH_APPLE": "Apple로 계속하기",
+    "GOOGLE_FAILED": "Google 로그인 실패",
+    "SIGNING_IN": "로그인 중…",
+    "INVALID_TOKEN": "로그인 링크가 유효하지 않거나 만료되었습니다.",
+    "BACK": "로그인 화면으로 돌아가기",
+    "FAILED": "로그인할 수 없습니다. 이메일과 비밀번호를 확인하세요."
   },
   "REGISTER": {
     "TITLE": "회원가입",
@@ -65,7 +144,8 @@
     "PASSWORD_REQUIREMENTS": "비밀번호는 6자에서 8자 사이이며, 최소 하나의 대문자와 하나의 특수 문자를 포함해야 합니다.",
     "CONFIRM_PASSWORD": "비밀번호 확인",
     "PASSWORD_MISMATCH": "비밀번호가 일치해야 합니다.",
-    "SUBMIT": "회원가입"
+    "SUBMIT": "회원가입",
+    "FAILED": "계정을 만들 수 없습니다. 입력 내용을 확인하고 다시 시도하세요."
   },
   "SETTINGS": {
     "TITLE": "설정",
@@ -90,7 +170,7 @@
     "ITEMS": {
       "LANDING": {
         "TITLE": "홈",
-        "DESC": "주간 식사를 확인하고, 셰프로서 메뉴를 게시하며, 계획을 관리하세요."
+        "DESC": "일주일 식단을 계획하세요. 셰프는 가족 모두에게 식단을 공개할 수 있어요."
       },
       "MANAGE_PLATES": {
         "TITLE": "요리 관리",
@@ -98,7 +178,7 @@
       },
       "FAMILY": {
         "TITLE": "가족 관리",
-        "DESC": "가족을 만들고, 멤버를 초대하며, 요리를 공유하세요."
+        "DESC": "가족을 만들고 구성원을 추가해 요리를 공유하세요."
       },
       "SHARED_PLATES": {
         "TITLE": "공유된 요리",
@@ -127,7 +207,7 @@
         "TITLE": "요리 만들기",
         "STEP1": {
           "LABEL": "요리 관리 열기",
-          "DESC": "사이드 메뉴를 열고 “요리 관리”를 선택하세요."
+          "DESC": "사이드 메뉴를 열고 “{{plates}}”를 선택하세요."
         },
         "STEP2": {
           "LABEL": "요리 추가",
@@ -157,34 +237,34 @@
           "DESC": "게시 버튼을 눌러 멤버들이 메뉴를 볼 수 있게 하세요."
         },
         "STEP4": {
-          "LABEL": "가족이 확인",
+          "LABEL": "공유한 식단",
           "DESC": "멤버들은 홈 화면에서 셰프의 메뉴를 자동으로 확인합니다."
         }
       },
       "FAMILY": {
-        "TITLE": "가족 참여",
+        "TITLE": "가족 구성원 추가",
         "STEP1": {
           "LABEL": "가족 메뉴",
-          "DESC": "메뉴를 열고 “가족 관리”를 선택하세요."
+          "DESC": "메뉴를 열고 “{{family}}”를 선택하세요."
         },
         "STEP2": {
-          "LABEL": "초대 수락",
-          "DESC": "셰프가 이메일 또는 코드로 초대장을 보냅니다."
+          "LABEL": "가족 선택",
+          "DESC": "구성원을 추가할 가족을 선택하세요."
         },
         "STEP3": {
-          "LABEL": "수락",
-          "DESC": "초대를 수락하여 가족에 참여하세요."
+          "LABEL": "구성원 이메일 주소",
+          "DESC": "상대방의 Atepla 계정에 등록된 이메일 주소를 입력하세요."
         },
         "STEP4": {
-          "LABEL": "공유 접근",
-          "DESC": "이제 공유된 요리와 셰프의 주간 메뉴를 확인할 수 있습니다."
+          "LABEL": "가족 구성원 추가",
+          "DESC": "‘{{add}}’ 버튼을 누르면 가족 구성원으로 추가됩니다."
         }
       },
       "GROCERY": {
         "TITLE": "장보기 목록 사용",
         "STEP1": {
           "LABEL": "목록 열기",
-          "DESC": "메뉴에서 “장보기 목록”을 선택하세요."
+          "DESC": "메뉴에서 “{{grocery}}”을 선택하세요."
         },
         "STEP2": {
           "LABEL": "상품 추가",
@@ -202,7 +282,8 @@
     "AVATAR_URL": "아바타 URL",
     "NAME": "이름",
     "EMAIL": "이메일",
-    "SAVE": "프로필 저장"
+    "SAVE": "프로필 저장",
+    "EMAIL_USED": "이미 사용 중인 이메일입니다."
   },
   "PREFERENCES": {
     "TITLE": "앱 환경 설정",
@@ -212,7 +293,7 @@
     "FRENCH": "프랑스어",
     "SPANISH": "스페인어",
     "ARABIC": "아랍어",
-    "MANDARIN": "중국어(북경어)",
+    "MANDARIN": "중국어(표준어)",
     "RUSSIAN": "러시아어",
     "POLISH": "폴란드어",
     "GERMAN": "독일어",
@@ -240,12 +321,16 @@
     "CANCEL": "취소",
     "DELETE": "삭제",
     "FINAL_CONFIRMATION": "최종 확인",
-    "TYPE_DELETE": "계정 삭제를 확인하려면 “DELETE”를 입력하세요.",
-    "TYPE_DELETE_PLACEHOLDER": "DELETE 입력",
+    "TYPE_DELETE": "계정 삭제를 확인하려면 “삭제”를 입력하세요.",
+    "TYPE_DELETE_PLACEHOLDER": "삭제 입력",
     "PERMANENTLY_DELETE": "영구 삭제",
-    "DELETE_FAILED": "계정 삭제에 실패했습니다"
+    "DELETE_FAILED": "계정 삭제에 실패했습니다",
+    "DELETE_WORD": "삭제",
+    "WRONG_PASSWORD": "현재 비밀번호가 올바르지 않습니다.",
+    "GOOGLE_PASSWORD": "Google로 로그인하고 있습니다. Google 계정에서 비밀번호를 변경하세요."
   },
   "PLATES": {
+    "CREATE_PLATE": "요리 만들기",
     "MANAGE": "요리 관리",
     "CANCEL": "취소",
     "SELECT": "선택",
@@ -258,7 +343,27 @@
     "DELETE_SUCCESS": "삭제 성공",
     "REMOVE_SUCCESS": "제거 성공",
     "DELETE_FAILED": "삭제 실패",
-    "REMOVE_FAILED": "제거 실패"
+    "REMOVE_FAILED": "제거 실패",
+    "CONFIRM_ACTION": "‘{{action}}’ 확인",
+    "MY_PLATES": "내 요리",
+    "PLATE_COUNT_SINGULAR": "개",
+    "PLATE_COUNT_PLURAL": "개",
+    "SELECTED_COUNT_SINGULAR": "개 선택됨",
+    "SELECTED_COUNT_PLURAL": "개 선택됨",
+    "SHARE": "공유",
+    "SEARCH_PLACEHOLDER": "요리 검색…",
+    "RESULT_COUNT_SINGULAR": "건",
+    "RESULT_COUNT_PLURAL": "건",
+    "NO_DESCRIPTION": "설명 없음",
+    "REMOVE": "목록에서 제거",
+    "NO_PLATES_TITLE": "아직 요리가 없어요",
+    "NO_PLATES_HINT": "첫 요리를 등록하고 식단을 계획해 보세요.",
+    "NO_RESULTS_TITLE": "검색 결과 없음",
+    "NO_RESULTS_HINT": "다른 검색어를 입력해 보세요.",
+    "UNKNOWN_ERROR": "알 수 없는 서버 오류",
+    "DELETE": "삭제",
+    "PLATE_FEW": "개",
+    "RESULT_FEW": "건"
   },
   "CHOOSE_DATE": {
     "NEXT": "다음",
@@ -322,19 +427,19 @@
     "MEMBERS": "구성원: ",
     "FAMILY_MEMBERS": "가족 구성원:",
     "ROLE": "역할: ",
-    "INVITE_TO_FAMILY": "가족에 초대",
+    "INVITE_TO_FAMILY": "가족 구성원 추가",
     "SELECT_FAMILY": "가족 선택",
     "CHOOSE_FAMILY": "가족을 선택하세요",
-    "ENTER_EMAIL": "초대할 이메일 주소 입력",
-    "SEND_INVITATION": "초대장 보내기",
+    "ENTER_EMAIL": "구성원 이메일 주소",
+    "SEND_INVITATION": "가족 구성원 추가",
     "LOAD_FAILED": "가족을 불러오지 못했습니다",
     "NAME_REQUIRED": "가족 이름은 필수입니다",
     "CREATE_SUCCESS": "가족이 성공적으로 생성되었습니다!",
     "CREATE_FAILED": "가족 생성에 실패했습니다: ",
     "SELECT_FAMILY_FIRST": "먼저 가족을 선택하세요",
     "EMAIL_REQUIRED": "이메일은 필수입니다",
-    "INVITE_SUCCESS": "초대장을 성공적으로 보냈습니다!",
-    "INVITE_FAILED": "초대장 보내기에 실패했습니다: ",
+    "INVITE_SUCCESS": "가족 구성원을 추가했습니다.",
+    "INVITE_FAILED": "가족 구성원을 추가할 수 없습니다.",
     "MEMBER_LIMIT_REACHED": "이 가족은 초대 구성원 최대 인원({{max}}명)에 도달했습니다.",
     "CONFIRM_DELETION": "삭제 확인",
     "DELETE_FAMILY": "가족 삭제",
@@ -346,7 +451,21 @@
     "REMOVE_MEMBER_MESSAGE": "가족에서 “{{name}}”을(를) 제거하시겠습니까?",
     "REMOVE": "제거",
     "MEMBER_REMOVED": "구성원이 성공적으로 제거되었습니다!",
-    "REMOVE_FAILED": "구성원 제거에 실패했습니다: "
+    "REMOVE_FAILED": "구성원 제거에 실패했습니다: ",
+    "DEFAULT_ROLE": "구성원",
+    "CANCEL": "취소",
+    "DELETE": "삭제",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "WEEK_TITLE": "가족 주간 식단",
+    "EMPTY": "가족 구성원이 없습니다.",
+    "ADMIN": "관리자",
+    "WEEK_FAILED": "주간 식단을 불러올 수 없습니다. 다시 시도하세요.",
+    "LOADING_WEEK": "주간 식단을 불러오는 중…",
+    "ALREADY_MEMBER": "이미 가족 구성원입니다.",
+    "NOT_FOUND": "해당 이메일로 등록된 계정이 없습니다.",
+    "ONE_FAMILY": "기존 가족에서 탈퇴한 후 새 가족을 만드세요.",
+    "CHEF_LIMIT": "이 사용자는 등록 가능한 셰프 수를 초과했습니다.",
+    "NO_PERMISSION": "이 작업을 수행할 권한이 없습니다."
   },
   "SHARED_PLATES": {
     "TITLE": "공유된 요리",
@@ -360,7 +479,7 @@
     "PULL_TO_REFRESH": "당겨서 새로고침...",
     "REFRESHING": "새로고침 중...",
     "SHARED_BY": "공유한 사람: ",
-    "IN": "",
+    "IN": "그룹: ",
     "NO_RECEIVED": "받은 공유 요리가 없습니다",
     "NO_RECEIVED_MESSAGE": "아직 공유 요리를 받지 않았습니다.",
     "LOADING_RECEIVED": "받은 요리를 불러오는 중...",
@@ -372,16 +491,19 @@
     "CONFIRM_UNSHARE": "공유 해제 확인",
     "UNSHARE_MESSAGE": "“{{label}}”의 공유를 해제하시겠습니까?",
     "UNSHARE_SUCCESS": "요리 공유가 성공적으로 해제되었습니다",
-    "UNSHARE_FAILED": "요리 공유 해제 중 오류: ",
+    "UNSHARE_FAILED": "요리 공유 해제 중 오류",
     "PLEASE_SELECT": "최소한 하나의 요리를 선택하세요",
-    "BATCH_UNSHARE_MESSAGE": "{{count}}개의 요리 공유를 해제하시겠습니까?",
-    "BATCH_UNSHARE_BUTTON": "{{count}}개 공유 해제",
-    "BATCH_SUCCESS": "{{count}}개의 요리 공유가 성공적으로 해제되었습니다",
-    "BATCH_FAILED": "{{count}}개의 요리 실패: {{errorMsg}}",
-    "BATCH_ERROR": "요리 공유 해제 중 오류: "
+    "BATCH_UNSHARE_MESSAGE": "선택한 요리의 공유를 중지할까요? ({{count}})",
+    "BATCH_UNSHARE_BUTTON": "공유 해제 ({{count}})",
+    "BATCH_SUCCESS": "요리 공유가 성공적으로 해제되었습니다 ({{count}})",
+    "BATCH_FAILED": "업데이트하지 못한 요리 수: {{count}} — {{errorMsg}}",
+    "BATCH_ERROR": "요리 공유 해제 중 오류",
+    "SELECTED_COUNT_SINGULAR": "개 선택됨",
+    "SELECTED_COUNT_PLURAL": "개 선택됨",
+    "FAILED_COUNT": "업데이트하지 못한 요리 수: {{count}}"
   },
   "SHARE_MODAL": {
-    "SHARE_PLATES": "{{count}}개의 요리 공유",
+    "SHARE_PLATES": "공유 ({{count}})",
     "SHARE_SINGLE": "“{{label}}” 공유",
     "CLOSE": "닫기",
     "SELECTED_PLATES": "선택한 요리({{count}}개)",
@@ -389,13 +511,13 @@
     "CHOOSE_FAMILY": "가족을 선택하세요",
     "SELECT_USER": "가족 내 사용자 선택",
     "CHOOSE_USER": "사용자를 선택하세요",
-    "SHARE_PLATES_BUTTON": "{{count}}개의 요리 공유",
+    "SHARE_PLATES_BUTTON": "공유 ({{count}})",
     "SHARE_PLATE_BUTTON": "요리 공유",
     "SELECT_USER_ERROR": "사용자를 선택하세요",
     "NO_PLATES": "선택된 요리가 없습니다",
-    "SHARE_SUCCESS": "{{count}}개의 요리를 성공적으로 공유했습니다!",
-    "SHARE_FAILED": "{{count}}개의 요리 실패: {{errorMsg}}",
-    "SHARE_ERROR": "요리 공유에 실패했습니다: "
+    "SHARE_SUCCESS": "공유 완료 ({{count}})",
+    "SHARE_FAILED": "업데이트하지 못한 요리 수: {{count}} — {{errorMsg}}",
+    "SHARE_ERROR": "요리 공유에 실패했습니다"
   },
   "PLATE_DETAILS": {
     "TITLE": "요리를 관리",
@@ -416,7 +538,27 @@
     "UNIT": "단위",
     "ADD_INGREDIENT": "재료 추가",
     "STEPS": "조리 단계",
-    "STEPS_PLACEHOLDER": "각 단계를 새 줄에 입력하세요"
+    "STEPS_PLACEHOLDER": "각 단계를 새 줄에 입력하세요",
+    "PLATE_NAME_PLACEHOLDER": "예: 허브 닭구이",
+    "DESCRIPTION_LABEL": "설명",
+    "DESCRIPTION_PLACEHOLDER": "요리를 간단히 소개해 주세요",
+    "PHOTO": "사진",
+    "NO_INGREDIENTS": "아직 재료가 없어요",
+    "EDIT_TITLE": "요리 수정",
+    "CREATE_TITLE": "새 요리",
+    "EDIT_SUBTITLE": "요리 정보를 수정하세요",
+    "CREATE_SUBTITLE": "식단에 요리를 추가하세요",
+    "SAVE_CHANGES": "변경 사항 저장",
+    "CATEGORY_BREAKFAST_DESC": "활기찬 하루의 시작",
+    "CATEGORY_LUNCH_DESC": "맛있는 휴식",
+    "CATEGORY_DINNER_DESC": "기분 좋은 하루의 마무리",
+    "PLATE_NAME_LABEL": "요리 이름",
+    "CATEGORY_TITLE": "카테고리",
+    "INGREDIENT_NAME_PLACEHOLDER": "이름",
+    "INGREDIENT_QTY_PLACEHOLDER": "수량",
+    "INGREDIENT_UNIT_PLACEHOLDER": "단위",
+    "REMOVE": "목록에서 제거",
+    "GENERAL": "요리 정보"
   },
   "GROCERY_LIST": {
     "TITLE": "장보기 목록",
@@ -440,7 +582,12 @@
     "CONFIRM": "확인",
     "REGENERATE_SUCCESS": "장보기 목록이 다시 생성되었습니다",
     "REGENERATE_FAILED": "장보기 목록 다시 생성에 실패했습니다",
-    "TOGGLE_FAILED": "항목 업데이트에 실패했습니다"
+    "TOGGLE_FAILED": "항목 업데이트에 실패했습니다",
+    "NAME_REQUIRED": "품목 이름을 입력하세요.",
+    "ADD_FAILED": "품목을 추가할 수 없습니다.",
+    "DELETE_CONFIRM": "‘{{name}}’ 항목을 삭제할까요?",
+    "DELETE_FAILED": "품목을 삭제할 수 없습니다.",
+    "UNIT_EXAMPLE": "리터"
   },
   "SUBSCRIPTION": {
     "TITLE": "구독",
@@ -461,12 +608,22 @@
     "CANCEL_SUBSCRIPTION": "내 구독 취소",
     "CANCEL_CONFIRM_TITLE": "구독 취소",
     "CANCEL_CONFIRM_MESSAGE": "정말로 구독을 취소하시겠습니까? 현재 기간이 끝날 때까지 접근할 수 있습니다.",
-    "MANAGE_SUBSCRIPTION": "내 구독 관리"
+    "MANAGE_SUBSCRIPTION": "내 구독 관리",
+    "SUCCESS_MESSAGE": "구독이 활성화되었습니다.",
+    "CANCELLED": "구독 취소가 확인되었습니다.",
+    "BASIC_DESC": "앱 기본 기능",
+    "PRO_DESC": "모든 필수 기능",
+    "PREMIUM_DESC": "모든 기능 이용 가능",
+    "MEALS": "식사 관리",
+    "PLANNING": "주간 식단 계획",
+    "GROCERIES": "장보기 목록",
+    "SHARING": "가족 공유",
+    "SUPPORT": "우선 지원"
   },
   "WORLDWIDE_RECIPES": {
     "TITLE": "세계 각국의 레시피",
-    "SUBTITLE": "지구 각 구석의 100가지 저녁 아이디어를 둘러보세요.",
-    "RECIPE_COUNT": "{{count}}개의 레시피",
+    "SUBTITLE": "세계 각지의 새로운 요리를 만나 보세요.",
+    "RECIPE_COUNT": "레시피 ({{count}})",
     "RECIPE_LABEL": "레시피",
     "REGION_LABEL": "지역",
     "POPULAR_TITLE": "가장 인기 있는",

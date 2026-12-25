@@ -1,12 +1,27 @@
 {
+  "API_ERRORS": {
+    "SHORT_PASSWORD": "Use at least 6 characters for your password.",
+    "NETWORK": "Cannot reach the server. Check your connection.",
+    "SERVER": "A server error occurred. Try again later.",
+    "INVALID": "Check the information you entered and try again.",
+    "FORBIDDEN": "You don’t have permission to do this.",
+    "NOT_FOUND": "This item was not found or is no longer accessible.",
+    "CONFLICT": "This data already exists or has changed. Refresh the page.",
+    "UNAVAILABLE": "This service is temporarily unavailable. Try again later.",
+    "GOOGLE_LOGIN": "Use Google to sign in to this account.",
+    "ALREADY_SHARED": "This dish is already shared with this person.",
+    "NOT_MEMBER": "This person is not a member of the selected family.",
+    "NO_SUBSCRIPTION": "No active subscription.",
+    "NO_DISHES": "Add at least one dish before generating the weekly menu."
+  },
   "APP": {
-    "MENU_TITLE": "Choose there",
+    "MENU_TITLE": "Menu",
     "HOME": "Home",
     "CREATE_DAY_LIST": "Create your day list",
-    "PLATE_FOR_DAY": "Plate for the day",
-    "MANAGE_PLATES": "Manage your plates",
+    "PLATE_FOR_DAY": "Dish for the day",
+    "MANAGE_PLATES": "Manage your dishes",
     "MANAGE_FAMILIES": "Manage your family",
-    "VIEW_SHARED_PLATES": "View shared plates",
+    "VIEW_SHARED_PLATES": "View shared dishes",
     "GROCERY_LIST": "Grocery List",
     "SETTINGS": "Settings",
     "HELP": "Help",
@@ -14,49 +29,112 @@
     "WORLDWIDE_RECIPES": "Worldwide recipes"
   },
   "COMMON": {
-    "BACK": "Back"
+    "BACK": "Back",
+    "OR": "or",
+    "AVATAR": "Profile picture",
+    "CLEAR": "Clear"
   },
   "LANDING": {
     "TITLE": "Menu",
     "USER": "User",
-    "PLATES_FOR_WEEK": "Plates for the week",
+    "PLATES_FOR_WEEK": "Dishes for the week",
     "VIEW_MODE": "View",
     "EDIT_MODE": "Edit",
     "GENERATE_WEEK": "Auto-generate week",
     "EDIT_DAY_MENU": "Edit day menu",
     "CONFIRM_GENERATE_TITLE": "Confirmation",
-    "CONFIRM_GENERATE_MESSAGE": "Do you really want to auto-generate the week's plates?",
+    "CONFIRM_GENERATE_MESSAGE": "Do you really want to auto-generate the week's dishes?",
     "CANCEL": "Cancel",
     "CONFIRM": "Confirm",
-    "GENERATE_SUCCESS": "Weekly plates generated successfully",
-    "GENERATE_FAILED": "Failed to generate weekly plates",
+    "GENERATE_SUCCESS": "Weekly dishes generated successfully",
+    "GENERATE_FAILED": "Failed to generate weekly dishes",
     "TODAY": "Today",
-    "NO_PLATE": "No plate yet",
-    "NO_PLATE_PLANNED": "No plate planned",
+    "NO_PLATE": "No dish yet",
+    "NO_PLATE_PLANNED": "No dish planned",
     "DRAFT_CHIP": "Draft — not visible to family",
     "PUBLISHED": "Published",
     "PUBLISH_WEEK": "Publish Week",
     "UNPUBLISH": "Unpublish",
     "MY_WEEK": "My Week",
     "CHEF": "Chef",
-    "CHEF_WEEK_VIEWING": "Viewing {{name}} week",
+    "CHEF_WEEK_VIEWING": "Weekly menu · {{name}}",
     "THIS_WEEK": "This week",
     "NEXT_WEEK": "Next week",
     "IN_N_WEEKS": "In {{n}} weeks",
     "LAST_WEEK": "Last week",
-    "N_WEEKS_AGO": "{{n}} weeks ago"
+    "N_WEEKS_AGO": "{{n}} weeks ago",
+    "PUBLISH_SUCCESS": "Your family can now see this week’s menu.",
+    "PUBLISH_FAILED": "Could not publish the menu. Try again.",
+    "UNPUBLISH_SUCCESS": "Your family can no longer see this week’s menu.",
+    "UNPUBLISH_FAILED": "Could not unpublish the menu. Try again.",
+    "NIGHT": "Good night",
+    "MORNING": "Good morning",
+    "LUNCH": "Enjoy your meal",
+    "AFTERNOON": "Good afternoon",
+    "EVENING": "Good evening"
+  },
+  "GUIDE": {
+    "OPEN": "How does it work?",
+    "CLOSE": "Close guide",
+    "SKIP": "Skip",
+    "BACK": "Back",
+    "NEXT": "Next",
+    "FINISH": "Let's go!",
+    "PROGRESS": "Step {{current}} of {{total}}",
+    "MASCOT_ALT": "Pipo, the Atepla chef mascot",
+    "STEPS": {
+      "PLATES": {
+        "TITLE": "Manage your dishes",
+        "TEXT": "In “{{plates}}”, tap “{{create}}” or the + button to add a dish you like."
+      },
+      "PLANNING": {
+        "TITLE": "Plan your week",
+        "TEXT": "From “{{home}}”, open “{{week}}” and tap “{{edit}}”. A pencil will appear next to each day."
+      },
+      "SELECTION": {
+        "TITLE": "Choose up to 3 dishes",
+        "TEXT": "On “{{choose}}”, select a dish and choose a meal type. If the list is empty, add a dish in “{{plates}}” first."
+      },
+      "PUBLISH": {
+        "TITLE": "Share the week",
+        "TEXT": "If you’re the family chef, tap “{{publish}}” so your family can see the week’s menu."
+      },
+      "GROCERY": {
+        "TITLE": "Grocery List",
+        "TEXT": "Add ingredients to “{{grocery}}” by hand. They won’t appear automatically when you plan meals. Everyone in the family can see the chef’s list."
+      },
+      "INTRO": {
+        "TITLE": "Hi, I’m Pipo!",
+        "TEXT": "Let’s plan a week of meals together. Pick a topic or take the full tour. I won’t save any changes."
+      },
+      "DAY": {
+        "TITLE": "Pick a day",
+        "TEXT": "Tap the pencil beside the day you want to change. I’ll open the first day to show you how it works."
+      },
+      "SAVE": {
+        "TITLE": "Save the day’s menu",
+        "TEXT": "Tap “{{save}}” to add your choices to the weekly plan. This time, I’ll take you back without saving."
+      }
+    },
+    "START": "Start the tour",
+    "MENU_HINT": "Tap the item outlined in yellow in the menu or use the button below to follow me."
   },
   "LOGIN": {
-    "TITLE": "login",
+    "TITLE": "Sign in",
     "EMAIL": "Email",
     "PASSWORD": "Password",
     "SUBMIT": "Login",
     "CONTINUE_WITH_GOOGLE": "Continue with Google",
     "CONTINUE_WITH_APPLE": "Continue with Apple",
-    "NOT_REGISTERED": "Not registered? Click here!",
+    "NOT_REGISTERED": "New to Atepla? Sign up",
     "ALREADY_REGISTERED": "Already registered? Sign in",
     "HERO_TITLE": "Welcome",
-    "HERO_SUBTITLE": "Plan your meals in one click"
+    "HERO_SUBTITLE": "Plan your meals in one click",
+    "GOOGLE_FAILED": "Google sign-in failed",
+    "SIGNING_IN": "Signing in…",
+    "INVALID_TOKEN": "The sign-in link is invalid or has expired.",
+    "BACK": "Back to sign-in",
+    "FAILED": "Could not sign in. Check your email and password."
   },
   "REGISTER": {
     "TITLE": "Register",
@@ -66,7 +144,8 @@
     "PASSWORD_REQUIREMENTS": "Password must be between 6 and 8 characters, contain at least one uppercase letter and one special character.",
     "CONFIRM_PASSWORD": "Password confirmation",
     "PASSWORD_MISMATCH": "Passwords must match.",
-    "SUBMIT": "Register"
+    "SUBMIT": "Register",
+    "FAILED": "Could not create your account. Check your details and try again."
   },
   "SETTINGS": {
     "TITLE": "Settings",
@@ -91,19 +170,19 @@
     "ITEMS": {
       "LANDING": {
         "TITLE": "Home",
-        "DESC": "View your weekly meals, publish your menu as a chef, and manage your planning."
+        "DESC": "Plan your meals for the week. As the family chef, you can publish the menu for everyone."
       },
       "MANAGE_PLATES": {
-        "TITLE": "Manage Plates",
-        "DESC": "Create, edit, and organize your plates. Add ingredients, preparation steps, and photos."
+        "TITLE": "Manage Dishes",
+        "DESC": "Create, edit, and organize your dishes. Add ingredients, preparation steps, and photos."
       },
       "FAMILY": {
         "TITLE": "Manage Family",
-        "DESC": "Create a family, invite members, and share your plates with them."
+        "DESC": "Create a family, add members and share your dishes."
       },
       "SHARED_PLATES": {
-        "TITLE": "Shared Plates",
-        "DESC": "Discover plates shared by other members of your family."
+        "TITLE": "Shared Dishes",
+        "DESC": "Discover dishes shared by other members of your family."
       },
       "GROCERY": {
         "TITLE": "Grocery List",
@@ -125,31 +204,76 @@
     "SCHEMAS": {
       "TITLE": "How it works",
       "CREATE_PLATE": {
-        "TITLE": "Create a Plate",
-        "STEP1": { "LABEL": "Open Manage Plates", "DESC": "Open the side menu and select \"Manage Plates\"." },
-        "STEP2": { "LABEL": "Add a Plate", "DESC": "Tap the + button to create a new plate." },
-        "STEP3": { "LABEL": "Fill in Details", "DESC": "Add the name, ingredients, and preparation steps." },
-        "STEP4": { "LABEL": "Save", "DESC": "Your plate is now available for planning." }
+        "TITLE": "Create a Dish",
+        "STEP1": {
+          "LABEL": "Open Manage Dishes",
+          "DESC": "Open the side menu and select \"{{plates}}\"."
+        },
+        "STEP2": {
+          "LABEL": "Add a Dish",
+          "DESC": "Tap the + button to create a new dish."
+        },
+        "STEP3": {
+          "LABEL": "Fill in Details",
+          "DESC": "Add the name, ingredients, and preparation steps."
+        },
+        "STEP4": {
+          "LABEL": "Save",
+          "DESC": "Your dish is now available for planning."
+        }
       },
       "CHEF_WEEK": {
         "TITLE": "Publish the Week (Chef)",
-        "STEP1": { "LABEL": "Go to Home", "DESC": "The chef opens their landing page to view the week." },
-        "STEP2": { "LABEL": "Choose Plates", "DESC": "For each day and meal, select a plate from your collection." },
-        "STEP3": { "LABEL": "Publish", "DESC": "Tap the Publish button to make the menu visible to members." },
-        "STEP4": { "LABEL": "Family Views", "DESC": "Members automatically see the chef's menu on their landing page." }
+        "STEP1": {
+          "LABEL": "Go to Home",
+          "DESC": "The chef opens their landing page to view the week."
+        },
+        "STEP2": {
+          "LABEL": "Choose Dishes",
+          "DESC": "For each day and meal, select a dish from your collection."
+        },
+        "STEP3": {
+          "LABEL": "Publish",
+          "DESC": "Tap the Publish button to make the menu visible to members."
+        },
+        "STEP4": {
+          "LABEL": "Shared menu",
+          "DESC": "Members automatically see the chef's menu on their landing page."
+        }
       },
       "FAMILY": {
-        "TITLE": "Join a Family",
-        "STEP1": { "LABEL": "Family Menu", "DESC": "Open the menu and select \"Manage Family\"." },
-        "STEP2": { "LABEL": "Receive Invitation", "DESC": "The chef sends you an invitation via email or code." },
-        "STEP3": { "LABEL": "Accept", "DESC": "Accept the invitation to join the family." },
-        "STEP4": { "LABEL": "Shared Access", "DESC": "You can now view shared plates and the chef's weekly menu." }
+        "TITLE": "Add a member",
+        "STEP1": {
+          "LABEL": "Family Menu",
+          "DESC": "Open the menu and select \"{{family}}\"."
+        },
+        "STEP2": {
+          "LABEL": "Select a family",
+          "DESC": "Choose the family you want to add them to."
+        },
+        "STEP3": {
+          "LABEL": "Member’s email address",
+          "DESC": "Enter the email address linked to their Atepla account."
+        },
+        "STEP4": {
+          "LABEL": "Add a member",
+          "DESC": "Tap “{{add}}” to add this person to the family."
+        }
       },
       "GROCERY": {
         "TITLE": "Use the Grocery List",
-        "STEP1": { "LABEL": "Open the List", "DESC": "From the menu, select \"Grocery List\"." },
-        "STEP2": { "LABEL": "Add Items", "DESC": "Use the bottom bar to quickly add items with quantity and unit." },
-        "STEP3": { "LABEL": "Check / View", "DESC": "Check off purchased items. As a member, also toggle to the chef's list." }
+        "STEP1": {
+          "LABEL": "Open the List",
+          "DESC": "From the menu, select \"{{grocery}}\"."
+        },
+        "STEP2": {
+          "LABEL": "Add Items",
+          "DESC": "Use the bottom bar to quickly add items with quantity and unit."
+        },
+        "STEP3": {
+          "LABEL": "Check / View",
+          "DESC": "Check off purchased items. As a member, also toggle to the chef's list."
+        }
       }
     }
   },
@@ -158,7 +282,8 @@
     "AVATAR_URL": "Avatar URL",
     "NAME": "Name",
     "EMAIL": "Email",
-    "SAVE": "Save Profile"
+    "SAVE": "Save Profile",
+    "EMAIL_USED": "This email address is already in use."
   },
   "PREFERENCES": {
     "TITLE": "App Preferences",
@@ -168,7 +293,7 @@
     "FRENCH": "French",
     "SPANISH": "Spanish",
     "ARABIC": "Arabic",
-    "MANDARIN": "Mandarin",
+    "MANDARIN": "Mandarin Chinese",
     "RUSSIAN": "Russian",
     "POLISH": "Polish",
     "GERMAN": "German",
@@ -192,52 +317,57 @@
     "DELETE_ACCOUNT": "Delete Account",
     "DELETE_WARNING": "This action is irreversible. All your data will be permanently deleted.",
     "DELETE_CONFIRM_TITLE": "Delete Account",
-    "DELETE_CONFIRM_MESSAGE": "Are you sure you want to delete your account? This action cannot be undone. All your plates, plans, and family data will be permanently deleted.",
+    "DELETE_CONFIRM_MESSAGE": "Are you sure you want to delete your account? This action cannot be undone. All your dishes, plans, and family data will be permanently deleted.",
     "CANCEL": "Cancel",
     "DELETE": "Delete",
     "FINAL_CONFIRMATION": "Final Confirmation",
     "TYPE_DELETE": "Type \"DELETE\" to confirm account deletion.",
     "TYPE_DELETE_PLACEHOLDER": "Type DELETE",
     "PERMANENTLY_DELETE": "Permanently Delete",
-    "DELETE_FAILED": "Failed to delete account"
+    "DELETE_FAILED": "Failed to delete account",
+    "DELETE_WORD": "DELETE",
+    "WRONG_PASSWORD": "The current password is incorrect.",
+    "GOOGLE_PASSWORD": "You sign in with Google. Change your password in your Google account."
   },
   "PLATES": {
-    "MANAGE": "Manage your plates",
+    "MANAGE": "Manage your dishes",
     "CANCEL": "Cancel",
     "SELECT": "Select",
     "EDIT": "Edit",
-    "PLEASE_SELECT": "Please select at least one plate",
+    "PLEASE_SELECT": "Please select at least one dish",
     "CONFIRM_DELETE": "Confirm Delete",
     "CONFIRM_REMOVE": "Confirm Remove",
-    "DELETE_PLATE_MESSAGE": "Are you sure you want to delete the plate \"{{label}}\"?",
-    "REMOVE_PLATE_MESSAGE": "Are you sure you want to remove the plate \"{{label}}\" from your shared plates?",
+    "DELETE_PLATE_MESSAGE": "Are you sure you want to delete the dish \"{{label}}\"?",
+    "REMOVE_PLATE_MESSAGE": "Are you sure you want to remove the dish \"{{label}}\" from your shared dishes?",
     "DELETE_SUCCESS": "Delete successful",
     "REMOVE_SUCCESS": "Remove successful",
     "DELETE_FAILED": "Delete unsuccessful",
     "REMOVE_FAILED": "Remove unsuccessful",
     "CONFIRM_ACTION": "Confirm {{action}}",
-    "MY_PLATES": "My plates",
-    "PLATE_COUNT_SINGULAR": "plate",
-    "PLATE_COUNT_PLURAL": "plates",
+    "MY_PLATES": "My dishes",
+    "PLATE_COUNT_SINGULAR": "dish",
+    "PLATE_COUNT_PLURAL": "dishes",
     "SELECTED_COUNT_SINGULAR": "selected",
     "SELECTED_COUNT_PLURAL": "selected",
     "SHARE": "Share",
-    "SEARCH_PLACEHOLDER": "Search for a plate...",
+    "SEARCH_PLACEHOLDER": "Search for a dish...",
     "RESULT_COUNT_SINGULAR": "result",
     "RESULT_COUNT_PLURAL": "results",
     "NO_DESCRIPTION": "No description",
     "DELETE": "Delete",
     "REMOVE": "Remove",
-    "NO_PLATES_TITLE": "No plates yet",
-    "NO_PLATES_HINT": "Start by creating your first plate and organize your meals.",
-    "CREATE_PLATE": "Create a plate",
+    "NO_PLATES_TITLE": "No dishes yet",
+    "NO_PLATES_HINT": "Start by creating your first dish and organize your meals.",
+    "CREATE_PLATE": "Create a dish",
     "NO_RESULTS_TITLE": "No results",
-    "NO_RESULTS_HINT": "Try another keyword to find your plate.",
-    "UNKNOWN_ERROR": "Unknown server error"
+    "NO_RESULTS_HINT": "Try another keyword to find your dish.",
+    "UNKNOWN_ERROR": "Unknown server error",
+    "PLATE_FEW": "dishes",
+    "RESULT_FEW": "results"
   },
   "CHOOSE_DATE": {
     "NEXT": "Next",
-    "TITLE": "choose the date",
+    "TITLE": "Choose the date",
     "TITLE_LARGE": "Choose your date",
     "STEP_LABEL": "Planning",
     "SUBTITLE": "Select the day you want to prepare meals for.",
@@ -248,7 +378,7 @@
     "UNAVAILABLE": "This date is unavailable."
   },
   "CHOOSE_PLATE": {
-    "TITLE": "Choose your plates",
+    "TITLE": "Choose your dishes",
     "SAVE": "Save",
     "CANCEL": "Cancel",
     "ALL": "All",
@@ -256,16 +386,16 @@
     "LUNCH": "Lunch",
     "DINNER": "Dinner",
     "SELECT_MEAL_TYPE": "Select meal type",
-    "DETAILS": "details",
+    "DETAILS": "Details",
     "WEEK_LIST_SAVED": "Your week list is saved!",
-    "SAVE_SUCCESS": "Plates saved successfully!",
-    "SAVE_FAILED": "Failed to save plates. Please try again.",
+    "SAVE_SUCCESS": "Dishes saved successfully!",
+    "SAVE_FAILED": "Failed to save dishes. Please try again.",
     "MAX_PLATES_EXCEEDED": "You have exceeded the number of food per day! The number allowed is three.",
     "STEP_LABEL": "Meal selection",
-    "HERO_SUBTITLE": "Choose up to three plates and assign each one to the right moment of the day.",
-    "SELECTED_COUNT": "plates selected",
-    "EMPTY_TITLE": "No plates found",
-    "EMPTY_SUBTITLE": "Try another filter or add a new plate."
+    "HERO_SUBTITLE": "Choose up to three dishes and select a meal for each one.",
+    "SELECTED_COUNT": "dishes selected",
+    "EMPTY_TITLE": "No dishes found",
+    "EMPTY_SUBTITLE": "Try another filter or add a new dish."
   },
   "PLATES_FOR_DAY": {
     "TITLE": "Choose a date",
@@ -273,17 +403,17 @@
     "BREAKFAST": "Breakfast",
     "LUNCH": "Lunch",
     "DINNER": "Dinner",
-    "NO_PLATES": "There is no plate for this date.",
+    "NO_PLATES": "There is no dish for this date.",
     "CONFIRM_DELETE": "Confirm Delete",
-    "DELETE_SPECIFIC_MESSAGE": "Are you sure you want to delete this plate?",
+    "DELETE_SPECIFIC_MESSAGE": "Are you sure you want to delete this dish?",
     "CANCEL": "Cancel",
     "DELETE": "Delete",
-    "DELETE_SUCCESS": "Plate deleted successfully",
-    "DELETE_FAILED": "Failed to delete plate. Please try again later.",
-    "DELETE_ALL_CONFIRM": "Are you sure you want to delete all plates for this day?",
-    "ALL_DELETED_SUCCESS": "Plates deleted successfully",
-    "NO_PLATES_FOUND": "No plates found for this date.",
-    "ALL_DELETE_FAILED": "Failed to delete plates. Please try again later.",
+    "DELETE_SUCCESS": "Dish deleted successfully",
+    "DELETE_FAILED": "Failed to delete dish. Please try again later.",
+    "DELETE_ALL_CONFIRM": "Are you sure you want to delete all dishes for this day?",
+    "ALL_DELETED_SUCCESS": "Dishes deleted successfully",
+    "NO_PLATES_FOUND": "No dishes found for this date.",
+    "ALL_DELETE_FAILED": "Failed to delete dishes. Please try again later.",
     "GENERATE_WEEK": "Auto-generate week"
   },
   "FAMILY": {
@@ -297,19 +427,19 @@
     "MEMBERS": "Members: ",
     "FAMILY_MEMBERS": "Family Members:",
     "ROLE": "Role: ",
-    "INVITE_TO_FAMILY": "Invite to Family",
+    "INVITE_TO_FAMILY": "Add a member",
     "SELECT_FAMILY": "Select Family",
     "CHOOSE_FAMILY": "Choose a family",
-    "ENTER_EMAIL": "Enter email address to invite",
-    "SEND_INVITATION": "Send Invitation",
+    "ENTER_EMAIL": "Member’s email address",
+    "SEND_INVITATION": "Add a member",
     "LOAD_FAILED": "Failed to load families",
     "NAME_REQUIRED": "Family name is required",
     "CREATE_SUCCESS": "Family created successfully!",
     "CREATE_FAILED": "Failed to create family",
     "SELECT_FAMILY_FIRST": "Please select a family",
     "EMAIL_REQUIRED": "Email is required",
-    "INVITE_SUCCESS": "Invitation sent successfully!",
-    "INVITE_FAILED": "Failed to send invitation",
+    "INVITE_SUCCESS": "Member added to the family.",
+    "INVITE_FAILED": "Could not add this member.",
     "MEMBER_LIMIT_REACHED": "This family has reached the maximum of {{max}} invited members.",
     "CONFIRM_DELETION": "Confirm Deletion",
     "DELETE_FAMILY": "Delete Family",
@@ -325,10 +455,20 @@
     "EMAIL_PLACEHOLDER": "user@example.com",
     "DEFAULT_ROLE": "member",
     "CANCEL": "Cancel",
-    "DELETE": "Delete"
+    "DELETE": "Delete",
+    "WEEK_TITLE": "Weekly family menu",
+    "EMPTY": "This family has no members.",
+    "ADMIN": "Administrator",
+    "WEEK_FAILED": "Could not load the weekly menu. Try again.",
+    "LOADING_WEEK": "Loading the weekly menu…",
+    "ALREADY_MEMBER": "This person is already a family member.",
+    "NOT_FOUND": "No account matches this email address.",
+    "ONE_FAMILY": "Leave your current family before creating another one.",
+    "CHEF_LIMIT": "This person has reached the maximum number of chefs.",
+    "NO_PERMISSION": "You don’t have permission to do this."
   },
   "SHARED_PLATES": {
-    "TITLE": "Shared Plates",
+    "TITLE": "Shared Dishes",
     "BACK": "Back",
     "CANCEL": "Cancel",
     "SELECT": "Select",
@@ -340,53 +480,54 @@
     "REFRESHING": "Refreshing...",
     "SHARED_BY": "Shared by: ",
     "IN": "in ",
-    "NO_RECEIVED": "No shared plates received",
-    "NO_RECEIVED_MESSAGE": "You haven't received any shared plates yet.",
-    "LOADING_RECEIVED": "Loading received plates...",
+    "NO_RECEIVED": "No shared dishes received",
+    "NO_RECEIVED_MESSAGE": "You haven't received any shared dishes yet.",
+    "LOADING_RECEIVED": "Loading received dishes...",
     "SHARED_WITH": "Shared with: ",
     "UNSHARE": "Unshare",
-    "NO_SENT": "No shared plates sent",
-    "NO_SENT_MESSAGE": "You haven't shared any plates yet.",
-    "LOADING_SENT": "Loading sent plates...",
+    "NO_SENT": "No shared dishes sent",
+    "NO_SENT_MESSAGE": "You haven't shared any dishes yet.",
+    "LOADING_SENT": "Loading sent dishes...",
     "CONFIRM_UNSHARE": "Confirm Unshare",
     "UNSHARE_MESSAGE": "Are you sure you want to unshare \"{{label}}\"?",
-    "UNSHARE_SUCCESS": "Plate unshared successfully",
-    "UNSHARE_FAILED": "Error unsharing plate: ",
-    "PLEASE_SELECT": "Please select at least one plate",
-    "BATCH_UNSHARE_MESSAGE": "Are you sure you want to unshare {{count}} plate(s)?",
-    "BATCH_UNSHARE_BUTTON": "Unshare {{count}}",
-    "BATCH_SUCCESS": "{{count}} plate(s) unshared successfully",
-    "BATCH_FAILED": "{{count}} plate(s) failed: {{errorMsg}}",
-    "BATCH_ERROR": "Error unsharing plates: ",
+    "UNSHARE_SUCCESS": "Dish unshared successfully",
+    "UNSHARE_FAILED": "Error unsharing dish",
+    "PLEASE_SELECT": "Please select at least one dish",
+    "BATCH_UNSHARE_MESSAGE": "Stop sharing the selected dishes? ({{count}})",
+    "BATCH_UNSHARE_BUTTON": "Unshare ({{count}})",
+    "BATCH_SUCCESS": "Dish unshared successfully ({{count}})",
+    "BATCH_FAILED": "Dishes that could not be updated: {{count}} — {{errorMsg}}",
+    "BATCH_ERROR": "Error unsharing dishes",
     "SELECTED_COUNT_SINGULAR": "selected",
-    "SELECTED_COUNT_PLURAL": "selected"
+    "SELECTED_COUNT_PLURAL": "selected",
+    "FAILED_COUNT": "Dishes that could not be updated: {{count}}"
   },
   "SHARE_MODAL": {
-    "SHARE_PLATES": "Share {{count}} Plates",
+    "SHARE_PLATES": "Share ({{count}})",
     "SHARE_SINGLE": "Share \"{{label}}\"",
     "CLOSE": "Close",
-    "SELECTED_PLATES": "Selected Plates ({{count}})",
+    "SELECTED_PLATES": "Selected Dishes ({{count}})",
     "SELECT_FAMILY_OPTIONAL": "Select Family (optional)",
     "CHOOSE_FAMILY": "Choose a family",
     "SELECT_USER": "Select User in Family",
     "CHOOSE_USER": "Choose a user",
-    "SHARE_PLATES_BUTTON": "Share {{count}} Plates",
-    "SHARE_PLATE_BUTTON": "Share Plate",
+    "SHARE_PLATES_BUTTON": "Share ({{count}})",
+    "SHARE_PLATE_BUTTON": "Share Dish",
     "SELECT_USER_ERROR": "Please select a user",
-    "NO_PLATES": "No plates selected",
-    "SHARE_SUCCESS": "{{count}} plate(s) shared successfully!",
-    "SHARE_FAILED": "{{count}} plate(s) failed: {{errorMsg}}",
-    "SHARE_ERROR": "Failed to share plates: "
+    "NO_PLATES": "No dishes selected",
+    "SHARE_SUCCESS": "Shared successfully ({{count}})",
+    "SHARE_FAILED": "Dishes that could not be updated: {{count}} — {{errorMsg}}",
+    "SHARE_ERROR": "Failed to share dishes"
   },
   "PLATE_DETAILS": {
-    "TITLE": "Manage your plate",
-    "PLATE_NAME": "Plate name:",
-    "PLATE_DESCRIPTION": "Plate description:",
+    "TITLE": "Manage your dish",
+    "PLATE_NAME": "Dish name:",
+    "PLATE_DESCRIPTION": "Dish description:",
     "CATEGORY": "Category:",
     "BREAKFAST": "Breakfast",
     "LUNCH": "Lunch",
     "DINNER": "Dinner",
-    "TAKE_PICTURE": "take a picture",
+    "TAKE_PICTURE": "Take a picture",
     "SAVE": "Save",
     "AUTH_REQUIRED": "Authentication required. Please log in.",
     "UPDATED": "Your food is up to date!",
@@ -398,10 +539,10 @@
     "ADD_INGREDIENT": "Add ingredient",
     "STEPS": "Preparation Steps",
     "STEPS_PLACEHOLDER": "Enter each step on a new line",
-    "PLATE_NAME_LABEL": "Plate name",
+    "PLATE_NAME_LABEL": "Dish name",
     "PLATE_NAME_PLACEHOLDER": "Ex: Roasted chicken with herbs",
     "DESCRIPTION_LABEL": "Description",
-    "DESCRIPTION_PLACEHOLDER": "A short description of your plate",
+    "DESCRIPTION_PLACEHOLDER": "A short description of your dish",
     "CATEGORY_TITLE": "Category",
     "PHOTO": "Photo",
     "INGREDIENT_NAME_PLACEHOLDER": "Name",
@@ -409,19 +550,20 @@
     "INGREDIENT_UNIT_PLACEHOLDER": "Unit",
     "REMOVE": "Remove",
     "NO_INGREDIENTS": "No ingredients yet",
-    "EDIT_TITLE": "Edit plate",
-    "CREATE_TITLE": "New plate",
-    "EDIT_SUBTITLE": "Update your plate information",
-    "CREATE_SUBTITLE": "Create a new plate for your meals",
+    "EDIT_TITLE": "Edit dish",
+    "CREATE_TITLE": "New dish",
+    "EDIT_SUBTITLE": "Update your dish information",
+    "CREATE_SUBTITLE": "Create a new dish for your meals",
     "SAVE_CHANGES": "Save changes",
     "CATEGORY_BREAKFAST_DESC": "Start the day off right",
     "CATEGORY_LUNCH_DESC": "A tasty break",
-    "CATEGORY_DINNER_DESC": "End the day beautifully"
+    "CATEGORY_DINNER_DESC": "End the day beautifully",
+    "GENERAL": "Dish details"
   },
   "GROCERY_LIST": {
     "TITLE": "Grocery List",
     "WEEK_OF": "Week of {{date}}",
-    "EMPTY": "No ingredients found for this week. Add ingredients to your plates first.",
+    "EMPTY": "No ingredients found for this week. Add ingredients to your dishes first.",
     "LOADING": "Loading...",
     "MEMBER_LIST": "My list",
     "CHEF_LIST": "Chef's list",
@@ -440,7 +582,12 @@
     "CONFIRM": "Confirm",
     "REGENERATE_SUCCESS": "Grocery list regenerated",
     "REGENERATE_FAILED": "Failed to regenerate grocery list",
-    "TOGGLE_FAILED": "Failed to update item"
+    "TOGGLE_FAILED": "Failed to update item",
+    "NAME_REQUIRED": "Enter an item name.",
+    "ADD_FAILED": "Could not add this item.",
+    "DELETE_CONFIRM": "Delete “{{name}}”?",
+    "DELETE_FAILED": "Could not delete this item.",
+    "UNIT_EXAMPLE": "liters"
   },
   "SUBSCRIPTION": {
     "TITLE": "Subscription",
@@ -461,19 +608,29 @@
     "CANCEL_SUBSCRIPTION": "Cancel my subscription",
     "CANCEL_CONFIRM_TITLE": "Cancel subscription",
     "CANCEL_CONFIRM_MESSAGE": "Are you sure you want to cancel your subscription? You will keep access until the end of the current period.",
-    "MANAGE_SUBSCRIPTION": "Manage my subscription"
+    "MANAGE_SUBSCRIPTION": "Manage my subscription",
+    "SUCCESS_MESSAGE": "Subscription activated.",
+    "CANCELLED": "Subscription cancellation confirmed.",
+    "BASIC_DESC": "Basic access to the app",
+    "PRO_DESC": "All the essentials",
+    "PREMIUM_DESC": "Full access to all features",
+    "MEALS": "Meal management",
+    "PLANNING": "Weekly planning",
+    "GROCERIES": "Grocery lists",
+    "SHARING": "Family sharing",
+    "SUPPORT": "Priority support"
   },
   "WORLDWIDE_RECIPES": {
     "TITLE": "Worldwide recipes",
-    "SUBTITLE": "Browse 100 dinner ideas for each corner of the globe.",
-    "RECIPE_COUNT": "{{count}} recipes",
-    "RECIPE_LABEL": "recipes",
-    "REGION_LABEL": "regions",
+    "SUBTITLE": "Discover new dishes from around the world.",
+    "RECIPE_COUNT": "Recipes ({{count}})",
+    "RECIPE_LABEL": "Recipes",
+    "REGION_LABEL": "Regions",
     "POPULAR_TITLE": "Most popular",
     "POPULAR_SUBTITLE": "The world's favourite dinner recipes, ranked by global fame.",
-    "ADD_TO_PLATES": "Add to my plates",
-    "ADD_SUCCESS": "\"{{label}}\" added to your plates",
-    "ADD_FAILED": "Failed to add plate",
+    "ADD_TO_PLATES": "Add to my dishes",
+    "ADD_SUCCESS": "\"{{label}}\" added to your dishes",
+    "ADD_FAILED": "Failed to add dish",
     "REGIONS": {
       "AFRICA": "Africa",
       "AMERICAS": "Americas",
