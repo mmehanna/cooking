@@ -27,7 +27,7 @@
       </div>
       <div class="plates-hero__stat" *ngIf="plateList?.length">
         <strong>{{ plateList.length }}</strong>
-        <span>{{ (plateList.length > 1 ? 'PLATES.PLATE_COUNT_PLURAL' : 'PLATES.PLATE_COUNT_SINGULAR') | translate }}</span>
+        <span>{{ countKey('PLATE', plateList.length) | translate }}</span>
       </div>
     </div>
 
@@ -35,7 +35,7 @@
     <div class="selection-banner" *ngIf="isSelectionMode">
       <div class="selection-banner__info">
         <ion-icon name="checkmark-circle-outline" class="selection-banner__icon"></ion-icon>
-        <span class="selection-banner__text">{{ selectedPlates.length }} {{ (selectedPlates.length > 1 ? 'PLATES.SELECTED_COUNT_PLURAL' : 'PLATES.SELECTED_COUNT_SINGULAR') | translate }}</span>
+        <span class="selection-banner__text">{{ 'SHARE_MODAL.SELECTED_PLATES' | translate: { count: selectedPlates.length } }}</span>
       </div>
       <ion-button *ngIf="selectedPlates.length > 0" (click)="presentBatchShareModal()" size="small" fill="solid" color="primary" class="selection-banner__btn">
         <ion-icon name="share-outline" slot="start"></ion-icon>
@@ -45,7 +45,7 @@
 
     <!-- Search -->
     <div class="search-wrap">
-      <ion-searchbar
+      <ion-searchbar [cancelButtonText]="'LANDING.CANCEL' | translate"
         [(ngModel)]="searchTerm"
         [placeholder]="'PLATES.SEARCH_PLACEHOLDER' | translate"
         animated="true"
@@ -56,7 +56,7 @@
 
     <!-- Results Header -->
     <div class="results-header" *ngIf="filteredPlateList?.length">
-      <span class="results-count">{{ filteredPlateList.length }} {{ (filteredPlateList.length > 1 ? 'PLATES.RESULT_COUNT_PLURAL' : 'PLATES.RESULT_COUNT_SINGULAR') | translate }}</span>
+      <span class="results-count">{{ filteredPlateList.length }} {{ countKey('RESULT', filteredPlateList.length) | translate }}</span>
     </div>
 
     <!-- Grid -->
@@ -88,7 +88,7 @@
             <div class="plate-info__top">
               <span class="plate-label">{{ plate.label }}</span>
               <span class="plate-category" *ngIf="plate.category" [class]="'plate-category--' + getCategoryColorClass(plate.category)">
-                {{ plate.category }}
+                {{ mealLabel(plate.category) }}
               </span>
             </div>
             <p class="plate-description" *ngIf="plate.description">
@@ -106,7 +106,7 @@
             <button class="action-pill action-pill--edit" (click)="presentDetailEditPlateModal(plate); $event.stopPropagation()" [title]="'PLATES.EDIT' | translate">
               <ion-icon name="create-outline"></ion-icon>
             </button>
-            <button class="action-pill action-pill--delete" (click)="deletePlate(plate); $event.stopPropagation()" [title]="'PLATES.DELETE' | translate">
+            <button class="action-pill action-pill--delete" (click)="deletePlate(plate); $event.stopPropagation()" [title]="(plate.isOwner ? 'PLATES.DELETE' : 'PLATES.REMOVE') | translate">
               <ion-icon name="trash-outline"></ion-icon>
             </button>
           </div>
@@ -143,7 +143,7 @@
 
   <!-- FAB -->
   <ion-fab horizontal="end" slot="fixed" vertical="bottom" *ngIf="!isSelectionMode">
-    <ion-fab-button (click)="presentDetailAddPlateModal()" class="add-fab">
+    <ion-fab-button (click)="presentDetailAddPlateModal()" class="add-fab" [attr.aria-label]="'PLATES.CREATE_PLATE' | translate">
       <ion-icon name="add"></ion-icon>
     </ion-fab-button>
   </ion-fab>

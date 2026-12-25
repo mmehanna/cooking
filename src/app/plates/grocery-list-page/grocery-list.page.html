@@ -12,14 +12,14 @@
 
     <!-- Week Navigation -->
     <div class="week-nav">
-      <button class="week-nav__btn" [disabled]="!canGoPreviousWeek" (click)="onWeekChange('prev')">
+      <button class="week-nav__btn" [disabled]="!canGoPreviousWeek" (click)="onWeekChange('prev')" [attr.aria-label]="'LANDING.LAST_WEEK' | translate">
         <ion-icon name="chevron-back"></ion-icon>
       </button>
       <div class="week-nav__chip">
         <ion-icon name="calendar-outline" class="week-nav__icon"></ion-icon>
         <span class="week-nav__label">{{ weekLabel }}</span>
       </div>
-      <button class="week-nav__btn" [disabled]="!canGoNextWeek" (click)="onWeekChange('next')">
+      <button class="week-nav__btn" [disabled]="!canGoNextWeek" (click)="onWeekChange('next')" [attr.aria-label]="'LANDING.NEXT_WEEK' | translate">
         <ion-icon name="chevron-forward"></ion-icon>
       </button>
     </div>
@@ -151,7 +151,7 @@
       </div>
       <div class="quick-add-field">
         <label class="quick-add-field__label">{{ 'GROCERY_LIST.UNIT_LABEL' | translate }}</label>
-        <input [(ngModel)]="newItemQtyUnit" placeholder="litres" type="text" class="quick-add-field__input">
+        <input [(ngModel)]="newItemQtyUnit" [placeholder]="'GROCERY_LIST.UNIT_EXAMPLE' | translate" type="text" class="quick-add-field__input">
       </div>
     </div>
   </div>

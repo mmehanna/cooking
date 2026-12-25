@@ -37,11 +37,11 @@
 
         <div class="plan-header">
           <h3 class="plan-name">{{ plan.name }}</h3>
-          <p class="plan-description">{{ plan.description }}</p>
+          <p class="plan-description">{{ localizePlan(plan.description) }}</p>
         </div>
 
         <div class="plan-price">
-          <span class="price-value">{{ plan.price }}</span>
+          <span class="price-value">{{ priceLabel(plan.price) }}</span>
           <span class="price-currency">{{ plan.currency }}</span>
           <span class="price-interval">/ {{ plan.interval === 'month' ? ('SUBSCRIPTION.PER_MONTH' | translate) : ('SUBSCRIPTION.PER_YEAR' | translate) }}</span>
         </div>
@@ -49,7 +49,7 @@
         <ul class="plan-features">
           <li class="feature-item" *ngFor="let feature of plan.features">
             <ion-icon name="checkmark-circle-outline" class="feature-icon"></ion-icon>
-            <span>{{ feature }}</span>
+            <span>{{ localizePlan(feature) }}</span>
           </li>
         </ul>
 

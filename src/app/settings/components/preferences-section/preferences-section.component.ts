@@ -1,3 +1,4 @@
+import { apiMessage } from '../../../shared/api-error';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { ToastController } from '@ionic/angular';
@@ -85,7 +86,7 @@ export class PreferencesSectionComponent implements OnInit {
         await toast.present();
       } catch (error) {
         const toast = await this.toastController.create({
-          message: this.translate.instant('SETTINGS.PREFERENCES_UPDATE_FAILED'),
+          message: apiMessage(this.translate, error, 'SETTINGS.PREFERENCES_UPDATE_FAILED'),
           duration: 3000
         });
         await toast.present();

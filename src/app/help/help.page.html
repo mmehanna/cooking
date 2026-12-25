@@ -65,7 +65,13 @@
           <div class="schema-step__dot" [style.background]="s.accent"></div>
           <div class="schema-step__body">
             <div class="schema-step__label">{{ step.label | translate }}</div>
-            <div class="schema-step__desc">{{ step.desc | translate }}</div>
+            <div class="schema-step__desc">{{ step.desc | translate : {
+              add: ('FAMILY.SEND_INVITATION' | translate),
+              plates: ('APP.MANAGE_PLATES' | translate),
+              family: ('APP.MANAGE_FAMILIES' | translate),
+              grocery: ('APP.GROCERY_LIST' | translate),
+              publish: ('LANDING.PUBLISH_WEEK' | translate)
+            } }}</div>
           </div>
         </div>
       </div>

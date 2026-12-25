@@ -1,3 +1,4 @@
+import { apiMessage } from '../../shared/api-error';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FamilyService } from '../services/family.service';
@@ -63,7 +64,7 @@ export class FamilyManagementComponent implements OnInit {
       error: (error) => {
         this.familiesLoaded = true;
         console.error('Erreur lors du chargement des familles:', error);
-        this.showErrorToast(this.translate.instant('FAMILY.LOAD_FAILED'));
+
       }
     });
   }
@@ -86,7 +87,7 @@ export class FamilyManagementComponent implements OnInit {
       },
       error: (error) => {
         console.error('Erreur lors de la création de la famille:', error);
-        const backendMessage = error?.error?.message || this.translate.instant('FAMILY.CREATE_FAILED');
+        const backendMessage = apiMessage(this.translate, error, 'FAMILY.CREATE_FAILED');
         this.showErrorToast(backendMessage);
       }
     });
@@ -122,7 +123,7 @@ export class FamilyManagementComponent implements OnInit {
       },
       error: (error) => {
         console.error('Erreur lors de l\'invitation:', error);
-        const backendMessage = error?.error?.message || this.translate.instant('FAMILY.INVITE_FAILED');
+        const backendMessage = apiMessage(this.translate, error, 'FAMILY.INVITE_FAILED');
         this.showErrorToast(backendMessage);
       }
     });
@@ -224,7 +225,7 @@ export class FamilyManagementComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error deleting family:', error);
-        const backendMessage = error?.error?.message || this.translate.instant('FAMILY.DELETE_FAILED');
+        const backendMessage = apiMessage(this.translate, error, 'FAMILY.DELETE_FAILED');
         this.showErrorToast(backendMessage);
       }
     });
@@ -238,7 +239,7 @@ export class FamilyManagementComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error removing member:', error);
-        const backendMessage = error?.error?.message || this.translate.instant('FAMILY.REMOVE_FAILED');
+        const backendMessage = apiMessage(this.translate, error, 'FAMILY.REMOVE_FAILED');
         this.showErrorToast(backendMessage);
       }
     });

@@ -1,3 +1,6 @@
+import { apiErrorKey } from '../../shared/api-error';
+import { localDateKey } from '../../shared/local-date-key';
+import { TranslateService } from '@ngx-translate/core';
 import {Component, OnInit} from '@angular/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {Subscription} from 'rxjs';
@@ -20,6 +23,7 @@ export class FamilyWeekPlatesPage implements OnInit {
   private subscription = new Subscription();
 
   constructor(
+    public translate: TranslateService,
     private route: ActivatedRoute,
     private router: Router,
     private familyClient: FamilyClient,
@@ -54,14 +58,14 @@ export class FamilyWeekPlatesPage implements OnInit {
     this.isLoading = true;
     this.errorMessage = null;
 
-    const platesSub$ = this.familyClient.getFamilyWeekPlates(this.familyId, this.weekStartDate).subscribe({
+    const platesSub$ = this.familyClient.getFamilyWeekPlates(this.familyId, this.weekStartDate, true).subscribe({
       next: (data: FamilyWeekPlatesModel) => {
         this.familyWeekPlates = data;
         this.isLoading = false;
       },
       error: (error) => {
         console.error('Error loading family week plates:', error);
-        this.errorMessage = 'Failed to load weekly plates. Please try again later.';
+        this.errorMessage = apiErrorKey(error, 'FAMILY.WEEK_FAILED');
         this.isLoading = false;
       }
     });
@@ -69,16 +73,16 @@ export class FamilyWeekPlatesPage implements OnInit {
   }
 
   public previousWeek(): void {
-    const date = new Date(this.weekStartDate);
+    const date = new Date(this.weekStartDate + 'T00:00:00');
     date.setDate(date.getDate() - 7);
-    this.weekStartDate = date.toISOString().split('T')[0];
+    this.weekStartDate = localDateKey(date);
     this.loadWeekPlates();
   }
 
   public nextWeek(): void {
-    const date = new Date(this.weekStartDate);
+    const date = new Date(this.weekStartDate + 'T00:00:00');
     date.setDate(date.getDate() + 7);
-    this.weekStartDate = date.toISOString().split('T')[0];
+    this.weekStartDate = localDateKey(date);
     this.loadWeekPlates();
   }
 
@@ -87,12 +91,12 @@ export class FamilyWeekPlatesPage implements OnInit {
     const day = result.getDay();
     const diff = day === 0 ? -6 : 1 - day;
     result.setDate(result.getDate() + diff);
-    return result.toISOString().split('T')[0];
+    return localDateKey(result);
   }
 
   public getDayLabel(dateStr: string): string {
     const date = new Date(dateStr + 'T00:00:00');
-    return date.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    return date.toLocaleDateString(this.translate.currentLang || 'en', { weekday: 'short', month: 'short', day: 'numeric' });
   }
 
   public trackByMember(index: number, member: FamilyMemberWeekModel): string {

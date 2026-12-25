@@ -1,3 +1,4 @@
+import { apiErrorKey } from '../shared/api-error';
 import {Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {Router} from "@angular/router";
@@ -11,6 +12,9 @@ import {lastValueFrom} from "rxjs";
 })
 export class LoginPage implements OnInit {
   loginForm: FormGroup;
+
+  submitFailed = false;
+  failureKey = 'LOGIN.FAILED';
 
   constructor(
     private fb: FormBuilder,
@@ -27,6 +31,7 @@ export class LoginPage implements OnInit {
   }
 
   public async onSubmit(): Promise<void> {
+    this.submitFailed = false;
     try {
       if (this.loginForm.valid) {
         const {email, password} = this.loginForm.value;
@@ -37,7 +42,8 @@ export class LoginPage implements OnInit {
         this.router.navigate(['landing']);
       }
     } catch (error) {
-      console.log("login failed", error);
+      this.failureKey = apiErrorKey(error, 'LOGIN.FAILED');
+      this.submitFailed = true;
     }
   }
 

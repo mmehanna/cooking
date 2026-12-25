@@ -1,3 +1,4 @@
+import { apiErrorKey } from '../shared/api-error';
 import {Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from "@angular/forms";
 import {AuthService} from "../plates/services/auth.service";
@@ -18,6 +19,9 @@ export class RegisterPage implements OnInit {
     validator: this.passwordMatchValidator
   });
 
+  submitFailed = false;
+  failureKey = 'REGISTER.FAILED';
+
   constructor(
     private formBuilder: FormBuilder,
     private authService: AuthService,
@@ -36,6 +40,7 @@ export class RegisterPage implements OnInit {
   }
 
   onSubmit() {
+    this.submitFailed = false;
     if (this.registerForm.valid) {
       this.authService.register(this.registerForm.value).subscribe(
         response => {
@@ -43,7 +48,8 @@ export class RegisterPage implements OnInit {
           this.router.navigate(['login']);
         },
         error => {
-          console.error('Registration failed', error);
+          this.failureKey = apiErrorKey(error, 'REGISTER.FAILED');
+          this.submitFailed = true;
         }
       );
     }

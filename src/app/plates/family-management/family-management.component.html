@@ -60,7 +60,7 @@
                 <div class="member-item" *ngFor="let userFamily of family.users">
                   <div class="member-info">
                     <span class="member-name">{{ userFamily.user?.name || userFamily.user?.email }}</span>
-                    <span class="member-role">{{ userFamily.role || ('FAMILY.DEFAULT_ROLE' | translate) }}</span>
+                    <span class="member-role">{{ (userFamily.role === 'admin' ? 'FAMILY.ADMIN' : 'FAMILY.DEFAULT_ROLE') | translate }}</span>
                   </div>
                   <ion-button
                     *ngIf="canRemoveMember(family, userFamily.user?.id)"
@@ -88,7 +88,8 @@
       <div class="card-body">
         <ion-item lines="none" class="custom-input">
           <ion-label position="stacked">{{ 'FAMILY.SELECT_FAMILY' | translate }}</ion-label>
-          <ion-select [(ngModel)]="selectedFamilyId" [placeholder]="'FAMILY.CHOOSE_FAMILY' | translate" interface="popover">
+          <ion-select [cancelText]="'LANDING.CANCEL' | translate" [okText]="'LANDING.CONFIRM' | translate"
+            [(ngModel)]="selectedFamilyId" [placeholder]="'FAMILY.CHOOSE_FAMILY' | translate" interface="popover">
             <ion-select-option *ngFor="let family of invitableFamilies" [value]="family.id">
               {{ family.name }}
             </ion-select-option>

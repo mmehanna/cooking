@@ -10,7 +10,8 @@
 <ion-content>
   <ion-item>
     <ion-label>{{ 'PLATES_FOR_DAY.DATE' | translate }}</ion-label>
-    <ion-datetime (ionChange)="onSelectDate()" [(ngModel)]="plateService.date"
+    <ion-datetime [cancelText]="'LANDING.CANCEL' | translate" [doneText]="'LANDING.CONFIRM' | translate"
+      [clearText]="'COMMON.CLEAR' | translate" [locale]="translate.currentLang || 'en'" (ionChange)="onSelectDate()" [(ngModel)]="plateService.date"
                   presentation="date"
                   display-format="DD/MM/YYYY"></ion-datetime>
   </ion-item>

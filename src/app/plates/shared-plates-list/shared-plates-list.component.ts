@@ -1,3 +1,4 @@
+import { apiMessage, batchMessage } from '../../shared/api-error';
 import { Component, OnInit } from '@angular/core';
 import { PlateService } from '../services/plate.service';
 import { SharedPlateModel } from '../../_clients/models/SharedPlateModel';
@@ -112,7 +113,7 @@ export class SharedPlatesListComponent implements OnInit {
       error: async (error) => {
         console.error('Error unsharing plate:', error);
         const toast = await this.toastController.create({
-          message: this.translate.instant('SHARED_PLATES.UNSHARE_FAILED') + (error.error?.message || error.message),
+          message: apiMessage(this.translate, error, 'SHARED_PLATES.UNSHARE_FAILED'),
           duration: 3000,
           color: 'danger',
         });
@@ -187,7 +188,7 @@ export class SharedPlatesListComponent implements OnInit {
         const successCount = response.success?.length || 0;
         const errorCount = response.errors?.length || 0;
 
-        if (successCount > 0) {
+        if (successCount > 0 && !errorCount) {
           const toast = await this.toastController.create({
             message: this.translate.instant('SHARED_PLATES.BATCH_SUCCESS', { count: successCount }),
             duration: 2000,
@@ -197,9 +198,8 @@ export class SharedPlatesListComponent implements OnInit {
         }
 
         if (errorCount > 0) {
-          const errorMsg = response.errors.map((e: any) => e.error).join(', ');
           const toast = await this.toastController.create({
-            message: this.translate.instant('SHARED_PLATES.BATCH_FAILED', { count: errorCount, errorMsg }),
+            message: batchMessage(this.translate, response.errors),
             duration: 3000,
             color: 'danger',
           });
@@ -213,7 +213,7 @@ export class SharedPlatesListComponent implements OnInit {
       error: async (error) => {
         console.error('Error batch unsharing plates:', error);
         const toast = await this.toastController.create({
-          message: this.translate.instant('SHARED_PLATES.BATCH_ERROR') + (error.error?.message || error.message),
+          message: apiMessage(this.translate, error, 'SHARED_PLATES.BATCH_ERROR'),
           duration: 3000,
           color: 'danger',
         });

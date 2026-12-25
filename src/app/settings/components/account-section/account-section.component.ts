@@ -1,3 +1,4 @@
+import { apiMessage } from '../../../shared/api-error';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AlertController, ToastController } from '@ionic/angular';
@@ -47,9 +48,9 @@ export class AccountSectionComponent implements OnInit {
         });
         await toast.present();
         this.passwordForm.reset();
-      } catch (error) {
+      } catch (error: any) {
         const toast = await this.toastController.create({
-          message: error?.error?.message || this.translate.instant('SETTINGS.PASSWORD_CHANGE_FAILED'),
+          message: apiMessage(this.translate, error, 'SETTINGS.PASSWORD_CHANGE_FAILED'),
           duration: 3000
         });
         await toast.present();
@@ -96,7 +97,7 @@ export class AccountSectionComponent implements OnInit {
         {
           text: this.translate.instant('ACCOUNT.PERMANENTLY_DELETE'),
           handler: (data) => {
-            if (data.confirmText === 'DELETE') {
+            if (data.confirmText === this.translate.instant('ACCOUNT.DELETE_WORD')) {
               this.performDelete();
               return true;
             }
@@ -114,7 +115,7 @@ export class AccountSectionComponent implements OnInit {
       this.authService.logout();
     } catch (error) {
       const toast = await this.toastController.create({
-        message: this.translate.instant('ACCOUNT.DELETE_FAILED'),
+        message: apiMessage(this.translate, error, 'ACCOUNT.DELETE_FAILED'),
         duration: 3000
       });
       await toast.present();

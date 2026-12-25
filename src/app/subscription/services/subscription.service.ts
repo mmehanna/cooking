@@ -95,7 +95,7 @@ export class SubscriptionService {
       tap(() => this.subscriptionSubject.next(null)),
       catchError(error => {
         console.error('Error canceling subscription:', error);
-        return of({ success: false, message: 'Failed to cancel subscription' });
+        throw error;
       })
     );
   }

@@ -1,3 +1,4 @@
+import { apiMessage } from '../shared/api-error';
 import { Component, OnInit } from '@angular/core';
 import { ToastController } from '@ionic/angular';
 import { TranslateService } from '@ngx-translate/core';
@@ -98,8 +99,8 @@ export class WorldwideRecipesPage implements OnInit {
         });
         await toast.present();
       },
-      error: async () => {
-        const message = this.translate.instant('WORLDWIDE_RECIPES.ADD_FAILED');
+      error: async (error) => {
+        const message = apiMessage(this.translate, error, 'WORLDWIDE_RECIPES.ADD_FAILED');
         const toast = await this.toastController.create({
           message,
           duration: 2000,

@@ -25,7 +25,7 @@
 
     <ion-item>
       <ion-label position="stacked">{{ 'SHARE_MODAL.SELECT_FAMILY_OPTIONAL' | translate }}</ion-label>
-      <ion-select [(ngModel)]="selectedFamilyId" (ionChange)="onFamilyChange()" [placeholder]="'SHARE_MODAL.CHOOSE_FAMILY' | translate">
+      <ion-select [cancelText]="'LANDING.CANCEL' | translate" [okText]="'LANDING.CONFIRM' | translate" [(ngModel)]="selectedFamilyId" (ionChange)="onFamilyChange()" [placeholder]="'SHARE_MODAL.CHOOSE_FAMILY' | translate">
         <ion-select-option *ngFor="let family of families" [value]="family.id">
           {{ family.name }}
         </ion-select-option>
@@ -34,7 +34,7 @@
 
     <ion-item *ngIf="showUsersList">
       <ion-label position="stacked">{{ 'SHARE_MODAL.SELECT_USER' | translate }}</ion-label>
-      <ion-select [(ngModel)]="selectedUserId" [placeholder]="'SHARE_MODAL.CHOOSE_USER' | translate">
+      <ion-select [cancelText]="'LANDING.CANCEL' | translate" [okText]="'LANDING.CONFIRM' | translate" [(ngModel)]="selectedUserId" [placeholder]="'SHARE_MODAL.CHOOSE_USER' | translate">
         <ion-select-option *ngFor="let user of usersInFamily" [value]="user.id">
           {{ user.name || user.email }}
         </ion-select-option>

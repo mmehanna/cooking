@@ -1,10 +1,10 @@
 <ion-content [fullscreen]="true" class="auth-callback-content">
   <div class="auth-callback-state">
     <ion-spinner *ngIf="!hasError" name="crescent"></ion-spinner>
-    <h2>{{ hasError ? 'Connexion Google impossible' : 'Connexion en cours...' }}</h2>
-    <p *ngIf="hasError">Aucun jeton de connexion valide n'a ete recu.</p>
+    <h2>{{ (hasError ? 'LOGIN.GOOGLE_FAILED' : 'LOGIN.SIGNING_IN') | translate }}</h2>
+    <p *ngIf="hasError">{{ failureKey | translate }}</p>
     <ion-button *ngIf="hasError" routerLink="/login">
-      Retour a la connexion
+      {{ 'LOGIN.BACK' | translate }}
     </ion-button>
   </div>
 </ion-content>

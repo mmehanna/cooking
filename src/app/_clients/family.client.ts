@@ -1,5 +1,6 @@
 import { Injectable } from "@angular/core";
-import { HttpClient } from "@angular/common/http";
+import { INLINE_LOAD_ERROR } from "./interceptor.client";
+import { HttpClient, HttpContext } from "@angular/common/http";
 import { Observable } from "rxjs";
 import { FamilyModel } from "./models/FamilyModel";
 import { FamilyWeekPlatesModel } from "./models/FamilyWeekPlatesModel";
@@ -23,9 +24,10 @@ export class FamilyClient {
     return this.httpClient.get<FamilyModel>(`${this.apiUrl}/family/${familyId}`);
   }
 
-  public getFamilyWeekPlates(familyId: string, weekStartDate: string): Observable<FamilyWeekPlatesModel> {
+  public getFamilyWeekPlates(familyId: string, weekStartDate: string, inlineError = false): Observable<FamilyWeekPlatesModel> {
     return this.httpClient.get<FamilyWeekPlatesModel>(
-      `${this.apiUrl}/family/${familyId}/plates-for-week?weekStartDate=${weekStartDate}`
+      `${this.apiUrl}/family/${familyId}/plates-for-week?weekStartDate=${weekStartDate}`,
+      { context: new HttpContext().set(INLINE_LOAD_ERROR, inlineError) }
     );
   }
 

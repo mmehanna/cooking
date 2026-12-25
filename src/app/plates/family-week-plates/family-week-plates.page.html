@@ -3,7 +3,7 @@
     <ion-buttons slot="start">
       <ion-back-button [text]="'COMMON.BACK' | translate" defaultHref="/family"></ion-back-button>
     </ion-buttons>
-    <ion-title>Family Weekly Plates</ion-title>
+    <ion-title>{{ 'FAMILY.WEEK_TITLE' | translate }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -13,15 +13,15 @@
     <ion-buttons slot="start">
       <ion-button (click)="previousWeek()">
         <ion-icon name="chevron-back-outline"></ion-icon>
-        Previous
+        {{ 'LANDING.LAST_WEEK' | translate }}
       </ion-button>
     </ion-buttons>
     <ion-title size="small" class="ion-text-center">
-      Week of {{ weekStartDate }}
+      {{ 'GROCERY_LIST.WEEK_OF' | translate: { date: getDayLabel(weekStartDate) } }}
     </ion-title>
     <ion-buttons slot="end">
       <ion-button (click)="nextWeek()">
-        Next
+        {{ 'LANDING.NEXT_WEEK' | translate }}
         <ion-icon name="chevron-forward-outline"></ion-icon>
       </ion-button>
     </ion-buttons>
@@ -30,13 +30,13 @@
   <!-- Loading spinner -->
   <div *ngIf="isLoading" class="ion-padding ion-text-center">
     <ion-spinner name="crescent"></ion-spinner>
-    <p>Loading weekly plates...</p>
+    <p>{{ 'FAMILY.LOADING_WEEK' | translate }}</p>
   </div>
 
   <!-- Error message -->
   <ion-card *ngIf="errorMessage && !isLoading" color="danger">
     <ion-card-content>
-      <p>{{ errorMessage }}</p>
+      <p>{{ errorMessage | translate }}</p>
     </ion-card-content>
   </ion-card>
 
@@ -44,8 +44,8 @@
   <ng-container *ngIf="!isLoading && familyWeekPlates">
     <ion-card *ngFor="let member of familyWeekPlates.members; trackBy: trackByMember">
       <ion-card-header>
-        <ion-card-title>{{ member.name || 'Unknown' }}</ion-card-title>
-        <ion-card-subtitle>Weekly Schedule</ion-card-subtitle>
+        <ion-card-title>{{ member.name || ('LANDING.USER' | translate) }}</ion-card-title>
+        <ion-card-subtitle>{{ 'SUBSCRIPTION.PLANNING' | translate }}</ion-card-subtitle>
       </ion-card-header>
 
       <ion-card-content>
@@ -55,12 +55,12 @@
               <h3>{{ getDayLabel(day.date) }}</h3>
               <div class="meals">
                 <div class="meal" *ngIf="day.plates.length === 0">
-                  <ion-note color="medium">No plates</ion-note>
+                  <ion-note color="medium">{{ 'LANDING.NO_PLATE_PLANNED' | translate }}</ion-note>
                 </div>
                 <div class="meal" *ngFor="let plate of day.plates">
                   <ion-badge
                     [color]="plate.mealType === 'breakfast' ? 'warning' : plate.mealType === 'lunch' ? 'success' : 'primary'">
-                    {{ plate.mealType }}
+                    {{ ('CHOOSE_PLATE.' + (plate.mealType || 'dinner').toUpperCase()) | translate }}
                   </ion-badge>
                   <span class="plate-label">{{ plate.label }}</span>
                 </div>
@@ -75,7 +75,7 @@
   <!-- No data -->
   <ion-card *ngIf="!isLoading && familyWeekPlates && familyWeekPlates.members.length === 0">
     <ion-card-content class="ion-text-center">
-      <p>No members found in this family.</p>
+      <p>{{ 'FAMILY.EMPTY' | translate }}</p>
     </ion-card-content>
   </ion-card>
 </ion-content>

@@ -1,3 +1,5 @@
+import { apiMessage, batchMessage } from '../../shared/api-error';
+import { TranslateService } from '@ngx-translate/core';
 import { Component, Input, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { FamilyService } from '../services/family.service';
@@ -21,12 +23,13 @@ export class SharePlateModalComponent implements OnInit {
   selectedUserId: string | null = null;
   showUsersList = false;
   usersInFamily: any[] = [];
-  
+
   // Track selected plates for batch sharing
   selectedPlates: Array<{ id: string; label: string }> = [];
   isBatchMode = false;
 
   constructor(
+    public translate: TranslateService,
     private modalController: ModalController,
     private familyService: FamilyService,
     private plateService: PlateService,
@@ -42,7 +45,7 @@ export class SharePlateModalComponent implements OnInit {
       // Single plate mode
       this.selectedPlates = [{ id: this.plateId, label: this.plateLabel || '' }];
     }
-    
+
     this.loadFamilies();
   }
 
@@ -92,12 +95,12 @@ export class SharePlateModalComponent implements OnInit {
 
   sharePlate() {
     if (!this.selectedUserId) {
-      this.showErrorToast('Please select a user');
+      this.showErrorToast(this.translate.instant('SHARE_MODAL.SELECT_USER_ERROR'));
       return;
     }
 
     if (this.selectedPlates.length === 0) {
-      this.showErrorToast('No plates selected');
+      this.showErrorToast(this.translate.instant('SHARE_MODAL.NO_PLATES'));
       return;
     }
 
@@ -111,16 +114,15 @@ export class SharePlateModalComponent implements OnInit {
       next: (response) => {
         const successCount = response.success?.length || 0;
         const errorCount = response.errors?.length || 0;
-        
-        if (successCount > 0) {
-          this.showSuccessToast(`${successCount} plate(s) shared successfully!`);
+
+        if (successCount > 0 && !errorCount) {
+          this.showSuccessToast(this.translate.instant('SHARE_MODAL.SHARE_SUCCESS', { count: successCount }));
         }
-        
+
         if (errorCount > 0) {
-          const errorMsg = response.errors.map(e => e.error).join(', ');
-          this.showErrorToast(`${errorCount} plate(s) failed: ${errorMsg}`);
+          this.showErrorToast(batchMessage(this.translate, response.errors));
         }
-        
+
         // Close modal after a short delay
         setTimeout(() => {
           this.dismiss();
@@ -128,7 +130,7 @@ export class SharePlateModalComponent implements OnInit {
       },
       error: (error) => {
         console.error('Error sharing plates:', error);
-        this.showErrorToast('Failed to share plates: ' + error.message);
+        this.showErrorToast(apiMessage(this.translate, error, 'SHARE_MODAL.SHARE_ERROR'));
       }
     });
   }
