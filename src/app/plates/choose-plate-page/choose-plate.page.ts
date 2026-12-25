@@ -1,3 +1,4 @@
+import { apiMessage } from '../../shared/api-error';
 import {Component, OnDestroy, OnInit} from "@angular/core";
 import {ModalController, ToastController} from "@ionic/angular";
 import {lastValueFrom, Subscription} from "rxjs";
@@ -171,7 +172,7 @@ export class ChoosePlatePage implements OnInit, OnDestroy {
       }
 
       const errorToast = await this.toastController.create({
-        message: this.translate.instant("CHOOSE_PLATE.SAVE_FAILED"),
+        message: apiMessage(this.translate, err, 'CHOOSE_PLATE.SAVE_FAILED'),
         duration: 2000,
         color: "danger"
       });

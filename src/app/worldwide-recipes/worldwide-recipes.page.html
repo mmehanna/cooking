@@ -25,12 +25,12 @@
 
         <div class="hero-stats" *ngIf="!loading && regions.length > 0">
           <div class="stat-pill">
-            <span class="stat-value">{{ regions.length }}</span>
             <span class="stat-label">{{ 'WORLDWIDE_RECIPES.REGION_LABEL' | translate }}</span>
+            <span class="stat-value">{{ regions.length }}</span>
           </div>
           <div class="stat-pill">
-            <span class="stat-value">{{ getTotalRecipes() }}</span>
             <span class="stat-label">{{ 'WORLDWIDE_RECIPES.RECIPE_LABEL' | translate }}</span>
+            <span class="stat-value">{{ getTotalRecipes() }}</span>
           </div>
         </div>
       </div>
@@ -56,7 +56,7 @@
             <h2>{{ 'WORLDWIDE_RECIPES.POPULAR_TITLE' | translate }}</h2>
             <p>
               <ion-icon name="trophy"></ion-icon>
-              {{ popularRecipes.length }} {{ 'WORLDWIDE_RECIPES.RECIPE_LABEL' | translate }}
+              {{ 'WORLDWIDE_RECIPES.RECIPE_COUNT' | translate: { count: popularRecipes.length } }}
             </p>
           </ion-label>
           <div class="region-badge popular-badge" slot="end">
@@ -77,8 +77,8 @@
             <div class="recipe-info">
               <span class="recipe-name">{{ recipe.name }}</span>
               <div class="popular-meta">
-                <span class="recipe-tag">
-                  {{ getRegionEmoji(recipe.region || '') }} {{ recipe.region }}
+                <span class="recipe-tag" *ngIf="recipe.region">
+                  {{ getRegionEmoji(recipe.region || '') }} {{ ('WORLDWIDE_RECIPES.REGIONS.' + recipe.region.toUpperCase()) | translate }}
                 </span>
                 <span class="popular-score" *ngIf="recipe.popularityScore">
                   <ion-icon name="flame"></ion-icon>
@@ -131,7 +131,7 @@
             <div class="recipe-number">{{ index + 1 }}</div>
             <div class="recipe-info">
               <span class="recipe-name">{{ recipe.name }}</span>
-              <span class="recipe-tag">{{ region.region }}</span>
+              <span class="recipe-tag">{{ ('WORLDWIDE_RECIPES.REGIONS.' + region.region.toUpperCase()) | translate }}</span>
             </div>
             <ion-button
               class="add-btn"

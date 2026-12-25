@@ -35,7 +35,8 @@
       </div>
 
       <div class="datetime-frame">
-        <ion-datetime
+        <ion-datetime [cancelText]="'LANDING.CANCEL' | translate" [doneText]="'LANDING.CONFIRM' | translate"
+      [clearText]="'COMMON.CLEAR' | translate" [locale]="translate.currentLang || 'en'"
           (ionChange)="oneSelectedDate()"
           [(ngModel)]="plateService.date"
           [min]="minDate"
@@ -50,7 +51,7 @@
         <div>
           <p>{{ "CHOOSE_DATE.SELECTED_LABEL" | translate }}</p>
           <strong *ngIf="plateService.date; else noDateSelected">
-            {{ plateService.date | date:"EEEE d MMMM y" }}
+            {{ selectedDateLabel }}
           </strong>
           <ng-template #noDateSelected>
             <strong>{{ "CHOOSE_DATE.NO_DATE_SELECTED" | translate }}</strong>

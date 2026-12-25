@@ -17,8 +17,15 @@ export class ChooseDatePage {
               private toastController: ToastController,
               private router: Router,
               private location: Location,
-              private translate: TranslateService
+              public translate: TranslateService
   ) {
+  }
+
+  get selectedDateLabel(): string {
+    const raw = this.plateService.date;
+    if (!raw) return '';
+    const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw + 'T00:00:00' : raw);
+    return isNaN(date.getTime()) ? '' : date.toLocaleDateString(this.translate.currentLang || 'en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 
   public goBack() {

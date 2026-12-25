@@ -1,3 +1,5 @@
+import { apiMessage } from '../../shared/api-error';
+import { TranslateService } from '@ngx-translate/core';
 import {Component, OnInit} from '@angular/core';
 import {formatDate} from "@angular/common";
 import {Subscription, firstValueFrom} from "rxjs";
@@ -24,6 +26,7 @@ export class PlatesForTheDayPage implements OnInit {
   events: CalendarEvent[] = [];
 
   constructor(
+    public translate: TranslateService,
     public plateService: PlateService,
     private platesService: PlateService,
     private alertController: AlertController,
@@ -86,15 +89,15 @@ export class PlatesForTheDayPage implements OnInit {
     console.log('deleteSpecificPlate called with plateId:', plateId, 'and current date:', this.plateService.date, 'and selectedDate:', this.selectedDate);
 
     const alert = await this.alertController.create({
-      header: 'Confirm Delete',
-      message: 'Are you sure you want to delete this plate?',
+      header: this.translate.instant('PLATES_FOR_DAY.CONFIRM_DELETE'),
+      message: this.translate.instant('PLATES_FOR_DAY.DELETE_SPECIFIC_MESSAGE'),
       buttons: [
         {
-          text: 'Cancel',
+          text: this.translate.instant('PLATES_FOR_DAY.CANCEL'),
           role: 'cancel',
         },
         {
-          text: 'Delete',
+          text: this.translate.instant('PLATES_FOR_DAY.DELETE'),
           handler: async () => {
             // Log the date when the delete handler is executed
             console.log('Delete handler executed with plateId:', plateId, 'and date:', this.plateService.date, 'and selectedDate:', this.selectedDate);
@@ -110,7 +113,7 @@ export class PlatesForTheDayPage implements OnInit {
 
               // Show success message
               const successToast = await this.toastController.create({
-                message: 'Plate deleted successfully',
+                message: this.translate.instant('PLATES_FOR_DAY.DELETE_SUCCESS'),
                 duration: 2000,
                 color: 'success'
               });
@@ -124,7 +127,7 @@ export class PlatesForTheDayPage implements OnInit {
 
               // Show error message to user
               const errorToast = await this.toastController.create({
-                message: 'Failed to delete plate. Please try again later.',
+                message: apiMessage(this.translate, error, 'PLATES_FOR_DAY.DELETE_FAILED'),
                 duration: 3000,
                 color: 'danger'
               });
@@ -147,22 +150,22 @@ export class PlatesForTheDayPage implements OnInit {
     const formattedDate = formatDate(new Date(targetedDate), 'yyyy-MM-dd', 'en-US');
 
     const alert = await this.alertController.create({
-      header: 'Confirm Delete',
-      message: 'Are you sure you want to delete all plates for this day?',
+      header: this.translate.instant('PLATES_FOR_DAY.CONFIRM_DELETE'),
+      message: this.translate.instant('PLATES_FOR_DAY.DELETE_ALL_CONFIRM'),
       buttons: [
         {
-          text: 'Cancel',
+          text: this.translate.instant('PLATES_FOR_DAY.CANCEL'),
           role: 'cancel',
         },
         {
-          text: 'Delete',
+          text: this.translate.instant('PLATES_FOR_DAY.DELETE'),
           handler: async () => {
             try {
               await firstValueFrom(this.platesService.deletePlateForDay(formattedDate));
 
               // Show success message
               const successToast = await this.toastController.create({
-                message: 'Plates deleted successfully',
+                message: this.translate.instant('PLATES_FOR_DAY.ALL_DELETED_SUCCESS'),
                 duration: 2000,
                 color: 'success'
               });
@@ -174,7 +177,7 @@ export class PlatesForTheDayPage implements OnInit {
               if (error.status === 404 || (error.error && error.error.statusCode === 404)) {
                 // This means there were no plates to delete, which is fine
                 const infoToast = await this.toastController.create({
-                  message: 'No plates found for this date.',
+                  message: this.translate.instant('PLATES_FOR_DAY.NO_PLATES_FOUND'),
                   duration: 2000,
                   color: 'warning'
                 });
@@ -182,7 +185,7 @@ export class PlatesForTheDayPage implements OnInit {
               } else {
                 // Show error message to user for other types of errors
                 const errorToast = await this.toastController.create({
-                  message: 'Failed to delete plates. Please try again later.',
+                  message: apiMessage(this.translate, error, 'PLATES_FOR_DAY.ALL_DELETE_FAILED'),
                   duration: 3000,
                   color: 'danger'
                 });
@@ -220,7 +223,7 @@ export class PlatesForTheDayPage implements OnInit {
       await firstValueFrom(this.platesService.generateWeekPlates(weekStartDate));
 
       const successToast = await this.toastController.create({
-        message: 'Weekly plates generated successfully',
+        message: this.translate.instant('LANDING.GENERATE_SUCCESS'),
         duration: 2000,
         color: 'success'
       });
@@ -231,7 +234,7 @@ export class PlatesForTheDayPage implements OnInit {
       }
     } catch (error) {
       const errorToast = await this.toastController.create({
-        message: 'Failed to generate weekly plates',
+        message: apiMessage(this.translate, error, 'LANDING.GENERATE_FAILED'),
         duration: 3000,
         color: 'danger'
       });

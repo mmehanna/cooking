@@ -1,6 +1,21 @@
 {
+  "API_ERRORS": {
+    "SHORT_PASSWORD": "Hasło musi mieć co najmniej 6 znaków.",
+    "NETWORK": "Nie można połączyć się z serwerem. Sprawdź połączenie.",
+    "SERVER": "Wystąpił błąd serwera. Spróbuj ponownie później.",
+    "INVALID": "Sprawdź wprowadzone dane i spróbuj ponownie.",
+    "FORBIDDEN": "Nie masz uprawnień do wykonania tej czynności.",
+    "NOT_FOUND": "Nie znaleziono elementu lub jest już niedostępny.",
+    "CONFLICT": "Te dane już istnieją lub uległy zmianie. Odśwież stronę.",
+    "UNAVAILABLE": "Usługa jest chwilowo niedostępna. Spróbuj ponownie później.",
+    "GOOGLE_LOGIN": "Zaloguj się na to konto przez Google.",
+    "ALREADY_SHARED": "Ta osoba ma już dostęp do tego dania.",
+    "NOT_MEMBER": "Ta osoba nie należy do wybranej rodziny.",
+    "NO_SUBSCRIPTION": "Brak aktywnej subskrypcji.",
+    "NO_DISHES": "Dodaj co najmniej jedno danie przed wygenerowaniem jadłospisu na tydzień."
+  },
   "APP": {
-    "MENU_TITLE": "Wybierz tutaj",
+    "MENU_TITLE": "Menu",
     "HOME": "Strona główna",
     "CREATE_DAY_LIST": "Utwórz listę dnia",
     "PLATE_FOR_DAY": "Danie dnia",
@@ -14,7 +29,10 @@
     "WORLDWIDE_RECIPES": "Przepisy świata"
   },
   "COMMON": {
-    "BACK": "Wstecz"
+    "BACK": "Wstecz",
+    "OR": "lub",
+    "AVATAR": "Zdjęcie profilowe",
+    "CLEAR": "Wyczyść"
   },
   "LANDING": {
     "TITLE": "Menu",
@@ -39,23 +57,84 @@
     "UNPUBLISH": "Cofnij publikację",
     "MY_WEEK": "Mój tydzień",
     "CHEF": "Szef kuchni",
-    "CHEF_WEEK_VIEWING": "Przeglądasz tydzień {{name}}",
+    "CHEF_WEEK_VIEWING": "Jadłospis na tydzień · {{name}}",
     "THIS_WEEK": "W tym tygodniu",
     "NEXT_WEEK": "W przyszłym tygodniu",
     "IN_N_WEEKS": "Za {{n}} tygodni",
     "LAST_WEEK": "W zeszłym tygodniu",
-    "N_WEEKS_AGO": "{{n}} tygodni temu"
+    "N_WEEKS_AGO": "{{n}} tygodni temu",
+    "PUBLISH_SUCCESS": "Rodzina może już zobaczyć jadłospis na ten tydzień.",
+    "PUBLISH_FAILED": "Nie udało się opublikować jadłospisu. Spróbuj ponownie.",
+    "UNPUBLISH_SUCCESS": "Rodzina nie widzi już jadłospisu na ten tydzień.",
+    "UNPUBLISH_FAILED": "Nie udało się cofnąć publikacji. Spróbuj ponownie.",
+    "NIGHT": "Dobranoc",
+    "MORNING": "Dzień dobry",
+    "LUNCH": "Smacznego",
+    "AFTERNOON": "Miłego popołudnia",
+    "EVENING": "Dobry wieczór"
+  },
+  "GUIDE": {
+    "OPEN": "Jak to działa?",
+    "CLOSE": "Zamknij przewodnik",
+    "SKIP": "Pomiń",
+    "BACK": "Wstecz",
+    "NEXT": "Dalej",
+    "FINISH": "Zaczynamy!",
+    "PROGRESS": "Krok {{current}} z {{total}}",
+    "MASCOT_ALT": "Pipo, maskotka kucharza Atepla",
+    "STEPS": {
+      "PLATES": {
+        "TITLE": "Zarządzaj daniami",
+        "TEXT": "W sekcji „{{plates}}” naciśnij „{{create}}” lub przycisk „+”, aby dodać ulubione danie."
+      },
+      "PLANNING": {
+        "TITLE": "Zaplanuj swój tydzień",
+        "TEXT": "W menu wybierz „{{home}}”, otwórz „{{week}}” i naciśnij „{{edit}}”. Przy każdym dniu pojawi się ołówek."
+      },
+      "SELECTION": {
+        "TITLE": "Wybierz maksymalnie 3 dania",
+        "TEXT": "Na ekranie „{{choose}}” wybierz danie i rodzaj posiłku. Jeśli lista jest pusta, najpierw dodaj danie w sekcji „{{plates}}”."
+      },
+      "PUBLISH": {
+        "TITLE": "Udostępnij rodzinie",
+        "TEXT": "Jeśli pełnisz rolę szefa kuchni, naciśnij „{{publish}}”, aby cała rodzina mogła zobaczyć jadłospis na ten tydzień."
+      },
+      "GROCERY": {
+        "TITLE": "Lista zakupów",
+        "TEXT": "W sekcji „{{grocery}}” dodaj składniki ręcznie. Nie są przenoszone z jadłospisu automatycznie. Cała rodzina może zobaczyć listę szefa kuchni."
+      },
+      "INTRO": {
+        "TITLE": "Cześć, jestem Pipo!",
+        "TEXT": "Zaplanujmy razem posiłki na cały tydzień! Wybierz temat lub rozpocznij pełną wycieczkę. Nie zapiszę żadnych zmian."
+      },
+      "DAY": {
+        "TITLE": "Wybierz dzień",
+        "TEXT": "Naciśnij ołówek obok wybranego dnia. Otworzę pierwszy dzień, żeby pokazać, jak to działa."
+      },
+      "SAVE": {
+        "TITLE": "Zapisz swój wybór",
+        "TEXT": "Naciśnij „{{save}}”, aby dodać wybrane dania do planu tygodnia. Tym razem wrócimy bez zapisywania zmian."
+      }
+    },
+    "START": "Rozpocznij wycieczkę",
+    "MENU_HINT": "Aby przejść dalej, naciśnij pozycję w żółtej ramce w menu lub przycisk poniżej."
   },
   "LOGIN": {
-    "TITLE": "logowanie",
+    "TITLE": "Logowanie",
     "EMAIL": "E-mail",
     "PASSWORD": "Hasło",
     "SUBMIT": "Zaloguj się",
     "CONTINUE_WITH_GOOGLE": "Kontynuuj z Google",
-    "NOT_REGISTERED": "Nie zarejestrowany? Kliknij tutaj!",
+    "NOT_REGISTERED": "Nie masz konta? Zarejestruj się",
     "ALREADY_REGISTERED": "Już zarejestrowany? Zaloguj się",
     "HERO_TITLE": "Witamy",
-    "HERO_SUBTITLE": "Planuj posiłki jednym kliknięciem"
+    "HERO_SUBTITLE": "Planuj posiłki jednym kliknięciem",
+    "CONTINUE_WITH_APPLE": "Kontynuuj z Apple",
+    "GOOGLE_FAILED": "Nie udało się zalogować przez Google",
+    "SIGNING_IN": "Logowanie…",
+    "INVALID_TOKEN": "Link do logowania jest nieprawidłowy lub wygasł.",
+    "BACK": "Wróć do logowania",
+    "FAILED": "Logowanie nie powiodło się. Sprawdź adres e-mail i hasło."
   },
   "REGISTER": {
     "TITLE": "Rejestracja",
@@ -65,7 +144,8 @@
     "PASSWORD_REQUIREMENTS": "Hasło musi mieć od 6 do 8 znaków, zawierać co najmniej jedną wielką literę i jeden znak specjalny.",
     "CONFIRM_PASSWORD": "Potwierdzenie hasła",
     "PASSWORD_MISMATCH": "Hasła muszą być identyczne.",
-    "SUBMIT": "Zarejestruj się"
+    "SUBMIT": "Zarejestruj się",
+    "FAILED": "Nie udało się utworzyć konta. Sprawdź dane i spróbuj ponownie."
   },
   "SETTINGS": {
     "TITLE": "Ustawienia",
@@ -90,7 +170,7 @@
     "ITEMS": {
       "LANDING": {
         "TITLE": "Strona główna",
-        "DESC": "Przeglądaj posiłki tygodniowe, publikuj menu jako szef kuchni i zarządzaj planowaniem."
+        "DESC": "Zaplanuj posiłki na tydzień. Jako szef kuchni możesz opublikować jadłospis dla całej rodziny."
       },
       "MANAGE_PLATES": {
         "TITLE": "Zarządzaj daniami",
@@ -98,7 +178,7 @@
       },
       "FAMILY": {
         "TITLE": "Zarządzaj rodziną",
-        "DESC": "Utwórz rodzinę, zaproś członków i udostępnij im swoje dania."
+        "DESC": "Utwórz rodzinę, dodaj członków i udostępniaj swoje dania."
       },
       "SHARED_PLATES": {
         "TITLE": "Udostępnione dania",
@@ -127,7 +207,7 @@
         "TITLE": "Utwórz danie",
         "STEP1": {
           "LABEL": "Otwórz zarządzanie daniami",
-          "DESC": "Otwórz menu boczne i wybierz „Zarządzaj daniami”."
+          "DESC": "Otwórz menu boczne i wybierz „{{plates}}”."
         },
         "STEP2": {
           "LABEL": "Dodaj danie",
@@ -157,34 +237,34 @@
           "DESC": "Naciśnij przycisk Publikuj, aby menu było widoczne dla członków."
         },
         "STEP4": {
-          "LABEL": "Rodzina widzi",
+          "LABEL": "Udostępniony jadłospis",
           "DESC": "Członkowie automatycznie widzą menu szefa kuchni na swojej stronie głównej."
         }
       },
       "FAMILY": {
-        "TITLE": "Dołącz do rodziny",
+        "TITLE": "Dodaj członka rodziny",
         "STEP1": {
           "LABEL": "Menu rodziny",
-          "DESC": "Otwórz menu i wybierz „Zarządzaj rodziną”."
+          "DESC": "Otwórz menu i wybierz „{{family}}”."
         },
         "STEP2": {
-          "LABEL": "Otrzymaj zaproszenie",
-          "DESC": "Szef kuchni wyśle Ci zaproszenie e-mailem lub kodem."
+          "LABEL": "Wybierz rodzinę",
+          "DESC": "Wybierz rodzinę, do której chcesz dodać tę osobę."
         },
         "STEP3": {
-          "LABEL": "Zaakceptuj",
-          "DESC": "Zaakceptuj zaproszenie, aby dołączyć do rodziny."
+          "LABEL": "Adres e-mail członka rodziny",
+          "DESC": "Wpisz adres powiązany z kontem Atepla tej osoby."
         },
         "STEP4": {
-          "LABEL": "Wspólny dostęp",
-          "DESC": "Możesz teraz przeglądać udostępnione dania i tygodniowe menu szefa kuchni."
+          "LABEL": "Dodaj członka rodziny",
+          "DESC": "Naciśnij „{{add}}”, aby dodać tę osobę do rodziny."
         }
       },
       "GROCERY": {
         "TITLE": "Korzystaj z listy zakupów",
         "STEP1": {
           "LABEL": "Otwórz listę",
-          "DESC": "W menu wybierz „Lista zakupów”."
+          "DESC": "W menu wybierz „{{grocery}}”."
         },
         "STEP2": {
           "LABEL": "Dodaj pozycje",
@@ -202,7 +282,8 @@
     "AVATAR_URL": "URL awatara",
     "NAME": "Imię",
     "EMAIL": "E-mail",
-    "SAVE": "Zapisz profil"
+    "SAVE": "Zapisz profil",
+    "EMAIL_USED": "Ten adres e-mail jest już używany."
   },
   "PREFERENCES": {
     "TITLE": "Preferencje aplikacji",
@@ -212,7 +293,7 @@
     "FRENCH": "Francuski",
     "SPANISH": "Hiszpański",
     "ARABIC": "Arabski",
-    "MANDARIN": "Mandaryński",
+    "MANDARIN": "Chiński mandaryński",
     "RUSSIAN": "Rosyjski",
     "POLISH": "Polski",
     "GERMAN": "Niemiecki",
@@ -240,16 +321,20 @@
     "CANCEL": "Anuluj",
     "DELETE": "Usuń",
     "FINAL_CONFIRMATION": "Ostateczne potwierdzenie",
-    "TYPE_DELETE": "Wpisz „DELETE”, aby potwierdzić usunięcie konta.",
-    "TYPE_DELETE_PLACEHOLDER": "Wpisz DELETE",
+    "TYPE_DELETE": "Wpisz „USUŃ”, aby potwierdzić usunięcie konta.",
+    "TYPE_DELETE_PLACEHOLDER": "Wpisz USUŃ",
     "PERMANENTLY_DELETE": "Usuń trwale",
-    "DELETE_FAILED": "Nie udało się usunąć konta"
+    "DELETE_FAILED": "Nie udało się usunąć konta",
+    "DELETE_WORD": "USUŃ",
+    "WRONG_PASSWORD": "Obecne hasło jest nieprawidłowe.",
+    "GOOGLE_PASSWORD": "Logujesz się przez Google. Zmień hasło na koncie Google."
   },
   "PLATES": {
+    "CREATE_PLATE": "Utwórz danie",
     "MANAGE": "Zarządzaj daniami",
     "CANCEL": "Anuluj",
     "SELECT": "Wybierz",
-    "EDIT": "edytuj",
+    "EDIT": "Edycja",
     "PLEASE_SELECT": "Wybierz co najmniej jedno danie",
     "CONFIRM_DELETE": "Potwierdź usunięcie",
     "CONFIRM_REMOVE": "Potwierdź usunięcie",
@@ -258,11 +343,31 @@
     "DELETE_SUCCESS": "Usunięcie pomyślne",
     "REMOVE_SUCCESS": "Usunięcie pomyślne",
     "DELETE_FAILED": "Usunięcie niepomyślne",
-    "REMOVE_FAILED": "Usunięcie niepomyślne"
+    "REMOVE_FAILED": "Usunięcie niepomyślne",
+    "CONFIRM_ACTION": "Potwierdź „{{action}}”",
+    "MY_PLATES": "Moje dania",
+    "PLATE_COUNT_SINGULAR": "danie",
+    "PLATE_COUNT_PLURAL": "dań",
+    "SELECTED_COUNT_SINGULAR": "wybrano",
+    "SELECTED_COUNT_PLURAL": "wybrano",
+    "SHARE": "Udostępnij",
+    "SEARCH_PLACEHOLDER": "Szukaj dania…",
+    "RESULT_COUNT_SINGULAR": "wynik",
+    "RESULT_COUNT_PLURAL": "wyników",
+    "NO_DESCRIPTION": "Brak opisu",
+    "REMOVE": "Usuń z listy",
+    "NO_PLATES_TITLE": "Brak dań",
+    "NO_PLATES_HINT": "Dodaj pierwsze danie i zacznij planować posiłki.",
+    "NO_RESULTS_TITLE": "Brak wyników",
+    "NO_RESULTS_HINT": "Spróbuj użyć innego słowa.",
+    "UNKNOWN_ERROR": "Nieznany błąd serwera",
+    "DELETE": "Usuń",
+    "PLATE_FEW": "dania",
+    "RESULT_FEW": "wyniki"
   },
   "CHOOSE_DATE": {
     "NEXT": "Dalej",
-    "TITLE": "wybierz datę",
+    "TITLE": "Wybierz datę",
     "TITLE_LARGE": "Wybierz datę",
     "STEP_LABEL": "Planowanie",
     "SUBTITLE": "Wybierz dzień, na który chcesz przygotować posiłki.",
@@ -281,7 +386,7 @@
     "LUNCH": "Obiad",
     "DINNER": "Kolacja",
     "SELECT_MEAL_TYPE": "Wybierz typ posiłku",
-    "DETAILS": "szczegóły",
+    "DETAILS": "Szczegóły",
     "WEEK_LIST_SAVED": "Twoja lista tygodniowa została zapisana!",
     "SAVE_SUCCESS": "Dania zapisane pomyślnie!",
     "SAVE_FAILED": "Nie udało się zapisać dań. Spróbuj ponownie.",
@@ -322,19 +427,19 @@
     "MEMBERS": "Członkowie: ",
     "FAMILY_MEMBERS": "Członkowie rodziny:",
     "ROLE": "Rola: ",
-    "INVITE_TO_FAMILY": "Zaproś do rodziny",
+    "INVITE_TO_FAMILY": "Dodaj członka rodziny",
     "SELECT_FAMILY": "Wybierz rodzinę",
     "CHOOSE_FAMILY": "Wybierz rodzinę",
-    "ENTER_EMAIL": "Wprowadź adres e-mail do zaproszenia",
-    "SEND_INVITATION": "Wyślij zaproszenie",
+    "ENTER_EMAIL": "Adres e-mail członka rodziny",
+    "SEND_INVITATION": "Dodaj członka rodziny",
     "LOAD_FAILED": "Nie udało się załadować rodzin",
     "NAME_REQUIRED": "Nazwa rodziny jest wymagana",
     "CREATE_SUCCESS": "Rodzina utworzona pomyślnie!",
     "CREATE_FAILED": "Nie udało się utworzyć rodziny: ",
     "SELECT_FAMILY_FIRST": "Najpierw wybierz rodzinę",
     "EMAIL_REQUIRED": "E-mail jest wymagany",
-    "INVITE_SUCCESS": "Zaproszenie wysłane pomyślnie!",
-    "INVITE_FAILED": "Nie udało się wysłać zaproszenia: ",
+    "INVITE_SUCCESS": "Dodano osobę do rodziny.",
+    "INVITE_FAILED": "Nie udało się dodać tej osoby.",
     "MEMBER_LIMIT_REACHED": "Ta rodzina osiągnęła maksymalną liczbę {{max}} zaproszonych członków.",
     "CONFIRM_DELETION": "Potwierdź usunięcie",
     "DELETE_FAMILY": "Usuń rodzinę",
@@ -346,7 +451,21 @@
     "REMOVE_MEMBER_MESSAGE": "Czy na pewno chcesz usunąć „{{name}}” z rodziny?",
     "REMOVE": "Usuń",
     "MEMBER_REMOVED": "Członek usunięty pomyślnie!",
-    "REMOVE_FAILED": "Nie udało się usunąć członka: "
+    "REMOVE_FAILED": "Nie udało się usunąć członka: ",
+    "DEFAULT_ROLE": "członek",
+    "CANCEL": "Anuluj",
+    "DELETE": "Usuń",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "WEEK_TITLE": "Tygodniowy jadłospis rodziny",
+    "EMPTY": "Ta rodzina nie ma członków.",
+    "ADMIN": "Administrator",
+    "WEEK_FAILED": "Nie udało się wczytać jadłospisu. Spróbuj ponownie.",
+    "LOADING_WEEK": "Wczytywanie jadłospisu…",
+    "ALREADY_MEMBER": "Ta osoba należy już do rodziny.",
+    "NOT_FOUND": "Nie znaleziono konta z tym adresem e-mail.",
+    "ONE_FAMILY": "Opuść obecną rodzinę, zanim utworzysz nową.",
+    "CHEF_LIMIT": "Ta osoba osiągnęła limit szefów kuchni.",
+    "NO_PERMISSION": "Nie masz uprawnień do tej czynności."
   },
   "SHARED_PLATES": {
     "TITLE": "Udostępnione dania",
@@ -372,16 +491,19 @@
     "CONFIRM_UNSHARE": "Potwierdź cofnięcie udostępniania",
     "UNSHARE_MESSAGE": "Czy na pewno chcesz cofnąć udostępnianie „{{label}}”?",
     "UNSHARE_SUCCESS": "Udostępnianie dania cofnięte pomyślnie",
-    "UNSHARE_FAILED": "Błąd podczas cofania udostępniania dania: ",
+    "UNSHARE_FAILED": "Błąd podczas cofania udostępniania dania",
     "PLEASE_SELECT": "Wybierz co najmniej jedno danie",
-    "BATCH_UNSHARE_MESSAGE": "Czy na pewno chcesz cofnąć udostępnianie {{count}} dań?",
-    "BATCH_UNSHARE_BUTTON": "Cofnij udostępnianie {{count}}",
-    "BATCH_SUCCESS": "Udostępnianie {{count}} dań cofnięte pomyślnie",
-    "BATCH_FAILED": "{{count}} dań nie powiodło się: {{errorMsg}}",
-    "BATCH_ERROR": "Błąd podczas cofania udostępniania dań: "
+    "BATCH_UNSHARE_MESSAGE": "Zakończyć udostępnianie wybranych dań? ({{count}})",
+    "BATCH_UNSHARE_BUTTON": "Cofnij udostępnianie ({{count}})",
+    "BATCH_SUCCESS": "Udostępnianie dania cofnięte pomyślnie ({{count}})",
+    "BATCH_FAILED": "Liczba dań, których nie udało się zaktualizować: {{count}} — {{errorMsg}}",
+    "BATCH_ERROR": "Błąd podczas cofania udostępniania dań",
+    "SELECTED_COUNT_SINGULAR": "wybrano",
+    "SELECTED_COUNT_PLURAL": "wybrano",
+    "FAILED_COUNT": "Liczba dań, których nie udało się zaktualizować: {{count}}"
   },
   "SHARE_MODAL": {
-    "SHARE_PLATES": "Udostępnij {{count}} dań",
+    "SHARE_PLATES": "Udostępnij ({{count}})",
     "SHARE_SINGLE": "Udostępnij „{{label}}”",
     "CLOSE": "Zamknij",
     "SELECTED_PLATES": "Wybrane dania ({{count}})",
@@ -389,13 +511,13 @@
     "CHOOSE_FAMILY": "Wybierz rodzinę",
     "SELECT_USER": "Wybierz użytkownika w rodzinie",
     "CHOOSE_USER": "Wybierz użytkownika",
-    "SHARE_PLATES_BUTTON": "Udostępnij {{count}} dań",
+    "SHARE_PLATES_BUTTON": "Udostępnij ({{count}})",
     "SHARE_PLATE_BUTTON": "Udostępnij danie",
     "SELECT_USER_ERROR": "Wybierz użytkownika",
     "NO_PLATES": "Nie wybrano dań",
-    "SHARE_SUCCESS": "{{count}} dań udostępnionych pomyślnie!",
-    "SHARE_FAILED": "{{count}} dań nie powiodło się: {{errorMsg}}",
-    "SHARE_ERROR": "Nie udało się udostępnić dań: "
+    "SHARE_SUCCESS": "Udostępniono ({{count}})",
+    "SHARE_FAILED": "Liczba dań, których nie udało się zaktualizować: {{count}} — {{errorMsg}}",
+    "SHARE_ERROR": "Nie udało się udostępnić dań"
   },
   "PLATE_DETAILS": {
     "TITLE": "Zarządzaj swoim daniem",
@@ -405,7 +527,7 @@
     "BREAKFAST": "Śniadanie",
     "LUNCH": "Obiad",
     "DINNER": "Kolacja",
-    "TAKE_PICTURE": "zrób zdjęcie",
+    "TAKE_PICTURE": "Zrób zdjęcie",
     "SAVE": "Zapisz",
     "AUTH_REQUIRED": "Wymagane uwierzytelnienie. Zaloguj się.",
     "UPDATED": "Twoje danie jest aktualne!",
@@ -416,7 +538,27 @@
     "UNIT": "Jednostka",
     "ADD_INGREDIENT": "Dodaj składnik",
     "STEPS": "Kroki przygotowania",
-    "STEPS_PLACEHOLDER": "Wpisuj każdy krok w nowym wierszu"
+    "STEPS_PLACEHOLDER": "Wpisuj każdy krok w nowym wierszu",
+    "PLATE_NAME_PLACEHOLDER": "Np. kurczak pieczony z ziołami",
+    "DESCRIPTION_LABEL": "Opis",
+    "DESCRIPTION_PLACEHOLDER": "Krótko opisz danie",
+    "PHOTO": "Zdjęcie",
+    "NO_INGREDIENTS": "Brak składników",
+    "EDIT_TITLE": "Edytuj danie",
+    "CREATE_TITLE": "Nowe danie",
+    "EDIT_SUBTITLE": "Zaktualizuj informacje o daniu",
+    "CREATE_SUBTITLE": "Dodaj danie do jadłospisu",
+    "SAVE_CHANGES": "Zapisz zmiany",
+    "CATEGORY_BREAKFAST_DESC": "Dobry początek dnia",
+    "CATEGORY_LUNCH_DESC": "Smaczna przerwa",
+    "CATEGORY_DINNER_DESC": "Pyszne zakończenie dnia",
+    "PLATE_NAME_LABEL": "Nazwa dania",
+    "CATEGORY_TITLE": "Kategoria",
+    "INGREDIENT_NAME_PLACEHOLDER": "Nazwa",
+    "INGREDIENT_QTY_PLACEHOLDER": "Ilość",
+    "INGREDIENT_UNIT_PLACEHOLDER": "Jednostka",
+    "REMOVE": "Usuń z listy",
+    "GENERAL": "Szczegóły dania"
   },
   "GROCERY_LIST": {
     "TITLE": "Lista zakupów",
@@ -440,7 +582,12 @@
     "CONFIRM": "Potwierdź",
     "REGENERATE_SUCCESS": "Lista zakupów wygenerowana ponownie",
     "REGENERATE_FAILED": "Nie udało się wygenerować ponownie listy zakupów",
-    "TOGGLE_FAILED": "Nie udało się zaktualizować pozycji"
+    "TOGGLE_FAILED": "Nie udało się zaktualizować pozycji",
+    "NAME_REQUIRED": "Wpisz nazwę produktu.",
+    "ADD_FAILED": "Nie udało się dodać produktu.",
+    "DELETE_CONFIRM": "Usunąć „{{name}}”?",
+    "DELETE_FAILED": "Nie udało się usunąć produktu.",
+    "UNIT_EXAMPLE": "litry"
   },
   "SUBSCRIPTION": {
     "TITLE": "Subskrypcja",
@@ -461,14 +608,24 @@
     "CANCEL_SUBSCRIPTION": "Anuluj moją subskrypcję",
     "CANCEL_CONFIRM_TITLE": "Anuluj subskrypcję",
     "CANCEL_CONFIRM_MESSAGE": "Czy na pewno chcesz anulować subskrypcję? Zachowasz dostęp do końca bieżącego okresu.",
-    "MANAGE_SUBSCRIPTION": "Zarządzaj subskrypcją"
+    "MANAGE_SUBSCRIPTION": "Zarządzaj subskrypcją",
+    "SUCCESS_MESSAGE": "Subskrypcja aktywna.",
+    "CANCELLED": "Potwierdzono anulowanie subskrypcji.",
+    "BASIC_DESC": "Podstawowy dostęp do aplikacji",
+    "PRO_DESC": "Wszystkie niezbędne funkcje",
+    "PREMIUM_DESC": "Dostęp do wszystkich funkcji",
+    "MEALS": "Zarządzanie posiłkami",
+    "PLANNING": "Planowanie tygodnia",
+    "GROCERIES": "Listy zakupów",
+    "SHARING": "Udostępnianie rodzinie",
+    "SUPPORT": "Priorytetowa pomoc"
   },
   "WORLDWIDE_RECIPES": {
     "TITLE": "Przepisy świata",
-    "SUBTITLE": "Przeglądaj 100 pomysłów na kolację z każdego zakątka globu.",
-    "RECIPE_COUNT": "{{count}} przepisów",
-    "RECIPE_LABEL": "przepisy",
-    "REGION_LABEL": "regiony",
+    "SUBTITLE": "Odkryj nowe dania z całego świata.",
+    "RECIPE_COUNT": "Przepisy ({{count}})",
+    "RECIPE_LABEL": "Przepisy",
+    "REGION_LABEL": "Regiony",
     "POPULAR_TITLE": "Najpopularniejsze",
     "POPULAR_SUBTITLE": "Ulubione kolacje świata, uszeregowane według globalnej popularności.",
     "ADD_TO_PLATES": "Dodaj do moich dań",

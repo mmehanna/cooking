@@ -1,6 +1,6 @@
 import {Injectable} from "@angular/core";
 import { HttpClient } from "@angular/common/http";
-import {catchError, Observable, of} from "rxjs";
+import {Observable} from "rxjs";
 import {PLateModel} from "./models/PLateModel";
 import {listPlatesForTargetedDateModel} from "./models/list-plates-for-targeted-date.model";
 import {PlateForCreationDto} from "../plates/choose-plate-page/dtos/plate-for-creation.dto";
@@ -52,51 +52,26 @@ export class PlateClient {
     if (!plateId) {
       throw new Error('FoodId must not be null or undefined');
     }
-    return this.httpClient.delete<PLateModel>(`${this.apiUrl}/plates/${plateId}`).pipe(
-      catchError((error: any) => {
-        console.error('Error deleting food', error);
-        return of(error);
-      })
-    );
+    return this.httpClient.delete<PLateModel>(`${this.apiUrl}/plates/${plateId}`);
   }
 
   public removeSharedAccess(plateId: string): Observable<any> {
     if (!plateId) {
       throw new Error('PlateId must not be null or undefined');
     }
-    return this.httpClient.delete(`${this.apiUrl}/plates/${plateId}/shared-access`).pipe(
-      catchError((error: any) => {
-        console.error('Error removing shared access', error);
-        return of(error);
-      })
-    );
+    return this.httpClient.delete(`${this.apiUrl}/plates/${plateId}/shared-access`);
   }
 
   public deletePlateForDay(targetedDate: string) {
     console.log("dans deleplateforday: " + targetedDate);
-    return this.httpClient.delete(`${this.apiUrl}/plates-for-day/${targetedDate}`).pipe(
-      catchError((error: any) => {
-        console.error('Error deleting food', error);
-        return of(error);
-      })
-    );
+    return this.httpClient.delete(`${this.apiUrl}/plates-for-day/${targetedDate}`);
   }
 
   public deleteSpecificPlateForDay(plateId: string, date: string) {
-    return this.httpClient.delete(`${this.apiUrl}/plates-for-day/plate/${plateId}?date=${date}`).pipe(
-      catchError((error: any) => {
-        console.error('Error deleting specific plate', error);
-        return of(error);
-      })
-    );
+    return this.httpClient.delete(`${this.apiUrl}/plates-for-day/plate/${plateId}?date=${date}`);
   }
 
   public generateWeekPlates(weekStartDate: string): Observable<any> {
-    return this.httpClient.put(`${this.apiUrl}/plates-for-day/generate-week/${weekStartDate}`, {}).pipe(
-      catchError((error: any) => {
-        console.error('Error generating week plates', error);
-        return of(error);
-      })
-    );
+    return this.httpClient.put(`${this.apiUrl}/plates-for-day/generate-week/${weekStartDate}`, {});
   }
 }

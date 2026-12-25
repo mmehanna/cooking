@@ -84,14 +84,14 @@
           </ion-checkbox>
 
           <ion-button fill="clear" class="details-button" [routerLink]="['plate-details-page', plate.id]"
-                      aria-label="Details">
+                      [attr.aria-label]="'CHOOSE_PLATE.DETAILS' | translate">
             <ion-icon name="information-circle-outline"></ion-icon>
           </ion-button>
         </div>
 
         <div class="meal-select" *ngIf="plate.isSelected">
           <ion-label>{{ "CHOOSE_PLATE.SELECT_MEAL_TYPE" | translate }}</ion-label>
-          <ion-select
+          <ion-select [cancelText]="'LANDING.CANCEL' | translate" [okText]="'LANDING.CONFIRM' | translate"
             interface="popover"
             [(ngModel)]="plate.selectedMealType"
             [placeholder]="'CHOOSE_PLATE.SELECT_MEAL_TYPE' | translate"

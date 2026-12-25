@@ -1,3 +1,4 @@
+import { apiMessage } from '../../../shared/api-error';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ToastController } from '@ionic/angular';
@@ -45,9 +46,9 @@ export class ProfileSectionComponent implements OnInit {
           duration: 2000
         });
         await toast.present();
-      } catch (error) {
+      } catch (error: any) {
         const toast = await this.toastController.create({
-          message: this.translate.instant('SETTINGS.PROFILE_UPDATE_FAILED'),
+          message: apiMessage(this.translate, error, error?.status === 409 ? 'PROFILE.EMAIL_USED' : 'SETTINGS.PROFILE_UPDATE_FAILED'),
           duration: 3000
         });
         await toast.present();

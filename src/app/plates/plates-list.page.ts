@@ -1,3 +1,4 @@
+import { apiMessage } from '../shared/api-error';
 import {Component, OnInit} from '@angular/core';
 import {PlateItemBo} from "./bos/plate-item.bo";
 import {PlateService} from "./services/plate.service";
@@ -112,7 +113,7 @@ export class PlatesListPage implements OnInit {
     const term = this.searchTerm.trim().toLowerCase();
     return this.plateList.filter(plate =>
       plate.label?.toLowerCase().includes(term) ||
-      plate.category?.toLowerCase().includes(term)
+      (plate.category && this.mealLabel(plate.category).toLowerCase().includes(term))
     );
   }
 
@@ -210,7 +211,7 @@ export class PlatesListPage implements OnInit {
     });
 
     modal.present();
-    
+
     modal.onDidDismiss().then(() => {
       this.selectedPlates = [];
       this.isSelectionMode = false;
@@ -223,6 +224,22 @@ export class PlatesListPage implements OnInit {
       duration: 2000
     });
     toast.present();
+  }
+
+  private readonly rules = new Map<string, Intl.PluralRules>();
+
+  countKey(type: 'PLATE' | 'RESULT', count: number): string {
+    const lang = this.translate.currentLang || 'en';
+    if (!this.rules.has(lang)) this.rules.set(lang, new Intl.PluralRules(lang));
+    const form = this.rules.get(lang)!.select(count);
+    if (form === 'few') return 'PLATES.' + type + '_FEW';
+    return 'PLATES.' + type + (form === 'one' ? '_COUNT_SINGULAR' : '_COUNT_PLURAL');
+  }
+
+  mealLabel(category: string): string {
+    const meal = category.trim().toUpperCase();
+    return ['BREAKFAST', 'LUNCH', 'DINNER'].includes(meal)
+      ? this.translate.instant('PLATE_DETAILS.' + meal) : category;
   }
 
   public async deletePlate(plate: PlateItemBo) {
@@ -272,15 +289,7 @@ export class PlatesListPage implements OnInit {
                 console.error('Status:', err.status);
                 console.error('URL:', err.url);
 
-                let errorMessage = this.translate.instant(plate.isOwner ? 'PLATES.DELETE_FAILED' : 'PLATES.REMOVE_FAILED');
-                if (err.error && typeof err.error === 'object' && err.error.message) {
-                  errorMessage += `: ${err.error.message}`;
-                } else if (err.message) {
-                  errorMessage += `: ${err.message}`;
-                } else {
-                  errorMessage += `: ${this.translate.instant('PLATES.UNKNOWN_ERROR')}`;
-                }
-
+                const errorMessage = apiMessage(this.translate, err, plate.isOwner ? 'PLATES.DELETE_FAILED' : 'PLATES.REMOVE_FAILED');
                 const toast = await this.toastController.create({
                   message: errorMessage,
                   duration: 3000

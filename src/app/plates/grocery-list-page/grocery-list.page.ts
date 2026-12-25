@@ -1,3 +1,5 @@
+import { apiMessage } from '../../shared/api-error';
+import { localDateKey } from '../../shared/local-date-key';
 import { Component, OnInit } from '@angular/core';
 import { GroceryListClient } from '../../_clients/grocery-list.client';
 import { AlertController, ToastController } from '@ionic/angular';
@@ -11,7 +13,10 @@ import { TranslateService } from '@ngx-translate/core';
 export class GroceryListPage implements OnInit {
   manualItems: any[] = [];
   weekStartDate: string;
-  weekLabel: string;
+  get weekLabel(): string {
+    return this.weekStartDate ? new Date(this.weekStartDate + 'T00:00:00')
+      .toLocaleDateString(this.translate.currentLang || 'en', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  }
   minWeekStartDate: string;
   maxWeekStartDate: string;
   loading = false;
@@ -39,7 +44,6 @@ export class GroceryListPage implements OnInit {
     this.minWeekStartDate = this.getMonday(new Date());
     this.maxWeekStartDate = this.getMonday(maxDate);
     this.weekStartDate = this.getMonday(new Date());
-    this.weekLabel = this.formatWeekLabel(this.weekStartDate);
     this.loadManualItems();
   }
 
@@ -48,12 +52,9 @@ export class GroceryListPage implements OnInit {
     const day = d.getDay();
     const diff = d.getDate() - day + (day === 0 ? -6 : 1);
     d.setDate(diff);
-    return d.toISOString().split('T')[0];
+    return localDateKey(d);
   }
 
-  private formatWeekLabel(dateStr: string): string {
-    return dateStr;
-  }
 
   private loadManualItems() {
     this.loading = true;
@@ -63,6 +64,7 @@ export class GroceryListPage implements OnInit {
       },
       error: () => {
         this.manualItems = [];
+        this.loadChefItems();
       },
       complete: () => {
         this.loadChefItems();
@@ -79,6 +81,7 @@ export class GroceryListPage implements OnInit {
       },
       error: () => {
         this.chefItems = [];
+        this.loading = false;
         this.chefName = '';
         this.isCurrentUserChef = false;
       },
@@ -91,14 +94,13 @@ export class GroceryListPage implements OnInit {
   public onWeekChange(direction: 'prev' | 'next') {
     const d = new Date(`${this.weekStartDate}T00:00:00`);
     d.setDate(d.getDate() + (direction === 'next' ? 7 : -7));
-    const nextWeekStartDate = d.toISOString().split('T')[0];
+    const nextWeekStartDate = localDateKey(d);
 
     if (nextWeekStartDate < this.minWeekStartDate || nextWeekStartDate > this.maxWeekStartDate) {
       return;
     }
 
     this.weekStartDate = nextWeekStartDate;
-    this.weekLabel = this.formatWeekLabel(this.weekStartDate);
     this.loadManualItems();
   }
 
@@ -124,7 +126,7 @@ export class GroceryListPage implements OnInit {
     const name = this.newItemName.trim();
     if (!name) {
       const toast = await this.toastCtrl.create({
-        message: 'Entrez un nom pour l\'article.', duration: 2000, color: 'warning'
+        message: this.translate.instant('GROCERY_LIST.NAME_REQUIRED'), duration: 2000, color: 'warning'
       });
       await toast.present();
       return;
@@ -143,9 +145,9 @@ export class GroceryListPage implements OnInit {
         this.showDetails = false;
         this.loadManualItems();
       },
-      error: async () => {
+      error: async (error) => {
         const toast = await this.toastCtrl.create({
-          message: 'Erreur lors de l\'ajout', duration: 2000, color: 'danger'
+          message: apiMessage(this.translate, error, 'GROCERY_LIST.ADD_FAILED'), duration: 2000, color: 'danger'
         });
         await toast.present();
       }
@@ -155,18 +157,18 @@ export class GroceryListPage implements OnInit {
 
   public async deleteManualItem(item: any) {
     const alert = await this.alertCtrl.create({
-      header: 'Supprimer',
-      message: `Supprimer "${item.name}" ?`,
+      header: this.translate.instant('GROCERY_LIST.DELETE_TITLE'),
+      message: this.translate.instant('GROCERY_LIST.DELETE_CONFIRM', { name: item.name }),
       buttons: [
-        { text: 'Annuler', role: 'cancel' },
+        { text: this.translate.instant('GROCERY_LIST.CANCEL'), role: 'cancel' },
         {
-          text: 'Supprimer',
+          text: this.translate.instant('GROCERY_LIST.DELETE_TITLE'),
           handler: () => {
             this.groceryListClient.deleteManualItem(item.id).subscribe({
               next: () => this.loadManualItems(),
-              error: async () => {
+              error: async (error) => {
                 const toast = await this.toastCtrl.create({
-                  message: 'Erreur lors de la suppression', duration: 2000, color: 'danger'
+                  message: apiMessage(this.translate, error, 'GROCERY_LIST.DELETE_FAILED'), duration: 2000, color: 'danger'
                 });
                 await toast.present();
               }
@@ -182,9 +184,9 @@ export class GroceryListPage implements OnInit {
     const newChecked = !item.checked;
     this.groceryListClient.updateManualItem(item.id, { checked: newChecked }).subscribe({
       next: () => { item.checked = newChecked; },
-      error: async () => {
+      error: async (error) => {
         const toast = await this.toastCtrl.create({
-          message: this.translate.instant('GROCERY_LIST.TOGGLE_FAILED'), duration: 2000
+          message: apiMessage(this.translate, error, 'GROCERY_LIST.TOGGLE_FAILED'), duration: 2000
         });
         await toast.present();
       }

@@ -10,7 +10,7 @@
       </div>
     </div>
     <ion-buttons slot="end">
-      <ion-button (click)="closeModal()" class="modal-close-btn">
+      <ion-button (click)="closeModal()" class="modal-close-btn" [attr.aria-label]="'SHARE_MODAL.CLOSE' | translate">
         <ion-icon name="close" slot="icon-only"></ion-icon>
       </ion-button>
     </ion-buttons>
@@ -25,7 +25,7 @@
       <div class="form-card">
         <div class="form-card__header">
           <ion-icon name="information-circle-outline" class="form-card__icon"></ion-icon>
-          <span class="form-card__title">{{ 'PLATE_DETAILS.PLATE_NAME' | translate }}</span>
+          <span class="form-card__title">{{ 'PLATE_DETAILS.GENERAL' | translate }}</span>
         </div>
 
         <div class="form-field">

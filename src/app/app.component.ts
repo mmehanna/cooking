@@ -12,6 +12,7 @@ import { UserProfileModel } from './_clients/models/UserProfileModel';
 })
 export class AppComponent implements OnInit {
   userProfile: UserProfileModel | null = null;
+  guideUserId: string | null = null;
 
   constructor(
     private menuController: MenuController,
@@ -19,16 +20,24 @@ export class AppComponent implements OnInit {
     private userService: UserService,
     private translate: TranslateService
   ) {
+    this.translate.onLangChange.subscribe(({ lang }) => {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      localStorage.setItem('atepla.language', lang);
+    });
     this.loadUserLanguage();
   }
 
   ngOnInit() {
+    this.guideUserId = this.authService.getUserId();
     this.userService.profile$.subscribe(profile => {
       this.userProfile = profile;
+      if (profile?.language && profile.language !== this.translate.currentLang) {
+        this.translate.use(profile.language);
+      }
+      this.guideUserId = profile?.id || this.guideUserId;
     });
-    if (this.authService.isAuthenticated()) {
-      this.userService.loadProfile().subscribe();
-    }
+
   }
 
   closeMenu() {
@@ -36,12 +45,16 @@ export class AppComponent implements OnInit {
   }
 
   logout() {
+    this.guideUserId = null;
     this.authService.logout();
     this.menuController.close();
   }
 
   private loadUserLanguage() {
-    const fallback = 'en';
+    const available = ['ar', 'de', 'en', 'es', 'fr', 'it', 'ja', 'ko', 'pl', 'pt', 'ru', 'zh'];
+    const requested = localStorage.getItem('atepla.language') || navigator.language.split('-')[0];
+    const fallback = available.includes(requested) ? requested : 'en';
+    this.translate.use(fallback);
     if (this.authService.isAuthenticated()) {
       this.userService.loadProfile().subscribe({
         next: (profile) => {
@@ -57,8 +70,6 @@ export class AppComponent implements OnInit {
           }
         }
       });
-    } else if (!this.translate.currentLang) {
-      this.translate.use(fallback);
     }
   }
 }

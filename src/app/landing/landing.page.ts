@@ -1,3 +1,5 @@
+import { apiMessage } from '../shared/api-error';
+import { localDateKey } from '../shared/local-date-key';
 import {Component, OnInit, OnDestroy} from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import {PlateService} from "../plates/services/plate.service";
@@ -148,7 +150,7 @@ export class LandingPage implements OnInit, OnDestroy {
       await lastValueFrom(this.familyClient.publishWeek(this.weekStartDate));
       this.weekPublished = true;
       const toast = await this.toastController.create({
-        message: 'Week published successfully! Family members can now see your plates.',
+        message: this.translate.instant('LANDING.PUBLISH_SUCCESS'),
         duration: 2000,
         color: 'success'
       });
@@ -156,7 +158,7 @@ export class LandingPage implements OnInit, OnDestroy {
     } catch (error) {
       console.error('[Landing] Error publishing week:', error);
       const toast = await this.toastController.create({
-        message: 'Failed to publish week. Please try again.',
+        message: apiMessage(this.translate, error, 'LANDING.PUBLISH_FAILED'),
         duration: 2000,
         color: 'danger'
       });
@@ -172,7 +174,7 @@ export class LandingPage implements OnInit, OnDestroy {
       await lastValueFrom(this.familyClient.unpublishWeek(this.weekStartDate));
       this.weekPublished = false;
       const toast = await this.toastController.create({
-        message: 'Week unpublished. Family members will no longer see these plates.',
+        message: this.translate.instant('LANDING.UNPUBLISH_SUCCESS'),
         duration: 2000,
         color: 'warning'
       });
@@ -180,7 +182,7 @@ export class LandingPage implements OnInit, OnDestroy {
     } catch (error) {
       console.error('[Landing] Error unpublishing week:', error);
       const toast = await this.toastController.create({
-        message: 'Failed to unpublish week. Please try again.',
+        message: apiMessage(this.translate, error, 'LANDING.UNPUBLISH_FAILED'),
         duration: 2000,
         color: 'danger'
       });
@@ -264,22 +266,14 @@ export class LandingPage implements OnInit, OnDestroy {
               await this.loadPlatesForWeek();
 
               const toast = await this.toastController.create({
-                message: this.translateOrFallback(
-                  'LANDING.GENERATE_SUCCESS',
-                  'Les plats de la semaine ont ete generes avec succes',
-                  'Weekly plates generated successfully'
-                ),
+                message: this.translate.instant('LANDING.GENERATE_SUCCESS'),
                 duration: 2000,
                 color: 'success'
               });
               await toast.present();
             } catch (error) {
               const toast = await this.toastController.create({
-                message: this.translateOrFallback(
-                  'LANDING.GENERATE_FAILED',
-                  'Echec de la generation des plats de la semaine',
-                  'Failed to generate weekly plates'
-                ),
+                message: apiMessage(this.translate, error, 'LANDING.GENERATE_FAILED'),
                 duration: 3000,
                 color: 'danger'
               });
@@ -295,7 +289,7 @@ export class LandingPage implements OnInit, OnDestroy {
 
   private async clearPastDaysInCurrentWeek(): Promise<void> {
     const today = new Date();
-    const todayStr = today.toISOString().split('T')[0];
+    const todayStr = localDateKey(today);
     const currentMonday = this.getMonday(today);
 
     // Ne faire que pour la semaine courante
@@ -313,7 +307,7 @@ export class LandingPage implements OnInit, OnDestroy {
     for (let i = 0; i < 7; i++) {
       const d = new Date(start);
       d.setDate(d.getDate() + i);
-      const dateStr = d.toISOString().split('T')[0];
+      const dateStr = localDateKey(d);
       if (dateStr < todayStr) {
         promises.push(firstValueFrom(this.plateService.deletePlateForDay(dateStr)));
       }
@@ -363,7 +357,7 @@ export class LandingPage implements OnInit, OnDestroy {
     const day = result.getDay();
     const diff = day === 0 ? -6 : 1 - day;
     result.setDate(result.getDate() + diff);
-    return result.toISOString().split('T')[0];
+    return localDateKey(result);
   }
 
   ngOnDestroy() {
@@ -421,15 +415,9 @@ export class LandingPage implements OnInit, OnDestroy {
 
   public getGreetingLabel(): string {
     const hour = new Date().getHours();
-    const lang = (this.translate.currentLang || this.translate.defaultLang || 'en').toLowerCase();
-    const isFr = lang.startsWith('fr');
-
-    if (hour < 6) return isFr ? 'Bonne nuit' : 'Good night';
-    if (hour < 12) return isFr ? 'Bonjour' : 'Good morning';
-    if (hour < 14) return isFr ? 'Bon appétit' : 'Enjoy your meal';
-    if (hour < 18) return isFr ? 'Bon après-midi' : 'Good afternoon';
-    if (hour < 22) return isFr ? 'Bonsoir' : 'Good evening';
-    return isFr ? 'Bonne nuit' : 'Good night';
+    const key = hour < 6 || hour >= 22 ? 'NIGHT' : hour < 12 ? 'MORNING' :
+      hour < 14 ? 'LUNCH' : hour < 18 ? 'AFTERNOON' : 'EVENING';
+    return this.translate.instant('LANDING.' + key);
   }
 
   public getMealEmoji(mealType: string): string {
@@ -460,12 +448,12 @@ export class LandingPage implements OnInit, OnDestroy {
     const today = new Date();
     const parsed = this.parseDate(date);
     if (!parsed) return false;
-    return today.toISOString().split('T')[0] === date;
+    return localDateKey(today) === date;
   }
 
   public isPastDay(date: string): boolean {
     const today = new Date();
-    const todayStr = today.toISOString().split('T')[0];
+    const todayStr = localDateKey(today);
     return date < todayStr;
   }
 
@@ -496,12 +484,11 @@ export class LandingPage implements OnInit, OnDestroy {
     const diffTime = currentMonday.getTime() - targetMonday.getTime();
     const diffWeeks = Math.round(diffTime / (7 * 24 * 60 * 60 * 1000));
 
+    if (diffWeeks <= 0) return this.getWeekRelativeLabel();
     if (diffWeeks === 1) {
-      return this.translateOrFallback('LANDING.LAST_WEEK', 'Semaine dernière', 'Last week');
+      return this.translate.instant('LANDING.LAST_WEEK');
     }
-    const frLabel = `Il y a ${diffWeeks} semaines`;
-    const enLabel = `${diffWeeks} weeks ago`;
-    return this.translateOrFallback('LANDING.N_WEEKS_AGO', frLabel, enLabel).replace('{{n}}', String(diffWeeks));
+    return this.translate.instant('LANDING.N_WEEKS_AGO', { n: diffWeeks });
   }
 
   public getWeekRelativeLabel(): string {
@@ -514,14 +501,12 @@ export class LandingPage implements OnInit, OnDestroy {
     const diffWeeks = Math.round(diffTime / (7 * 24 * 60 * 60 * 1000));
 
     if (diffWeeks <= 0) {
-      return this.translateOrFallback('LANDING.THIS_WEEK', 'Cette semaine', 'This week');
+      return this.translate.instant('LANDING.THIS_WEEK');
     }
     if (diffWeeks === 1) {
-      return this.translateOrFallback('LANDING.NEXT_WEEK', 'La semaine prochaine', 'Next week');
+      return this.translate.instant('LANDING.NEXT_WEEK');
     }
-    const frLabel = `Dans ${diffWeeks} semaines`;
-    const enLabel = `In ${diffWeeks} weeks`;
-    return this.translateOrFallback('LANDING.IN_N_WEEKS', frLabel, enLabel).replace('{{n}}', String(diffWeeks));
+    return this.translate.instant('LANDING.IN_N_WEEKS', { n: diffWeeks });
   }
 
   public getDayNumber(date: string): string {
@@ -542,15 +527,6 @@ export class LandingPage implements OnInit, OnDestroy {
       return this.translate.instant('CHOOSE_PLATE.DINNER');
     }
     return plate.mealType;
-  }
-
-  private translateOrFallback(key: string, frFallback: string, enFallback: string): string {
-    const translated = this.translate.instant(key);
-    if (translated && translated !== key) {
-      return translated;
-    }
-    const lang = (this.translate.currentLang || this.translate.defaultLang || 'en').toLowerCase();
-    return lang.startsWith('fr') ? frFallback : enFallback;
   }
 
   public canGoBack(): boolean {

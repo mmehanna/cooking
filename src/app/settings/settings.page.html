@@ -12,7 +12,7 @@
     <!-- Profile Hero -->
     <div class="profile-hero" *ngIf="userService.profile$ | async as profile">
       <div class="profile-hero__avatar">
-        <img *ngIf="profile.avatar" [src]="profile.avatar" alt="Avatar">
+        <img *ngIf="profile.avatar" [src]="profile.avatar" [alt]="'COMMON.AVATAR' | translate">
         <span *ngIf="!profile.avatar">{{ getInitials(profile.name || profile.email) }}</span>
       </div>
       <div class="profile-hero__text">

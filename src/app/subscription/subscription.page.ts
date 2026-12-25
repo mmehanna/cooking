@@ -1,3 +1,4 @@
+import { apiMessage } from '../shared/api-error';
 import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {SubscriptionService} from './services/subscription.service';
@@ -37,12 +38,34 @@ export class SubscriptionPage implements OnInit {
     this.subscriptionService.loadSubscriptionStatus().subscribe(sub => {
       if (sub?.status === 'active' || sub?.status === 'trialing') {
         this.toastController.create({
-          message: this.translate.instant('SUBSCRIPTION.SUCCESS_MESSAGE') || 'Abonnement activé avec succès !',
+          message: this.translate.instant('SUBSCRIPTION.SUCCESS_MESSAGE'),
           duration: 3000,
           color: 'success'
         }).then(toast => toast.present());
       }
     });
+  }
+
+  private readonly planText: Record<string, string> = {
+    "Accès de base à l'application": 'BASIC_DESC',
+    'Toutes les fonctionnalités essentielles': 'PRO_DESC',
+    "L'expérience complète": 'PREMIUM_DESC',
+    'Gestion des repas': 'MEALS',
+    'Planning hebdomadaire': 'PLANNING',
+    'Listes de courses': 'GROCERIES',
+    'Partage familial': 'SHARING',
+    'Support prioritaire': 'SUPPORT'
+  };
+
+  priceLabel(value: string | number): string {
+    return new Intl.NumberFormat(this.translate.currentLang || 'en', {
+      minimumFractionDigits: 2, maximumFractionDigits: 2
+    }).format(Number(value));
+  }
+
+  localizePlan(text: string): string {
+    const key = this.planText[text?.replace(/’/g, "'")];
+    return typeof key === 'string' ? this.translate.instant('SUBSCRIPTION.' + key) : text;
   }
 
   public selectPlan(planId: string) {
@@ -64,7 +87,7 @@ export class SubscriptionPage implements OnInit {
     } catch (error) {
       console.error('Checkout error:', error);
       const toast = await this.toastController.create({
-        message: this.translate.instant('SUBSCRIPTION.ERROR'),
+        message: apiMessage(this.translate, error, 'SUBSCRIPTION.ERROR'),
         duration: 3000,
         color: 'danger'
       });
@@ -89,14 +112,14 @@ export class SubscriptionPage implements OnInit {
             try {
               const result = await firstValueFrom(this.subscriptionService.cancelSubscription());
               const toast = await this.toastController.create({
-                message: result.message,
+                message: this.translate.instant(result.success ? 'SUBSCRIPTION.CANCELLED' : 'SUBSCRIPTION.ERROR'),
                 duration: 3000,
                 color: result.success ? 'success' : 'danger'
               });
               await toast.present();
             } catch (error) {
               const toast = await this.toastController.create({
-                message: this.translate.instant('SUBSCRIPTION.ERROR'),
+                message: apiMessage(this.translate, error, 'SUBSCRIPTION.ERROR'),
                 duration: 3000,
                 color: 'danger'
               });

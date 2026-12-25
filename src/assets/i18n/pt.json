@@ -1,6 +1,21 @@
 {
+  "API_ERRORS": {
+    "SHORT_PASSWORD": "A senha deve ter pelo menos 6 caracteres.",
+    "NETWORK": "Não foi possível acessar o servidor. Verifique sua conexão.",
+    "SERVER": "Ocorreu um erro no servidor. Tente novamente mais tarde.",
+    "INVALID": "Confira os dados informados e tente novamente.",
+    "FORBIDDEN": "Você não tem permissão para realizar esta ação.",
+    "NOT_FOUND": "Item não encontrado ou indisponível.",
+    "CONFLICT": "Estes dados já existem ou foram alterados. Atualize a página.",
+    "UNAVAILABLE": "Serviço temporariamente indisponível. Tente novamente mais tarde.",
+    "GOOGLE_LOGIN": "Use o Google para entrar nesta conta.",
+    "ALREADY_SHARED": "Este prato já foi compartilhado com essa pessoa.",
+    "NOT_MEMBER": "Essa pessoa não faz parte da família selecionada.",
+    "NO_SUBSCRIPTION": "Nenhuma assinatura ativa.",
+    "NO_DISHES": "Adicione pelo menos um prato antes de gerar o cardápio semanal."
+  },
   "APP": {
-    "MENU_TITLE": "Escolha aqui",
+    "MENU_TITLE": "Menu",
     "HOME": "Início",
     "CREATE_DAY_LIST": "Crie sua lista do dia",
     "PLATE_FOR_DAY": "Prato do dia",
@@ -14,7 +29,10 @@
     "WORLDWIDE_RECIPES": "Receitas do mundo"
   },
   "COMMON": {
-    "BACK": "Voltar"
+    "BACK": "Voltar",
+    "OR": "ou",
+    "AVATAR": "Foto de perfil",
+    "CLEAR": "Limpar"
   },
   "LANDING": {
     "TITLE": "Cardápio",
@@ -39,23 +57,84 @@
     "UNPUBLISH": "Despublicar",
     "MY_WEEK": "Minha semana",
     "CHEF": "Chef",
-    "CHEF_WEEK_VIEWING": "Visualizando a semana de {{name}}",
+    "CHEF_WEEK_VIEWING": "Cardápio da semana · {{name}}",
     "THIS_WEEK": "Esta semana",
     "NEXT_WEEK": "Próxima semana",
     "IN_N_WEEKS": "Em {{n}} semanas",
     "LAST_WEEK": "Semana passada",
-    "N_WEEKS_AGO": "{{n}} semanas atrás"
+    "N_WEEKS_AGO": "{{n}} semanas atrás",
+    "PUBLISH_SUCCESS": "Sua família já pode ver o cardápio da semana.",
+    "PUBLISH_FAILED": "Não foi possível publicar o cardápio. Tente novamente.",
+    "UNPUBLISH_SUCCESS": "Sua família não pode mais ver o cardápio da semana.",
+    "UNPUBLISH_FAILED": "Não foi possível retirar o cardápio. Tente novamente.",
+    "NIGHT": "Boa noite",
+    "MORNING": "Bom dia",
+    "LUNCH": "Bom apetite",
+    "AFTERNOON": "Boa tarde",
+    "EVENING": "Boa noite"
+  },
+  "GUIDE": {
+    "OPEN": "Como funciona?",
+    "CLOSE": "Fechar guia",
+    "SKIP": "Pular",
+    "BACK": "Voltar",
+    "NEXT": "Avançar",
+    "FINISH": "Vamos lá!",
+    "PROGRESS": "Etapa {{current}} de {{total}}",
+    "MASCOT_ALT": "Pipo, a mascote chef da Atepla",
+    "STEPS": {
+      "PLATES": {
+        "TITLE": "Gerencie seus pratos",
+        "TEXT": "Em “{{plates}}”, toque em “{{create}}” ou no botão “+” para adicionar um dos seus pratos favoritos."
+      },
+      "PLANNING": {
+        "TITLE": "Planeje sua semana",
+        "TEXT": "Em “{{home}}”, abra “{{week}}” e toque em “{{edit}}”. Um lápis aparecerá ao lado de cada dia."
+      },
+      "SELECTION": {
+        "TITLE": "Escolha até 3 pratos",
+        "TEXT": "Em “{{choose}}”, selecione um prato e indique a refeição. Se a lista estiver vazia, adicione um prato em “{{plates}}” primeiro."
+      },
+      "PUBLISH": {
+        "TITLE": "Compartilhe com a família",
+        "TEXT": "Se você é o chef da família, toque em “{{publish}}” para que todos possam ver o cardápio da semana."
+      },
+      "GROCERY": {
+        "TITLE": "Lista de Compras",
+        "TEXT": "Adicione os ingredientes manualmente em “{{grocery}}”. Eles não são incluídos automaticamente a partir do cardápio. Toda a família pode consultar a lista do chef."
+      },
+      "INTRO": {
+        "TITLE": "Olá, eu sou o Pipo!",
+        "TEXT": "Vamos planejar as refeições da semana? Escolha um tema ou faça o tour completo. Não vou salvar nenhuma alteração."
+      },
+      "DAY": {
+        "TITLE": "Escolha um dia",
+        "TEXT": "Toque no lápis ao lado do dia que deseja alterar. Vou abrir o primeiro dia para mostrar como funciona."
+      },
+      "SAVE": {
+        "TITLE": "Salve sua seleção",
+        "TEXT": "Toque em “{{save}}” para incluir os pratos no cardápio da semana. Desta vez, vamos voltar sem salvar."
+      }
+    },
+    "START": "Iniciar a visita",
+    "MENU_HINT": "Para me acompanhar, toque na opção destacada em amarelo no menu ou no botão abaixo."
   },
   "LOGIN": {
-    "TITLE": "login",
+    "TITLE": "Entrar",
     "EMAIL": "E-mail",
     "PASSWORD": "Senha",
     "SUBMIT": "Entrar",
     "CONTINUE_WITH_GOOGLE": "Continuar com o Google",
-    "NOT_REGISTERED": "Não registrado? Clique aqui!",
+    "NOT_REGISTERED": "Ainda não tem conta? Cadastre-se",
     "ALREADY_REGISTERED": "Já registrado? Entrar",
     "HERO_TITLE": "Bem-vindo",
-    "HERO_SUBTITLE": "Planeje suas refeições em um clique"
+    "HERO_SUBTITLE": "Planeje suas refeições em um clique",
+    "CONTINUE_WITH_APPLE": "Continuar com a Apple",
+    "GOOGLE_FAILED": "Não foi possível entrar com o Google",
+    "SIGNING_IN": "Entrando…",
+    "INVALID_TOKEN": "O link de acesso é inválido ou expirou.",
+    "BACK": "Voltar ao login",
+    "FAILED": "Não foi possível entrar. Confira seu e-mail e senha."
   },
   "REGISTER": {
     "TITLE": "Cadastrar",
@@ -65,7 +144,8 @@
     "PASSWORD_REQUIREMENTS": "A senha deve ter entre 6 e 8 caracteres, conter pelo menos uma letra maiúscula e um caractere especial.",
     "CONFIRM_PASSWORD": "Confirmação de senha",
     "PASSWORD_MISMATCH": "As senhas devem coincidir.",
-    "SUBMIT": "Cadastrar"
+    "SUBMIT": "Cadastrar",
+    "FAILED": "Não foi possível criar a conta. Confira os dados e tente novamente."
   },
   "SETTINGS": {
     "TITLE": "Configurações",
@@ -90,7 +170,7 @@
     "ITEMS": {
       "LANDING": {
         "TITLE": "Início",
-        "DESC": "Veja suas refeições semanais, publique seu cardápio como chef e gerencie seu planejamento."
+        "DESC": "Planeje as refeições da semana. Se você é o chef da família, pode publicar o cardápio para todos."
       },
       "MANAGE_PLATES": {
         "TITLE": "Gerenciar Pratos",
@@ -98,7 +178,7 @@
       },
       "FAMILY": {
         "TITLE": "Gerenciar Família",
-        "DESC": "Crie uma família, convide membros e compartilhe seus pratos com eles."
+        "DESC": "Crie uma família, adicione membros e compartilhe seus pratos."
       },
       "SHARED_PLATES": {
         "TITLE": "Pratos Compartilhados",
@@ -127,7 +207,7 @@
         "TITLE": "Criar um Prato",
         "STEP1": {
           "LABEL": "Abrir Gerenciar Pratos",
-          "DESC": "Abra o menu lateral e selecione \"Gerenciar Pratos\"."
+          "DESC": "Abra o menu lateral e selecione \"{{plates}}\"."
         },
         "STEP2": {
           "LABEL": "Adicionar um Prato",
@@ -157,34 +237,34 @@
           "DESC": "Toque no botão Publicar para tornar o cardápio visível aos membros."
         },
         "STEP4": {
-          "LABEL": "Família Visualiza",
+          "LABEL": "Cardápio compartilhado",
           "DESC": "Os membros veem automaticamente o cardápio do chef em suas páginas iniciais."
         }
       },
       "FAMILY": {
-        "TITLE": "Ingressar em uma Família",
+        "TITLE": "Adicionar membro",
         "STEP1": {
           "LABEL": "Menu da Família",
-          "DESC": "Abra o menu e selecione \"Gerenciar Família\"."
+          "DESC": "Abra o menu e selecione \"{{family}}\"."
         },
         "STEP2": {
-          "LABEL": "Receber Convite",
-          "DESC": "O chef envia um convite por e-mail ou código."
+          "LABEL": "Selecionar família",
+          "DESC": "Escolha a família à qual deseja adicionar a pessoa."
         },
         "STEP3": {
-          "LABEL": "Aceitar",
-          "DESC": "Aceite o convite para ingressar na família."
+          "LABEL": "E-mail do membro",
+          "DESC": "Digite o e-mail associado à conta Atepla dessa pessoa."
         },
         "STEP4": {
-          "LABEL": "Acesso Compartilhado",
-          "DESC": "Agora você pode ver pratos compartilhados e o cardápio semanal do chef."
+          "LABEL": "Adicionar membro",
+          "DESC": "Toque em “{{add}}” para incluir essa pessoa na família."
         }
       },
       "GROCERY": {
         "TITLE": "Usar a Lista de Compras",
         "STEP1": {
           "LABEL": "Abrir a Lista",
-          "DESC": "No menu, selecione \"Lista de Compras\"."
+          "DESC": "No menu, selecione \"{{grocery}}\"."
         },
         "STEP2": {
           "LABEL": "Adicionar Itens",
@@ -202,7 +282,8 @@
     "AVATAR_URL": "URL do Avatar",
     "NAME": "Nome",
     "EMAIL": "E-mail",
-    "SAVE": "Salvar Perfil"
+    "SAVE": "Salvar Perfil",
+    "EMAIL_USED": "Este e-mail já está em uso."
   },
   "PREFERENCES": {
     "TITLE": "Preferências do Aplicativo",
@@ -212,7 +293,7 @@
     "FRENCH": "Francês",
     "SPANISH": "Espanhol",
     "ARABIC": "Árabe",
-    "MANDARIN": "Mandarim",
+    "MANDARIN": "Chinês mandarim",
     "RUSSIAN": "Russo",
     "POLISH": "Polonês",
     "GERMAN": "Alemão",
@@ -240,16 +321,20 @@
     "CANCEL": "Cancelar",
     "DELETE": "Excluir",
     "FINAL_CONFIRMATION": "Confirmação Final",
-    "TYPE_DELETE": "Digite \"DELETE\" para confirmar a exclusão da conta.",
-    "TYPE_DELETE_PLACEHOLDER": "Digite DELETE",
+    "TYPE_DELETE": "Digite \"EXCLUIR\" para confirmar a exclusão da conta.",
+    "TYPE_DELETE_PLACEHOLDER": "Digite EXCLUIR",
     "PERMANENTLY_DELETE": "Excluir Permanentemente",
-    "DELETE_FAILED": "Falha ao excluir conta"
+    "DELETE_FAILED": "Falha ao excluir conta",
+    "DELETE_WORD": "EXCLUIR",
+    "WRONG_PASSWORD": "A senha atual está incorreta.",
+    "GOOGLE_PASSWORD": "Você entra com o Google. Altere a senha na sua Conta do Google."
   },
   "PLATES": {
+    "CREATE_PLATE": "Criar um prato",
     "MANAGE": "Gerencie seus pratos",
     "CANCEL": "Cancelar",
     "SELECT": "Selecionar",
-    "EDIT": "editar",
+    "EDIT": "Editar",
     "PLEASE_SELECT": "Selecione pelo menos um prato",
     "CONFIRM_DELETE": "Confirmar Exclusão",
     "CONFIRM_REMOVE": "Confirmar Remoção",
@@ -258,11 +343,31 @@
     "DELETE_SUCCESS": "Exclusão bem-sucedida",
     "REMOVE_SUCCESS": "Remoção bem-sucedida",
     "DELETE_FAILED": "Exclusão malsucedida",
-    "REMOVE_FAILED": "Remoção malsucedida"
+    "REMOVE_FAILED": "Remoção malsucedida",
+    "CONFIRM_ACTION": "Confirmar “{{action}}”",
+    "MY_PLATES": "Meus pratos",
+    "PLATE_COUNT_SINGULAR": "prato",
+    "PLATE_COUNT_PLURAL": "pratos",
+    "SELECTED_COUNT_SINGULAR": "selecionado",
+    "SELECTED_COUNT_PLURAL": "selecionados",
+    "SHARE": "Compartilhar",
+    "SEARCH_PLACEHOLDER": "Buscar um prato…",
+    "RESULT_COUNT_SINGULAR": "resultado",
+    "RESULT_COUNT_PLURAL": "resultados",
+    "NO_DESCRIPTION": "Sem descrição",
+    "REMOVE": "Remover",
+    "NO_PLATES_TITLE": "Nenhum prato ainda",
+    "NO_PLATES_HINT": "Crie seu primeiro prato para começar a planejar as refeições.",
+    "NO_RESULTS_TITLE": "Nenhum resultado",
+    "NO_RESULTS_HINT": "Tente outra palavra.",
+    "UNKNOWN_ERROR": "Erro desconhecido do servidor",
+    "DELETE": "Excluir",
+    "PLATE_FEW": "pratos",
+    "RESULT_FEW": "resultados"
   },
   "CHOOSE_DATE": {
     "NEXT": "Próximo",
-    "TITLE": "escolha a data",
+    "TITLE": "Escolha a data",
     "TITLE_LARGE": "Escolha sua data",
     "STEP_LABEL": "Planejamento",
     "SUBTITLE": "Selecione o dia para o qual deseja preparar refeições.",
@@ -281,7 +386,7 @@
     "LUNCH": "Almoço",
     "DINNER": "Jantar",
     "SELECT_MEAL_TYPE": "Selecione o tipo de refeição",
-    "DETAILS": "detalhes",
+    "DETAILS": "Detalhes",
     "WEEK_LIST_SAVED": "Sua lista semanal foi salva!",
     "SAVE_SUCCESS": "Pratos salvos com sucesso!",
     "SAVE_FAILED": "Falha ao salvar pratos. Tente novamente.",
@@ -322,19 +427,19 @@
     "MEMBERS": "Membros: ",
     "FAMILY_MEMBERS": "Membros da Família:",
     "ROLE": "Função: ",
-    "INVITE_TO_FAMILY": "Convidar para a Família",
+    "INVITE_TO_FAMILY": "Adicionar membro",
     "SELECT_FAMILY": "Selecionar Família",
     "CHOOSE_FAMILY": "Escolha uma família",
-    "ENTER_EMAIL": "Digite o e-mail para convidar",
-    "SEND_INVITATION": "Enviar Convite",
+    "ENTER_EMAIL": "E-mail do membro",
+    "SEND_INVITATION": "Adicionar membro",
     "LOAD_FAILED": "Falha ao carregar famílias",
     "NAME_REQUIRED": "O nome da família é obrigatório",
     "CREATE_SUCCESS": "Família criada com sucesso!",
     "CREATE_FAILED": "Falha ao criar família: ",
     "SELECT_FAMILY_FIRST": "Selecione uma família primeiro",
     "EMAIL_REQUIRED": "O e-mail é obrigatório",
-    "INVITE_SUCCESS": "Convite enviado com sucesso!",
-    "INVITE_FAILED": "Falha ao enviar convite: ",
+    "INVITE_SUCCESS": "Membro adicionado à família.",
+    "INVITE_FAILED": "Não foi possível adicionar o membro.",
     "MEMBER_LIMIT_REACHED": "Esta família atingiu o limite máximo de {{max}} membros convidados.",
     "CONFIRM_DELETION": "Confirmar Exclusão",
     "DELETE_FAMILY": "Excluir Família",
@@ -346,7 +451,21 @@
     "REMOVE_MEMBER_MESSAGE": "Tem certeza de que deseja remover \"{{name}}\" da família?",
     "REMOVE": "Remover",
     "MEMBER_REMOVED": "Membro removido com sucesso!",
-    "REMOVE_FAILED": "Falha ao remover membro: "
+    "REMOVE_FAILED": "Falha ao remover membro: ",
+    "DEFAULT_ROLE": "membro",
+    "CANCEL": "Cancelar",
+    "DELETE": "Excluir",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "WEEK_TITLE": "Cardápio semanal da família",
+    "EMPTY": "Esta família não tem membros.",
+    "ADMIN": "Administrador",
+    "WEEK_FAILED": "Não foi possível carregar o cardápio semanal. Tente novamente.",
+    "LOADING_WEEK": "Carregando o cardápio da semana…",
+    "ALREADY_MEMBER": "Esta pessoa já faz parte da família.",
+    "NOT_FOUND": "Nenhuma conta encontrada com este e-mail.",
+    "ONE_FAMILY": "Saia da família atual antes de criar outra.",
+    "CHEF_LIMIT": "Esta pessoa atingiu o limite de chefs.",
+    "NO_PERMISSION": "Você não tem permissão para fazer isso."
   },
   "SHARED_PLATES": {
     "TITLE": "Pratos Compartilhados",
@@ -372,16 +491,19 @@
     "CONFIRM_UNSHARE": "Confirmar Cancelamento",
     "UNSHARE_MESSAGE": "Tem certeza de que deseja cancelar o compartilhamento de \"{{label}}\"?",
     "UNSHARE_SUCCESS": "Compartilhamento do prato cancelado com sucesso",
-    "UNSHARE_FAILED": "Erro ao cancelar compartilhamento do prato: ",
+    "UNSHARE_FAILED": "Erro ao cancelar compartilhamento do prato",
     "PLEASE_SELECT": "Selecione pelo menos um prato",
-    "BATCH_UNSHARE_MESSAGE": "Tem certeza de que deseja cancelar o compartilhamento de {{count}} prato(s)?",
-    "BATCH_UNSHARE_BUTTON": "Cancelar compartilhamento de {{count}}",
-    "BATCH_SUCCESS": "{{count}} prato(s) teve(tiveram) o compartilhamento cancelado com sucesso",
-    "BATCH_FAILED": "{{count}} prato(s) falhou(falharam): {{errorMsg}}",
-    "BATCH_ERROR": "Erro ao cancelar compartilhamento de pratos: "
+    "BATCH_UNSHARE_MESSAGE": "Parar de compartilhar a seleção? ({{count}})",
+    "BATCH_UNSHARE_BUTTON": "Cancelar Compartilhamento ({{count}})",
+    "BATCH_SUCCESS": "Compartilhamento do prato cancelado com sucesso ({{count}})",
+    "BATCH_FAILED": "Pratos que não puderam ser atualizados: {{count}} — {{errorMsg}}",
+    "BATCH_ERROR": "Erro ao cancelar compartilhamento de pratos",
+    "SELECTED_COUNT_SINGULAR": "selecionado",
+    "SELECTED_COUNT_PLURAL": "selecionados",
+    "FAILED_COUNT": "Pratos que não puderam ser atualizados: {{count}}"
   },
   "SHARE_MODAL": {
-    "SHARE_PLATES": "Compartilhar {{count}} Pratos",
+    "SHARE_PLATES": "Compartilhar ({{count}})",
     "SHARE_SINGLE": "Compartilhar \"{{label}}\"",
     "CLOSE": "Fechar",
     "SELECTED_PLATES": "Pratos Selecionados ({{count}})",
@@ -389,13 +511,13 @@
     "CHOOSE_FAMILY": "Escolha uma família",
     "SELECT_USER": "Selecionar Usuário na Família",
     "CHOOSE_USER": "Escolha um usuário",
-    "SHARE_PLATES_BUTTON": "Compartilhar {{count}} Pratos",
+    "SHARE_PLATES_BUTTON": "Compartilhar ({{count}})",
     "SHARE_PLATE_BUTTON": "Compartilhar Prato",
     "SELECT_USER_ERROR": "Selecione um usuário",
     "NO_PLATES": "Nenhum prato selecionado",
-    "SHARE_SUCCESS": "{{count}} prato(s) compartilhado(s) com sucesso!",
-    "SHARE_FAILED": "{{count}} prato(s) falhou(falharam): {{errorMsg}}",
-    "SHARE_ERROR": "Falha ao compartilhar pratos: "
+    "SHARE_SUCCESS": "Compartilhamento concluído ({{count}})",
+    "SHARE_FAILED": "Pratos que não puderam ser atualizados: {{count}} — {{errorMsg}}",
+    "SHARE_ERROR": "Falha ao compartilhar pratos"
   },
   "PLATE_DETAILS": {
     "TITLE": "Gerencie seu prato",
@@ -405,7 +527,7 @@
     "BREAKFAST": "Café da Manhã",
     "LUNCH": "Almoço",
     "DINNER": "Jantar",
-    "TAKE_PICTURE": "tirar uma foto",
+    "TAKE_PICTURE": "Tirar uma foto",
     "SAVE": "Salvar",
     "AUTH_REQUIRED": "Autenticação necessária. Faça login.",
     "UPDATED": "Sua comida está atualizada!",
@@ -416,7 +538,27 @@
     "UNIT": "Unidade",
     "ADD_INGREDIENT": "Adicionar ingrediente",
     "STEPS": "Etapas de Preparo",
-    "STEPS_PLACEHOLDER": "Digite cada etapa em uma nova linha"
+    "STEPS_PLACEHOLDER": "Digite cada etapa em uma nova linha",
+    "PLATE_NAME_PLACEHOLDER": "Ex. Frango assado com ervas",
+    "DESCRIPTION_LABEL": "Descrição",
+    "DESCRIPTION_PLACEHOLDER": "Descreva seu prato em poucas palavras",
+    "PHOTO": "Foto",
+    "NO_INGREDIENTS": "Nenhum ingrediente ainda",
+    "EDIT_TITLE": "Editar prato",
+    "CREATE_TITLE": "Novo prato",
+    "EDIT_SUBTITLE": "Atualize os dados do prato",
+    "CREATE_SUBTITLE": "Adicione um prato ao cardápio",
+    "SAVE_CHANGES": "Salvar alterações",
+    "CATEGORY_BREAKFAST_DESC": "Comece bem o dia",
+    "CATEGORY_LUNCH_DESC": "Uma pausa saborosa",
+    "CATEGORY_DINNER_DESC": "Termine bem o dia",
+    "PLATE_NAME_LABEL": "Nome do prato",
+    "CATEGORY_TITLE": "Categoria",
+    "INGREDIENT_NAME_PLACEHOLDER": "Nome",
+    "INGREDIENT_QTY_PLACEHOLDER": "Qtd",
+    "INGREDIENT_UNIT_PLACEHOLDER": "Unidade",
+    "REMOVE": "Remover",
+    "GENERAL": "Detalhes do prato"
   },
   "GROCERY_LIST": {
     "TITLE": "Lista de Compras",
@@ -440,7 +582,12 @@
     "CONFIRM": "Confirmar",
     "REGENERATE_SUCCESS": "Lista de compras regenerada",
     "REGENERATE_FAILED": "Falha ao regenerar lista de compras",
-    "TOGGLE_FAILED": "Falha ao atualizar item"
+    "TOGGLE_FAILED": "Falha ao atualizar item",
+    "NAME_REQUIRED": "Digite o nome do item.",
+    "ADD_FAILED": "Não foi possível adicionar o item.",
+    "DELETE_CONFIRM": "Excluir “{{name}}”?",
+    "DELETE_FAILED": "Não foi possível excluir o item.",
+    "UNIT_EXAMPLE": "litros"
   },
   "SUBSCRIPTION": {
     "TITLE": "Assinatura",
@@ -461,14 +608,24 @@
     "CANCEL_SUBSCRIPTION": "Cancelar minha assinatura",
     "CANCEL_CONFIRM_TITLE": "Cancelar assinatura",
     "CANCEL_CONFIRM_MESSAGE": "Tem certeza de que deseja cancelar sua assinatura? Você manterá o acesso até o final do período atual.",
-    "MANAGE_SUBSCRIPTION": "Gerenciar minha assinatura"
+    "MANAGE_SUBSCRIPTION": "Gerenciar minha assinatura",
+    "SUCCESS_MESSAGE": "Assinatura ativada.",
+    "CANCELLED": "Cancelamento da assinatura confirmado.",
+    "BASIC_DESC": "Acesso básico ao aplicativo",
+    "PRO_DESC": "Todos os recursos essenciais",
+    "PREMIUM_DESC": "Acesso a todos os recursos",
+    "MEALS": "Gestão de refeições",
+    "PLANNING": "Planejamento semanal",
+    "GROCERIES": "Listas de compras",
+    "SHARING": "Compartilhamento em família",
+    "SUPPORT": "Suporte prioritário"
   },
   "WORLDWIDE_RECIPES": {
     "TITLE": "Receitas do mundo",
-    "SUBTITLE": "Navegue por 100 ideias de jantar de cada canto do mundo.",
-    "RECIPE_COUNT": "{{count}} receitas",
-    "RECIPE_LABEL": "receitas",
-    "REGION_LABEL": "regiões",
+    "SUBTITLE": "Descubra novos pratos do mundo todo.",
+    "RECIPE_COUNT": "Receitas ({{count}})",
+    "RECIPE_LABEL": "Receitas",
+    "REGION_LABEL": "Regiões",
     "POPULAR_TITLE": "Mais populares",
     "POPULAR_SUBTITLE": "As receitas de jantar favoritas do mundo, classificadas por fama global.",
     "ADD_TO_PLATES": "Adicionar aos meus pratos",

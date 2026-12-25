@@ -11,6 +11,7 @@ import { TranslateService } from '@ngx-translate/core';
 })
 export class AuthCallbackPage implements OnInit {
   public hasError = false;
+  failureKey = 'LOGIN.INVALID_TOKEN';
 
   constructor(
     private route: ActivatedRoute,
@@ -24,6 +25,9 @@ export class AuthCallbackPage implements OnInit {
     const token = this.route.snapshot.queryParamMap.get('token');
 
     if (!token) {
+      if (this.route.snapshot.queryParamMap.get('error') === 'google') {
+        this.failureKey = 'API_ERRORS.UNAVAILABLE';
+      }
       this.hasError = true;
       return;
     }

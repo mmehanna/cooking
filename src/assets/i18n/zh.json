@@ -1,6 +1,21 @@
 {
+  "API_ERRORS": {
+    "SHORT_PASSWORD": "密码长度至少为 6 个字符。",
+    "NETWORK": "无法连接服务器，请检查网络连接。",
+    "SERVER": "服务器出错，请稍后重试。",
+    "INVALID": "请检查输入的信息后重试。",
+    "FORBIDDEN": "您没有权限执行此操作。",
+    "NOT_FOUND": "找不到该项目或已无法访问。",
+    "CONFLICT": "数据已存在或已更改，请刷新页面。",
+    "UNAVAILABLE": "服务暂时不可用，请稍后重试。",
+    "GOOGLE_LOGIN": "请使用 Google 登录此账号。",
+    "ALREADY_SHARED": "您已与此人分享过这道餐点。",
+    "NOT_MEMBER": "此人不属于所选家庭。",
+    "NO_SUBSCRIPTION": "没有有效的订阅。",
+    "NO_DISHES": "请先添加至少一道餐点，再生成每周菜单。"
+  },
   "APP": {
-    "MENU_TITLE": "在这里选择",
+    "MENU_TITLE": "菜单",
     "HOME": "首页",
     "CREATE_DAY_LIST": "创建您的每日清单",
     "PLATE_FOR_DAY": "今日餐点",
@@ -14,7 +29,10 @@
     "WORLDWIDE_RECIPES": "全球食谱"
   },
   "COMMON": {
-    "BACK": "返回"
+    "BACK": "返回",
+    "OR": "或",
+    "AVATAR": "头像",
+    "CLEAR": "清除"
   },
   "LANDING": {
     "TITLE": "菜单",
@@ -35,16 +53,71 @@
     "NO_PLATE_PLANNED": "没有计划餐点",
     "DRAFT_CHIP": "草稿 — 家庭成员不可见",
     "PUBLISHED": "已发布",
-    "PUBLISH_WEEK": "发布本周",
+    "PUBLISH_WEEK": "发布本周菜单",
     "UNPUBLISH": "取消发布",
-    "MY_WEEK": "我的本周",
-    "CHEF": "厨师",
-    "CHEF_WEEK_VIEWING": "正在查看 {{name}} 的周菜单",
+    "MY_WEEK": "我的周菜单",
+    "CHEF": "主厨",
+    "CHEF_WEEK_VIEWING": "每周菜单 · {{name}}",
     "THIS_WEEK": "本周",
     "NEXT_WEEK": "下周",
     "IN_N_WEEKS": "{{n}}周后",
     "LAST_WEEK": "上周",
-    "N_WEEKS_AGO": "{{n}}周前"
+    "N_WEEKS_AGO": "{{n}}周前",
+    "PUBLISH_SUCCESS": "家人现在可以查看本周菜单。",
+    "PUBLISH_FAILED": "无法发布菜单，请重试。",
+    "UNPUBLISH_SUCCESS": "家人已无法查看本周菜单。",
+    "UNPUBLISH_FAILED": "无法取消发布，请重试。",
+    "NIGHT": "晚安",
+    "MORNING": "早上好",
+    "LUNCH": "用餐愉快",
+    "AFTERNOON": "下午好",
+    "EVENING": "晚上好"
+  },
+  "GUIDE": {
+    "OPEN": "如何使用？",
+    "CLOSE": "关闭指南",
+    "SKIP": "跳过",
+    "BACK": "上一步",
+    "NEXT": "下一步",
+    "FINISH": "开始使用！",
+    "PROGRESS": "第 {{current}} 步，共 {{total}} 步",
+    "MASCOT_ALT": "Atepla 主厨吉祥物皮波",
+    "STEPS": {
+      "PLATES": {
+        "TITLE": "管理您的餐点",
+        "TEXT": "在“{{plates}}”中，点按“{{create}}”或“+”按钮，添加您喜欢的餐点。"
+      },
+      "PLANNING": {
+        "TITLE": "规划您的一周",
+        "TEXT": "在“{{home}}”打开“{{week}}”，然后点按“{{edit}}”。每天的日期旁都会出现一个铅笔图标。"
+      },
+      "SELECTION": {
+        "TITLE": "每天最多选择 3 道餐点",
+        "TEXT": "在“{{choose}}”页面选择餐点，再指定用餐时段。如果列表为空，请先到“{{plates}}”添加餐点。"
+      },
+      "PUBLISH": {
+        "TITLE": "与家人分享",
+        "TEXT": "如果您是家庭主厨，点按“{{publish}}”即可让全家人查看本周菜单。"
+      },
+      "GROCERY": {
+        "TITLE": "购物清单",
+        "TEXT": "请在“{{grocery}}”中手动添加食材。菜单中的食材不会自动加入清单。全家人都可以查看主厨的清单。"
+      },
+      "INTRO": {
+        "TITLE": "你好，我是皮波！",
+        "TEXT": "我们一起安排一周的餐点吧！您可以选择感兴趣的主题，也可以从头开始完整导览。导览期间不会保存任何更改。"
+      },
+      "DAY": {
+        "TITLE": "选择一天",
+        "TEXT": "点按您想修改的日期旁的铅笔图标。我先打开第一天的菜单，给您示范一下。"
+      },
+      "SAVE": {
+        "TITLE": "保存您的选择",
+        "TEXT": "点按“{{save}}”即可将所选餐点加入本周计划。这次我会直接带您返回，不保存更改。"
+      }
+    },
+    "START": "开始导览",
+    "MENU_HINT": "请点按菜单中带黄色边框的选项，或点按下方按钮继续。"
   },
   "LOGIN": {
     "TITLE": "登录",
@@ -52,10 +125,16 @@
     "PASSWORD": "密码",
     "SUBMIT": "登录",
     "CONTINUE_WITH_GOOGLE": "使用 Google 继续",
-    "NOT_REGISTERED": "还未注册？点击这里！",
+    "NOT_REGISTERED": "还没有账号？立即注册",
     "ALREADY_REGISTERED": "已经注册？登录",
     "HERO_TITLE": "欢迎",
-    "HERO_SUBTITLE": "一键规划您的餐食"
+    "HERO_SUBTITLE": "一键规划您的餐食",
+    "CONTINUE_WITH_APPLE": "使用 Apple 继续",
+    "GOOGLE_FAILED": "无法使用 Google 登录",
+    "SIGNING_IN": "正在登录…",
+    "INVALID_TOKEN": "登录链接无效或已过期。",
+    "BACK": "返回登录页面",
+    "FAILED": "无法登录，请检查邮箱和密码。"
   },
   "REGISTER": {
     "TITLE": "注册",
@@ -65,7 +144,8 @@
     "PASSWORD_REQUIREMENTS": "密码长度必须为 6 到 8 个字符，且至少包含一个大写字母和一个特殊字符。",
     "CONFIRM_PASSWORD": "确认密码",
     "PASSWORD_MISMATCH": "两次输入的密码必须一致。",
-    "SUBMIT": "注册"
+    "SUBMIT": "注册",
+    "FAILED": "无法创建账户，请检查信息后重试。"
   },
   "SETTINGS": {
     "TITLE": "设置",
@@ -90,7 +170,7 @@
     "ITEMS": {
       "LANDING": {
         "TITLE": "首页",
-        "DESC": "查看每周餐食，以厨师身份发布菜单，并管理您的规划。"
+        "DESC": "安排一周的餐点。如果您是家庭主厨，还可以向全家发布菜单。"
       },
       "MANAGE_PLATES": {
         "TITLE": "管理餐点",
@@ -98,7 +178,7 @@
       },
       "FAMILY": {
         "TITLE": "管理家庭",
-        "DESC": "创建家庭，邀请成员，并与他们共享您的餐点。"
+        "DESC": "创建家庭、添加成员并分享您的餐点。"
       },
       "SHARED_PLATES": {
         "TITLE": "共享餐点",
@@ -106,11 +186,11 @@
       },
       "GROCERY": {
         "TITLE": "购物清单",
-        "DESC": "手动添加商品，并查看厨师清单以准备您的餐食。"
+        "DESC": "手动添加商品，并查看主厨清单以准备您的餐食。"
       },
       "WEEK_PLANNING": {
         "TITLE": "周计划",
-        "DESC": "厨师可以发布每周菜单，让整个家庭都能查看。"
+        "DESC": "主厨可以发布每周菜单，让整个家庭都能查看。"
       },
       "SETTINGS": {
         "TITLE": "设置",
@@ -127,7 +207,7 @@
         "TITLE": "创建餐点",
         "STEP1": {
           "LABEL": "打开管理餐点",
-          "DESC": "打开侧边菜单，选择“管理餐点”。"
+          "DESC": "打开侧边菜单，选择“{{plates}}”。"
         },
         "STEP2": {
           "LABEL": "添加餐点",
@@ -143,10 +223,10 @@
         }
       },
       "CHEF_WEEK": {
-        "TITLE": "发布本周菜单（厨师）",
+        "TITLE": "发布本周菜单（主厨）",
         "STEP1": {
           "LABEL": "前往首页",
-          "DESC": "厨师打开首页以查看本周安排。"
+          "DESC": "主厨打开首页以查看本周安排。"
         },
         "STEP2": {
           "LABEL": "选择餐点",
@@ -157,34 +237,34 @@
           "DESC": "点击发布按钮，让家庭成员看到菜单。"
         },
         "STEP4": {
-          "LABEL": "家庭成员查看",
-          "DESC": "成员会自动在他们的首页看到厨师的菜单。"
+          "LABEL": "已分享的菜单",
+          "DESC": "成员会自动在他们的首页看到主厨的菜单。"
         }
       },
       "FAMILY": {
-        "TITLE": "加入家庭",
+        "TITLE": "添加成员",
         "STEP1": {
           "LABEL": "家庭菜单",
-          "DESC": "打开菜单，选择“管理家庭”。"
+          "DESC": "打开菜单，选择“{{family}}”。"
         },
         "STEP2": {
-          "LABEL": "接收邀请",
-          "DESC": "厨师通过邮件或邀请码向您发送邀请。"
+          "LABEL": "选择家庭",
+          "DESC": "选择要将该成员添加到的家庭。"
         },
         "STEP3": {
-          "LABEL": "接受",
-          "DESC": "接受邀请以加入家庭。"
+          "LABEL": "成员的电子邮箱",
+          "DESC": "请输入对方注册 Atepla 账号时使用的邮箱地址。"
         },
         "STEP4": {
-          "LABEL": "共享访问",
-          "DESC": "您现在可以查看共享餐点和厨师的每周菜单。"
+          "LABEL": "添加成员",
+          "DESC": "点按“{{add}}”即可将对方添加到家庭。"
         }
       },
       "GROCERY": {
         "TITLE": "使用购物清单",
         "STEP1": {
           "LABEL": "打开清单",
-          "DESC": "在菜单中选择“购物清单”。"
+          "DESC": "在菜单中选择“{{grocery}}”。"
         },
         "STEP2": {
           "LABEL": "添加商品",
@@ -192,7 +272,7 @@
         },
         "STEP3": {
           "LABEL": "勾选/查看",
-          "DESC": "勾选已购买的商品。作为成员，还可以切换到厨师清单。"
+          "DESC": "勾选已购买的商品。作为成员，还可以切换到主厨清单。"
         }
       }
     }
@@ -202,7 +282,8 @@
     "AVATAR_URL": "头像链接",
     "NAME": "姓名",
     "EMAIL": "电子邮箱",
-    "SAVE": "保存资料"
+    "SAVE": "保存资料",
+    "EMAIL_USED": "该邮箱已被使用。"
   },
   "PREFERENCES": {
     "TITLE": "应用偏好设置",
@@ -240,12 +321,16 @@
     "CANCEL": "取消",
     "DELETE": "删除",
     "FINAL_CONFIRMATION": "最终确认",
-    "TYPE_DELETE": "输入“DELETE”以确认删除账户。",
-    "TYPE_DELETE_PLACEHOLDER": "输入 DELETE",
+    "TYPE_DELETE": "输入“删除”以确认删除账户。",
+    "TYPE_DELETE_PLACEHOLDER": "输入 删除",
     "PERMANENTLY_DELETE": "永久删除",
-    "DELETE_FAILED": "账户删除失败"
+    "DELETE_FAILED": "账户删除失败",
+    "DELETE_WORD": "删除",
+    "WRONG_PASSWORD": "当前密码不正确。",
+    "GOOGLE_PASSWORD": "您使用 Google 登录，请在 Google 账户中修改密码。"
   },
   "PLATES": {
+    "CREATE_PLATE": "创建餐点",
     "MANAGE": "管理您的餐点",
     "CANCEL": "取消",
     "SELECT": "选择",
@@ -258,7 +343,27 @@
     "DELETE_SUCCESS": "删除成功",
     "REMOVE_SUCCESS": "移除成功",
     "DELETE_FAILED": "删除失败",
-    "REMOVE_FAILED": "移除失败"
+    "REMOVE_FAILED": "移除失败",
+    "CONFIRM_ACTION": "确认“{{action}}”",
+    "MY_PLATES": "我的餐点",
+    "PLATE_COUNT_SINGULAR": "道餐点",
+    "PLATE_COUNT_PLURAL": "道餐点",
+    "SELECTED_COUNT_SINGULAR": "项已选",
+    "SELECTED_COUNT_PLURAL": "项已选",
+    "SHARE": "分享",
+    "SEARCH_PLACEHOLDER": "搜索餐点…",
+    "RESULT_COUNT_SINGULAR": "条结果",
+    "RESULT_COUNT_PLURAL": "条结果",
+    "NO_DESCRIPTION": "暂无描述",
+    "REMOVE": "移除",
+    "NO_PLATES_TITLE": "还没有餐点",
+    "NO_PLATES_HINT": "添加第一道餐点，开始安排饮食。",
+    "NO_RESULTS_TITLE": "未找到结果",
+    "NO_RESULTS_HINT": "请尝试其他关键词。",
+    "UNKNOWN_ERROR": "未知服务器错误",
+    "DELETE": "删除",
+    "PLATE_FEW": "道餐点",
+    "RESULT_FEW": "条结果"
   },
   "CHOOSE_DATE": {
     "NEXT": "下一步",
@@ -322,19 +427,19 @@
     "MEMBERS": "成员：",
     "FAMILY_MEMBERS": "家庭成员：",
     "ROLE": "角色：",
-    "INVITE_TO_FAMILY": "邀请加入家庭",
+    "INVITE_TO_FAMILY": "添加成员",
     "SELECT_FAMILY": "选择家庭",
     "CHOOSE_FAMILY": "选择家庭",
-    "ENTER_EMAIL": "输入要邀请的电子邮箱",
-    "SEND_INVITATION": "发送邀请",
+    "ENTER_EMAIL": "成员的电子邮箱",
+    "SEND_INVITATION": "添加成员",
     "LOAD_FAILED": "家庭加载失败",
     "NAME_REQUIRED": "家庭名称为必填项",
     "CREATE_SUCCESS": "家庭创建成功！",
     "CREATE_FAILED": "家庭创建失败：",
     "SELECT_FAMILY_FIRST": "请先选择家庭",
     "EMAIL_REQUIRED": "电子邮箱为必填项",
-    "INVITE_SUCCESS": "邀请发送成功！",
-    "INVITE_FAILED": "邀请发送失败：",
+    "INVITE_SUCCESS": "已将成员添加到家庭。",
+    "INVITE_FAILED": "无法添加该成员。",
     "MEMBER_LIMIT_REACHED": "此家庭已达到最多邀请 {{max}} 名成员的上限。",
     "CONFIRM_DELETION": "确认删除",
     "DELETE_FAMILY": "删除家庭",
@@ -346,7 +451,21 @@
     "REMOVE_MEMBER_MESSAGE": "您确定要将“{{name}}”从家庭中移除吗？",
     "REMOVE": "移除",
     "MEMBER_REMOVED": "成员移除成功！",
-    "REMOVE_FAILED": "成员移除失败："
+    "REMOVE_FAILED": "成员移除失败：",
+    "DEFAULT_ROLE": "成员",
+    "CANCEL": "取消",
+    "DELETE": "删除",
+    "EMAIL_PLACEHOLDER": "name@example.com",
+    "WEEK_TITLE": "家庭每周菜单",
+    "EMPTY": "此家庭暂无成员。",
+    "ADMIN": "管理员",
+    "WEEK_FAILED": "无法加载每周菜单，请重试。",
+    "LOADING_WEEK": "正在加载每周菜单…",
+    "ALREADY_MEMBER": "此人已是家庭成员。",
+    "NOT_FOUND": "未找到使用此邮箱的账户。",
+    "ONE_FAMILY": "请先退出当前家庭，再创建新家庭。",
+    "CHEF_LIMIT": "此人的主厨人数已达上限。",
+    "NO_PERMISSION": "您无权执行此操作。"
   },
   "SHARED_PLATES": {
     "TITLE": "共享餐点",
@@ -372,16 +491,19 @@
     "CONFIRM_UNSHARE": "确认取消共享",
     "UNSHARE_MESSAGE": "您确定要取消共享“{{label}}”吗？",
     "UNSHARE_SUCCESS": "餐点取消共享成功",
-    "UNSHARE_FAILED": "取消共享餐点出错：",
+    "UNSHARE_FAILED": "取消共享餐点出错",
     "PLEASE_SELECT": "请至少选择一个餐点",
-    "BATCH_UNSHARE_MESSAGE": "您确定要取消共享 {{count}} 个餐点吗？",
-    "BATCH_UNSHARE_BUTTON": "取消共享 {{count}}",
-    "BATCH_SUCCESS": "{{count}} 个餐点取消共享成功",
-    "BATCH_FAILED": "{{count}} 个餐点失败：{{errorMsg}}",
-    "BATCH_ERROR": "取消共享餐点出错："
+    "BATCH_UNSHARE_MESSAGE": "停止分享所选餐点吗？ ({{count}})",
+    "BATCH_UNSHARE_BUTTON": "取消共享 ({{count}})",
+    "BATCH_SUCCESS": "餐点取消共享成功 ({{count}})",
+    "BATCH_FAILED": "未能更新的餐点数量：{{count}} — {{errorMsg}}",
+    "BATCH_ERROR": "取消共享餐点出错",
+    "SELECTED_COUNT_SINGULAR": "项已选",
+    "SELECTED_COUNT_PLURAL": "项已选",
+    "FAILED_COUNT": "未能更新的餐点数量：{{count}}"
   },
   "SHARE_MODAL": {
-    "SHARE_PLATES": "共享 {{count}} 个餐点",
+    "SHARE_PLATES": "分享 ({{count}})",
     "SHARE_SINGLE": "共享“{{label}}”",
     "CLOSE": "关闭",
     "SELECTED_PLATES": "已选餐点（{{count}}）",
@@ -389,13 +511,13 @@
     "CHOOSE_FAMILY": "选择家庭",
     "SELECT_USER": "选择家庭中的用户",
     "CHOOSE_USER": "选择用户",
-    "SHARE_PLATES_BUTTON": "共享 {{count}} 个餐点",
+    "SHARE_PLATES_BUTTON": "分享 ({{count}})",
     "SHARE_PLATE_BUTTON": "共享餐点",
     "SELECT_USER_ERROR": "请选择用户",
     "NO_PLATES": "未选择餐点",
-    "SHARE_SUCCESS": "{{count}} 个餐点共享成功！",
-    "SHARE_FAILED": "{{count}} 个餐点失败：{{errorMsg}}",
-    "SHARE_ERROR": "餐点共享失败："
+    "SHARE_SUCCESS": "分享成功 ({{count}})",
+    "SHARE_FAILED": "未能更新的餐点数量：{{count}} — {{errorMsg}}",
+    "SHARE_ERROR": "餐点共享失败"
   },
   "PLATE_DETAILS": {
     "TITLE": "管理您的餐点",
@@ -416,7 +538,27 @@
     "UNIT": "单位",
     "ADD_INGREDIENT": "添加食材",
     "STEPS": "烹饪步骤",
-    "STEPS_PLACEHOLDER": "每行输入一个步骤"
+    "STEPS_PLACEHOLDER": "每行输入一个步骤",
+    "PLATE_NAME_PLACEHOLDER": "例如：香草烤鸡",
+    "DESCRIPTION_LABEL": "描述",
+    "DESCRIPTION_PLACEHOLDER": "简单介绍一下这道餐点",
+    "PHOTO": "照片",
+    "NO_INGREDIENTS": "尚未添加食材",
+    "EDIT_TITLE": "编辑餐点",
+    "CREATE_TITLE": "新建餐点",
+    "EDIT_SUBTITLE": "更新餐点信息",
+    "CREATE_SUBTITLE": "为菜单添加一道餐点",
+    "SAVE_CHANGES": "保存更改",
+    "CATEGORY_BREAKFAST_DESC": "美好一天的开始",
+    "CATEGORY_LUNCH_DESC": "享受午间时光",
+    "CATEGORY_DINNER_DESC": "为一天画上圆满句号",
+    "PLATE_NAME_LABEL": "餐点名称",
+    "CATEGORY_TITLE": "分类",
+    "INGREDIENT_NAME_PLACEHOLDER": "名称",
+    "INGREDIENT_QTY_PLACEHOLDER": "数量",
+    "INGREDIENT_UNIT_PLACEHOLDER": "单位",
+    "REMOVE": "移除",
+    "GENERAL": "餐点详情"
   },
   "GROCERY_LIST": {
     "TITLE": "购物清单",
@@ -424,7 +566,7 @@
     "EMPTY": "本周未找到食材。请先在餐点中添加食材。",
     "LOADING": "加载中...",
     "MEMBER_LIST": "我的清单",
-    "CHEF_LIST": "厨师清单",
+    "CHEF_LIST": "主厨清单",
     "CHEF_LIST_LABEL": "{{name}} 的清单",
     "ADD_PLACEHOLDER": "添加商品...",
     "QUANTITY_LABEL": "数量",
@@ -440,7 +582,12 @@
     "CONFIRM": "确认",
     "REGENERATE_SUCCESS": "购物清单已重新生成",
     "REGENERATE_FAILED": "购物清单重新生成失败",
-    "TOGGLE_FAILED": "商品更新失败"
+    "TOGGLE_FAILED": "商品更新失败",
+    "NAME_REQUIRED": "请输入商品名称。",
+    "ADD_FAILED": "无法添加该商品。",
+    "DELETE_CONFIRM": "要删除“{{name}}”吗？",
+    "DELETE_FAILED": "无法删除该商品。",
+    "UNIT_EXAMPLE": "升"
   },
   "SUBSCRIPTION": {
     "TITLE": "订阅",
@@ -461,12 +608,22 @@
     "CANCEL_SUBSCRIPTION": "取消我的订阅",
     "CANCEL_CONFIRM_TITLE": "取消订阅",
     "CANCEL_CONFIRM_MESSAGE": "您确定要取消订阅吗？在当前周期结束前您仍可继续使用。",
-    "MANAGE_SUBSCRIPTION": "管理我的订阅"
+    "MANAGE_SUBSCRIPTION": "管理我的订阅",
+    "SUCCESS_MESSAGE": "订阅已生效。",
+    "CANCELLED": "已确认取消订阅。",
+    "BASIC_DESC": "使用应用的基本功能",
+    "PRO_DESC": "使用所有核心功能",
+    "PREMIUM_DESC": "使用全部功能",
+    "MEALS": "餐点管理",
+    "PLANNING": "每周计划",
+    "GROCERIES": "购物清单",
+    "SHARING": "家庭共享",
+    "SUPPORT": "优先支持"
   },
   "WORLDWIDE_RECIPES": {
     "TITLE": "全球食谱",
-    "SUBTITLE": "浏览来自全球各地的 100 道晚餐灵感。",
-    "RECIPE_COUNT": "{{count}} 道食谱",
+    "SUBTITLE": "探索世界各地的特色美食。",
+    "RECIPE_COUNT": "食谱 ({{count}})",
     "RECIPE_LABEL": "食谱",
     "REGION_LABEL": "地区",
     "POPULAR_TITLE": "最受欢迎",

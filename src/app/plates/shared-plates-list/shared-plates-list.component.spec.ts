@@ -1,3 +1,7 @@
+import { TranslateModule } from '@ngx-translate/core';
+import { FormsModule } from '@angular/forms';
+import { of } from 'rxjs';
+import { PlateService } from '../services/plate.service';
 import { ComponentFixture, TestBed, waitForAsync } from '@angular/core/testing';
 import { IonicModule } from '@ionic/angular';
 
@@ -10,7 +14,13 @@ describe('SharedPlatesListComponent', () => {
   beforeEach(waitForAsync(() => {
     TestBed.configureTestingModule({
       declarations: [ SharedPlatesListComponent ],
-      imports: [IonicModule.forRoot()]
+      imports: [IonicModule.forRoot(), FormsModule, TranslateModule.forRoot()],
+      providers: [
+        { provide: PlateService, useValue: {
+          getSharedPlatesWithUser: () => of([]),
+          getSharedPlatesByUser: () => of([])
+        } }
+      ]
     }).compileComponents();
 
     fixture = TestBed.createComponent(SharedPlatesListComponent);

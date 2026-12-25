@@ -60,7 +60,7 @@
     </ion-refresher>
 
     <div class="selection-toolbar" *ngIf="isSelectionMode">
-      <span class="selection-count">{{ selectedPlateIds.length }} {{ (selectedPlateIds.length > 1 ? 'SHARED_PLATES.SELECTED_COUNT_PLURAL' : 'SHARED_PLATES.SELECTED_COUNT_SINGULAR') | translate }}</span>
+      <span class="selection-count">{{ 'SHARE_MODAL.SELECTED_PLATES' | translate: { count: selectedPlateIds.length } }}</span>
       <div class="selection-actions">
         <button class="selection-btn" (click)="selectAll()">
           {{ selectedPlateIds.length === sharedPlatesByMe.length ? ('SHARED_PLATES.DESELECT_ALL' | translate) : ('SHARED_PLATES.SELECT_ALL' | translate) }}

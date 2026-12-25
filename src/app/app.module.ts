@@ -14,6 +14,7 @@ import {AuthInterceptor} from "./_clients/interceptor.client";
 import {FamilyClient} from "./_clients/family.client";
 import {AuthService} from "./plates/services/auth.service";
 import {NgxStripeModule} from 'ngx-stripe';
+import {SharedModule} from './shared/shared.module';
 
 @NgModule({ declarations: [AppComponent],
     bootstrap: [
@@ -25,6 +26,7 @@ import {NgxStripeModule} from 'ngx-stripe';
         }),
         AppRoutingModule,
         IonicModule.forRoot(),
+        SharedModule,
         NgxStripeModule.forRoot('pk_test_51Tajyn6OaGM1cAweYAKmsjd06IZReiaCN3k5iYmehQIazNbuVXx8RdEPrMrEIu42vxA1JBsEVUIPBylqJIcphhSR00CjCdDxFo'),
         CalendarModule.forRoot({
             provide: DateAdapter,

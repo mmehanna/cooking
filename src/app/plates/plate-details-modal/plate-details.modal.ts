@@ -1,3 +1,4 @@
+import { apiMessage } from '../../shared/api-error';
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {FormBuilder, Validators} from "@angular/forms";
 import {ModalController, ToastController} from "@ionic/angular";
@@ -84,18 +85,28 @@ export class PlateDetailsModal implements OnInit {
 
     const plateData = { ...this.plateForm.value, steps: this.steps };
 
-    if (this.plateService.editable) {
-      await firstValueFrom(this.plateService.updatePlateDetails(this.plateForEdit.id, plateData));
+    try {
+      if (this.plateService.editable) {
+        await firstValueFrom(this.plateService.updatePlateDetails(this.plateForEdit.id, plateData));
 
-      const validIngredients = this.ingredients.filter(i => i.name.trim() !== '');
-      if (validIngredients.length > 0) {
-        await firstValueFrom(this.ingredientService.addIngredientsBulk(this.plateForEdit.id, validIngredients));
+        const validIngredients = this.ingredients.filter(i => i.name.trim() !== '');
+        if (validIngredients.length > 0) {
+          await firstValueFrom(this.ingredientService.addIngredientsBulk(this.plateForEdit.id, validIngredients));
+        } else {
+          await firstValueFrom(this.ingredientService.addIngredientsBulk(this.plateForEdit.id, []));
+        }
       } else {
-        await firstValueFrom(this.ingredientService.addIngredientsBulk(this.plateForEdit.id, []));
+        await firstValueFrom(this.plateService.createPlate(plateData));
+        console.log(plateData);
       }
-    } else {
-      await firstValueFrom(this.plateService.createPlate(plateData));
-      console.log(plateData);
+
+    } catch (error) {
+      const toast = await this.toastController.create({
+        message: apiMessage(this.translate, error, 'CHOOSE_PLATE.SAVE_FAILED'),
+        color: 'danger', duration: 4000
+      });
+      await toast.present();
+      return;
     }
 
     await this.presentToast();

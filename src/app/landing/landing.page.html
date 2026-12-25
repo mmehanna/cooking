@@ -2,10 +2,10 @@
   <ion-header class="landing-header">
     <ion-toolbar>
       <ion-buttons slot="start">
-        <ion-menu-button></ion-menu-button>
+        <ion-menu-button [attr.aria-label]="'APP.MENU_TITLE' | translate"></ion-menu-button>
       </ion-buttons>
       <ion-avatar class="user-avatar" *ngIf="userProfile?.avatar" slot="end">
-        <img [src]="userProfile.avatar" alt="Avatar">
+        <img [src]="userProfile.avatar" [alt]="'COMMON.AVATAR' | translate">
       </ion-avatar>
     </ion-toolbar>
   </ion-header>
@@ -14,13 +14,13 @@
     <div class="page-bg"></div>
 
     <div class="week-nav">
-      <ion-button fill="clear" size="small" class="nav-arrow" (click)="changeWeek(-7)" [disabled]="!canGoBack()">
+      <ion-button fill="clear" size="small" class="nav-arrow" (click)="changeWeek(-7)" [attr.aria-label]="'LANDING.LAST_WEEK' | translate" [disabled]="!canGoBack()">
         <ion-icon name="chevron-back-outline"></ion-icon>
       </ion-button>
       <div class="week-info">
         <span class="week-label">{{ getWeekRangeLabel() }}</span>
       </div>
-      <ion-button fill="clear" size="small" class="nav-arrow" (click)="changeWeek(7)" [disabled]="!canGoForward()">
+      <ion-button fill="clear" size="small" class="nav-arrow" (click)="changeWeek(7)" [attr.aria-label]="'LANDING.NEXT_WEEK' | translate" [disabled]="!canGoForward()">
         <ion-icon name="chevron-forward-outline"></ion-icon>
       </ion-button>
     </div>
@@ -47,7 +47,7 @@
     <div class="chef-selector" *ngIf="viewMode === 'chef' && chefFamilies.length > 1">
       <ion-item lines="none">
         <ion-label>{{ 'LANDING.CHEF' | translate }}</ion-label>
-        <ion-select
+        <ion-select [cancelText]="'LANDING.CANCEL' | translate" [okText]="'LANDING.CONFIRM' | translate"
           [value]="selectedChefFamilyId"
           interface="popover"
           (ionChange)="selectChef($event.detail.value)">
@@ -62,11 +62,11 @@
     <div class="publish-controls" *ngIf="isChef && viewMode === 'my'">
       <ion-chip *ngIf="weekPublished" color="success">
         <ion-icon name="checkmark-circle-outline"></ion-icon>
-        <ion-label>Published</ion-label>
+        <ion-label>{{ 'LANDING.PUBLISHED' | translate }}</ion-label>
       </ion-chip>
       <ion-chip *ngIf="!weekPublished" class="draft-chip">
         <ion-icon name="eye-off-outline"></ion-icon>
-        <ion-label>Draft — not visible to family</ion-label>
+        <ion-label>{{ 'LANDING.DRAFT_CHIP' | translate }}</ion-label>
       </ion-chip>
       <ion-button
         *ngIf="!weekPublished"
@@ -75,7 +75,7 @@
         (click)="publishWeek()"
         [disabled]="weekPublishLoading">
         <ion-icon name="share-outline" slot="start"></ion-icon>
-        Publish Week
+        {{ 'LANDING.PUBLISH_WEEK' | translate }}
       </ion-button>
       <ion-button
         *ngIf="weekPublished"
@@ -85,7 +85,7 @@
         (click)="unpublishWeek()"
         [disabled]="weekPublishLoading">
         <ion-icon name="eye-off-outline" slot="start"></ion-icon>
-        Unpublish
+        {{ 'LANDING.UNPUBLISH' | translate }}
       </ion-button>
     </div>
 
@@ -118,7 +118,7 @@
               <div class="day-badges">
                 <span class="week-badge" *ngIf="isFutureWeek()">{{ getWeekRelativeLabel() }}</span>
                 <span class="week-badge week-badge--past" *ngIf="isPastWeek()">{{ getPastWeekRelativeLabel() }}</span>
-                <ion-button *ngIf="mode === 'edit'" fill="clear" size="small" class="edit-btn" (click)="editDayMenu(plate.date)" [attr.aria-label]="'LANDING.EDIT_DAY' | translate">
+                <ion-button *ngIf="mode === 'edit'" fill="clear" size="small" class="edit-btn" (click)="editDayMenu(plate.date)" [attr.aria-label]="'LANDING.EDIT_DAY_MENU' | translate">
                   <ion-icon name="create-outline" slot="icon-only"></ion-icon>
                 </ion-button>
               </div>
@@ -168,7 +168,7 @@
               </div>
               <div class="meal-row meal-row--empty" *ngIf="plate.plates.length === 0">
                 <span class="meal-emoji">🍽️</span>
-                <span class="meal-name">No plate planned</span>
+                <span class="meal-name">{{ 'LANDING.NO_PLATE_PLANNED' | translate }}</span>
               </div>
             </div>
           </div>
