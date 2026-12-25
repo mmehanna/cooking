@@ -1,0 +1,202 @@
+<button
+  #launcher
+  *ngIf="userId && !isOpen"
+  class="launcher"
+  [class.moved]="launcherPosition"
+  [style.--pipo-x]="launcherPosition?.x"
+  [style.--pipo-y]="launcherPosition?.y"
+  (pointerdown)="startDrag($event)"
+  (pointermove)="moveLauncher($event)"
+  (pointerup)="endDrag($event)"
+  (pointercancel)="endDrag($event)"
+  (lostpointercapture)="endDrag($event)"
+  (click)="activateLauncher($event)"
+  [attr.aria-label]="'GUIDE.OPEN' | translate"
+  [title]="'GUIDE.OPEN' | translate"
+>
+  <ng-container *ngTemplateOutlet="pipo"></ng-container>
+  <b aria-hidden="true">?</b>
+</button>
+
+<div
+  *ngIf="isOpen"
+  class="layer"
+  [class.intro]="!isTourActive"
+  [class.top]="isTourActive && dialogPlacement === 'top'"
+>
+  <div
+    (click)="isMenuStep && next()"
+    class="halo"
+    *ngIf="spotlight as box"
+    [style.top.px]="box.top"
+    [style.left.px]="box.left"
+    [style.width.px]="box.width"
+    [style.height.px]="box.height"
+  ></div>
+  <section
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guide-title"
+    aria-describedby="guide-description"
+    (keydown.tab)="trapFocus($event)"
+  >
+    <button #closeButton class="close" (click)="dismiss()" [attr.aria-label]="'GUIDE.CLOSE' | translate">
+      <ion-icon name="close-outline"></ion-icon>
+    </button>
+    <div class="hero" [class.finish]="isTourActive && isLastStep && !isMenuStep">
+      <ng-container *ngTemplateOutlet="pipo"></ng-container>
+    </div>
+    <div class="copy" aria-live="polite" aria-atomic="true">
+      <div class="counter" *ngIf="isTourActive">
+        <ion-icon [name]="currentStep.icon"></ion-icon
+        >{{ 'GUIDE.PROGRESS' | translate : { current: stepIndex + 1, total: steps.length } }}
+      </div>
+      <h2 id="guide-title">{{ (isMenuStep ? currentStep.menuLabel! : currentStep.titleKey) | translate }}</h2>
+      <p id="guide-description">
+        {{
+          (isMenuStep ? 'GUIDE.MENU_HINT' : currentStep.textKey)
+            | translate : {
+                plates: ('APP.MANAGE_PLATES' | translate),
+                create: ('PLATES.CREATE_PLATE' | translate),
+                home: ('APP.HOME' | translate),
+                week: ('LANDING.MY_WEEK' | translate),
+                edit: ('LANDING.EDIT_MODE' | translate),
+                choose: ('CHOOSE_PLATE.TITLE' | translate),
+                save: ('CHOOSE_PLATE.SAVE' | translate),
+                publish: ('LANDING.PUBLISH_WEEK' | translate),
+                grocery: ('APP.GROCERY_LIST' | translate)
+              }
+        }}
+      </p>
+    </div>
+    <div class="topics" *ngIf="!isTourActive">
+      <button *ngFor="let index of topics" (click)="jumpTo(index)">
+        <ion-icon [name]="steps[index].icon"></ion-icon>{{ steps[index].titleKey | translate
+        }}<ion-icon class="arrow" name="chevron-forward-outline"></ion-icon>
+      </button>
+    </div>
+    <div *ngIf="isTourActive" class="track" aria-hidden="true">
+      <span *ngFor="let step of steps; index as i" [class.filled]="i <= stepIndex"></span>
+    </div>
+    <footer>
+      <button
+        *ngIf="isTourActive"
+        class="back"
+        (click)="previous()"
+        [attr.aria-label]="'GUIDE.BACK' | translate"
+      >
+        <ion-icon class="arrow" name="arrow-back-outline"></ion-icon>
+      </button>
+      <button class="next" (click)="next()">
+        {{
+          (!isTourActive
+            ? 'GUIDE.START'
+            : isMenuStep
+            ? currentStep.menuLabel!
+            : isLastStep
+            ? 'GUIDE.FINISH'
+            : 'GUIDE.NEXT'
+          ) | translate
+        }}
+        <ion-icon
+          class="arrow"
+          [name]="isLastStep && !isMenuStep ? 'checkmark-outline' : 'arrow-forward-outline'"
+        ></ion-icon>
+      </button>
+      <button class="skip" (click)="dismiss()">{{ 'GUIDE.SKIP' | translate }}</button>
+    </footer>
+  </section>
+</div>
+
+<ng-template #pipo>
+  <svg viewBox="0 0 220 200" aria-hidden="true" fill="#302036">
+    <defs>
+      <radialGradient id="skin" cx=".42" cy=".34" r=".67">
+        <stop stop-color="#ffe2b4" />
+        <stop offset=".72" stop-color="#ffbd87" />
+        <stop offset="1" stop-color="#e78361" />
+      </radialGradient>
+      <linearGradient id="cream" x2=".28" y2="1">
+        <stop stop-color="white" />
+        <stop offset=".68" stop-color="#fffdf7" />
+        <stop offset="1" stop-color="#d4def7" />
+      </linearGradient>
+      <linearGradient id="blue" x2=".85" y2="1">
+        <stop stop-color="#558df5" />
+        <stop offset="1" stop-color="#183878" />
+      </linearGradient>
+    </defs>
+    <ellipse cx="110" cy="187" rx="63" ry="7" fill="#112d69" opacity=".23" />
+    <g class="stars" fill="#ffca53">
+      <path
+        d="M28 47q1 12 11 13-10 2-11 14-2-12-12-14 10-1 12-13M183 21q1 16 14 17-13 2-14 17-2-15-14-17 12-1 14-17M199 59l3 6 6 3-6 2-3 7-3-7-6-2 6-3Z"
+      />
+    </g>
+    <g class="chef">
+      <path fill="url(#cream)" d="M57 181Q58 136 108 133Q160 134 162 181Q112 196 57 181" />
+      <path fill="url(#blue)" d="M74 185L82 143H93L91 159H129L127 143H138L146 185Q110 193 74 185" />
+      <path fill="#ffb831" d="M110 182C87 168 106 162 110 171C116 162 132 169 110 182" />
+      <path fill="#f45135" d="M68 132Q111 155 151 132Q143 160 117 153L101 165L103 154Q76 155 68 132" />
+      <g class="wave" stroke-linecap="round">
+        <path d="M147 159Q170 163 179 135" fill="none" stroke="url(#cream)" stroke-width="26" />
+        <path d="M169 143L189 148" stroke="#3963be" stroke-width="9" />
+        <path
+          d="M172 123L169 109M181 121L182 104M189 125L195 112M191 132L202 124M170 133L160 122"
+          stroke="#ffbd87"
+          stroke-width="9"
+        />
+        <ellipse cx="181" cy="128" rx="16" ry="15" fill="url(#skin)" />
+      </g>
+      <g class="head">
+        <rect x="54" y="48" width="112" height="86" rx="39" />
+        <g fill="#eb8863">
+          <circle cx="58" cy="111" r="13" />
+          <circle cx="162" cy="111" r="13" />
+        </g>
+        <rect x="60" y="63" width="100" height="83" rx="40" fill="url(#skin)" />
+        <path
+          d="M59 104Q51 65 72 58H151Q169 76 160 102Q148 98 145 78Q132 89 111 78Q91 95 75 82Q73 99 59 104"
+        />
+        <g fill="#ff846d" opacity=".7">
+          <ellipse cx="77" cy="118" rx="10" ry="5" />
+          <ellipse cx="143" cy="118" rx="10" ry="5" />
+        </g>
+        <path
+          d="M80 94Q86 88 93 92M127 92Q134 88 140 94"
+          stroke="#452536"
+          stroke-width="4"
+          stroke-linecap="round"
+          fill="none"
+        />
+        <g class="eyes">
+          <ellipse cx="88" cy="106" rx="6" ry="8" />
+          <ellipse cx="132" cy="106" rx="6" ry="8" />
+          <g fill="white">
+            <circle cx="90" cy="103" r="2.4" />
+            <circle cx="134" cy="103" r="2.4" />
+          </g>
+        </g>
+        <path d="M97 119Q110 122 123 119C121 138 99 138 97 119" />
+        <path fill="#ff7171" d="M102 129Q110 122 118 129Q110 137 102 129" />
+        <g class="hat" fill="url(#cream)" stroke="#c6d6f2" stroke-width="1.6">
+          <path d="M59 76L56 60C22 45 49 7 78 23C89-2 132-2 142 23C177 9 195 49 164 60L161 76Z" />
+          <path d="M57 61Q110 52 163 61L161 79Q110 70 59 79Z" />
+          <path
+            d="M79 36Q76 44 81 54M110 30V51M141 36Q144 44 139 54"
+            fill="none"
+            stroke-width="4"
+            stroke-linecap="round"
+          />
+          <circle cx="110" cy="66" r="8" fill="#ffbc38" stroke="white" />
+        </g>
+      </g>
+      <g class="spoon" transform="rotate(-19 55 162)">
+        <path d="M55 176V119" stroke="#9e4e28" stroke-width="8" stroke-linecap="round" />
+        <ellipse cx="55" cy="111" rx="13" ry="19" fill="#db813d" />
+        <ellipse cx="55" cy="110" rx="9" ry="14" fill="#ac542f" />
+        <circle cx="56" cy="162" r="15" fill="url(#skin)" />
+        <rect x="57" y="149" width="13" height="16" rx="7" fill="#ffd09a" />
+      </g>
+    </g>
+  </svg>
+</ng-template>

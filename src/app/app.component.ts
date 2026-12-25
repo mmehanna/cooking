@@ -12,6 +12,7 @@ import { UserProfileModel } from './_clients/models/UserProfileModel';
 })
 export class AppComponent implements OnInit {
   userProfile: UserProfileModel | null = null;
+  guideUserId: string | null = null;
 
   constructor(
     private menuController: MenuController,
@@ -28,11 +29,13 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.guideUserId = this.authService.getUserId();
     this.userService.profile$.subscribe(profile => {
       this.userProfile = profile;
       if (profile?.language && profile.language !== this.translate.currentLang) {
         this.translate.use(profile.language);
       }
+      this.guideUserId = profile?.id || this.guideUserId;
     });
 
   }
@@ -42,6 +45,7 @@ export class AppComponent implements OnInit {
   }
 
   logout() {
+    this.guideUserId = null;
     this.authService.logout();
     this.menuController.close();
   }

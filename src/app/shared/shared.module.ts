@@ -5,13 +5,15 @@ import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { FamilyManagementComponent } from '../plates/family-management/family-management.component';
 import { SharedPlatesListComponent } from '../plates/shared-plates-list/shared-plates-list.component';
+import { MascotGuideComponent } from './mascot-guide/mascot-guide.component';
 
 
 
 @NgModule({
   declarations: [
     FamilyManagementComponent,
-    SharedPlatesListComponent
+    SharedPlatesListComponent,
+    MascotGuideComponent
   ],
   imports: [
     CommonModule,
@@ -22,6 +24,7 @@ import { SharedPlatesListComponent } from '../plates/shared-plates-list/shared-p
   exports: [
     FamilyManagementComponent,
     SharedPlatesListComponent,
+    MascotGuideComponent,
     TranslateModule
   ]
 })
